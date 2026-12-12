@@ -84,6 +84,7 @@ mark.k-black{background:var(--bad-soft);color:var(--bad)}
 mark.k-hard{background:var(--blue-soft);color:var(--blue)}
 mark.k-strong{background:var(--warn-soft);color:var(--warn)}
 mark.k-soft{background:var(--good-soft);color:var(--good)}
+mark.k-qual{background:var(--blue-soft);color:var(--blue);outline:1px dashed var(--blue)}
 mark.k-polite{background:var(--card);color:var(--muted);outline:1px dashed var(--line)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12px;color:var(--muted)}
 .legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:4px;vertical-align:-1px}
@@ -434,18 +435,22 @@ footer.f{padding:30px 0 60px;border-top:1px solid var(--line);font-size:12.5px;c
  <p class="lede">分级由我和客户的销售负责人一起定，上线后根据 badcase 持续改。下面的词表是示意。</p></div>
  <div class="card rvl"><div class="tw"><table class="t"><tr><th>等级</th><th>是什么</th><th>怎么判断</th><th>怎么处理</th></tr>
   <tr><td><span class="badge L1">L1</span></td><td>垃圾 / 无效：广告、钓鱼、纯 spam</td><td>命中黑名单词（crypto、investment、lottery 等），或全篇没有商品词</td><td>直接过滤，不进入后续流程</td></tr>
-  <tr><td><span class="badge L2">L2</span></td><td>简单咨询：要目录、问公司、要样品</td><td>有商品大类词，但缺型号和数量</td><td>AI 用模板直接回</td></tr>
-  <tr><td><span class="badge L3">L3</span></td><td>明确报价：有型号、数量、目的地</td><td>命中型号、数量、目的地字段</td><td>AI 起草，销售确认后发</td></tr>
+  <tr><td><span class="badge L2">L2</span></td><td>简单咨询：要目录、问公司、要样品</td><td>有商品大类词，但缺型号和数量；OEM 只是资格词、只要目录的也算</td><td>AI 用模板直接回</td></tr>
+  <tr><td><span class="badge L3">L3</span></td><td>明确报价：有型号、数量、目的地</td><td>命中型号、数量、目的地字段；复购客户的型号可由客户记忆补全</td><td>AI 起草，销售确认后发</td></tr>
   <tr><td><span class="badge L4">L4</span></td><td>复杂 / 高风险：大单、贴牌定制、多 SKU、比价</td><td>命中升级关键词任一，或数量超阈值</td><td>AI 起草，销售把关后发</td></tr></table></div></div>
  <div class="sig rvl">
   <div class="a"><h4>硬升级信号</h4><div class="sb">命中任一，至少 L3</div><code>OEM</code><code>part number</code><code>SKU</code><code>pcs</code><code>MOQ</code><code>FOB</code><code>CIF</code></div>
   <div class="b"><h4>强升级信号</h4><div class="sb">命中任一，直接 L4</div><code>our logo</code><code>OEM service</code><code>10000+ 大单</code><code>竞品名</code><code>better price</code></div>
   <div class="c"><h4>软信号</h4><div class="sb">不升级，只调评分</div><code>we are a … company</code><code>repeat order</code><code>urgent / ASAP</code></div>
-  <div class="d"><h4>降级信号</h4><div class="sb">客套话</div><code>thanks</code><code>regards</code><code>take care</code><code>how r u</code></div>
+  <div class="d"><h4>降级信号</h4><div class="sb">客套话、只要资料</div><code>thanks</code><code>regards</code><code>take care</code><code>how r u</code><code>catalog</code><code>brochure</code></div>
  </div>
- <div class="rvl"><h3 style="font-size:16px;margin:0 0 12px">两条真实的询盘，一对一错</h3>
+ <p class="hint rvl" style="max-width:80ch;margin:0 0 22px">上线后补的三条规则，都来自 badcase：① OEM 单独出现只算资格词，要和型号、数量、报价这类意图词一起出现才升 L3；只有 OEM 加 catalog，降回 L2。② 客户说“和上次一样”这类话，先查客户记忆字段，认出复购客户，直接拉上次成交的型号和价格。③ 多个 SKU 加贴牌一起出现，升 L4，按 SKU 拆单报价。</p>
+ <div class="rvl"><h3 style="font-size:16px;margin:0 0 12px">几条典型的询盘：判错的，和判对的</h3>
  <div class="bc">
   <div class="card"><div class="res"><span class="badge L2">AI 判成 L2</span><span style="color:var(--muted)">→</span><span class="badge L3">应该是 L3</span></div><p class="msg">bro send me best price for 3000 pcs xxx for xx, FOB xx. best price please. Inshallah</p><p style="margin:0;font-size:14px">客户给了数量、贸易术语，还连续两次要最低价，是在砍价。团队后来发现 Inshallah 不是拒绝，而是一种礼貌表达，所以改成判 L3。</p></div>
+  <div class="card"><div class="res"><span class="badge L2">AI 判成 L2</span><span style="color:var(--muted)">→</span><span class="badge L3">应该是 L3</span></div><p class="msg">Hi, same as last time, 2000 pcs. Send PI.</p><p style="margin:0;font-size:14px">消息里只有数量，AI 只看字段，判成 L2，回了模板。人工能判 L3，是因为认识这个客户、知道“上次”买了什么，还要翻上次的成交价。所以 Agent 要有客户记忆字段，才能认出复购客户，直接拉上次成交价。</p></div>
+  <div class="card"><div class="res"><span class="badge L3">AI 判成 L3</span><span style="color:var(--muted)">→</span><span class="badge L4">应该是 L4</span></div><p class="msg">Need quotation: 2000pcs xxx + 1500 pcs xxx + 500 pcs xxx, all for xxx, our logo on packing.</p><p style="margin:0;font-size:14px">AI 当成普通 L3，只给了一个 SKU 的报价。多个 SKU 还要贴牌，需要拆单报价，所以应该是 L4。</p></div>
+  <div class="card"><div class="res"><span class="badge L3">AI 判成 L3</span><span style="color:var(--muted)">→</span><span class="badge L2">应该是 L2</span></div><p class="msg">Do you supply OEM parts for xxx? Just starting my business, can you send catalog first?</p><p style="margin:0;font-size:14px">因为出现 OEM 被判成 L3。但客户还没到报价阶段，只想先要一份目录。OEM 在这里是资格词，不是意图词，要结合 catalog 这样的信号降回 L2。</p></div>
   <div class="card"><div class="res"><span class="badge L1">AI 判成 L1</span><span style="color:var(--good)">✓ 判对了</span></div><p class="msg">Congratulations! you have been selected for investment opportunity. click here xxx.</p><p style="margin:0;font-size:14px">命中黑名单词，直接过滤，不进入后续流程，销售完全不会看到它。</p></div>
  </div></div>
 </div></section>
@@ -454,7 +459,7 @@ footer.f{padding:30px 0 60px;border-top:1px solid var(--line);font-size:12.5px;c
  <div class="rvl"><div class="eb">04 · 产品</div><h2 class="h">做出来是这样的</h2>
  <p class="lede">下面可以点：像销售一样处理收件箱，像我一样调规则，再看一条被判错的询盘是怎么修好的。</p></div>
  <div class="win rvl" id="pwin"><div class="wbar"><div class="dots3"><i></i><i></i><i></i></div>
-  <div class="nav" role="group" aria-label="产品页面"><button data-act="tab" data-v="wb" aria-pressed="true">销售工作台</button><button data-act="tab" data-v="rules" aria-pressed="false">规则配置</button><button data-act="tab" data-v="story" aria-pressed="false">一条被判错的询盘</button></div>
+  <div class="nav" role="group" aria-label="产品页面"><button data-act="tab" data-v="wb" aria-pressed="true">销售工作台</button><button data-act="tab" data-v="rules" aria-pressed="false">规则配置</button><button data-act="tab" data-v="story" aria-pressed="false">被判错的询盘</button></div>
   <span class="wt">演示 · 虚构数据 · 规则与权重为示意</span></div>
   <div id="view"></div></div>
 </div></section>
@@ -508,7 +513,8 @@ var SKUS={
  "LX-RJ45-8P":{name:"RJ45 8-pin shielded jack",avg:0.46,stab:0.55,stock:40000,lead:9,full:0.67},
  "LX-USBC-24":{name:"USB-C 24-pin receptacle",avg:0.31,stab:0.85,stock:60000,lead:7,full:1.00}
 };
-var DEF={wh:0.40,ws:0.35,wp:0.25,th:0.75,hedge:"polite",big:10000};
+var DEF={wh:0.40,ws:0.35,wp:0.25,th:0.75,hedge:"polite",big:10000,mem:true,oemGuard:true,multi:true};
+var CUSTOMERS={hassan:{name:"Hassan Ali",co:"Al Noor Trading",sku:"LX-M12-4P",qty:2000,price:0.79,date:"2026-09"}};
 var CASES0=[
  {id:1,tag:"纯 spam",sender:"Allen Cole",co:"Global Fortune Ltd",cc:"—",ch:"平台询盘",time:"08:12",text:"Congratulations! you have been selected for investment opportunity. click here http://example.invalid/claim"},
  {id:2,tag:"闲聊，无商品词",sender:"Samir",co:"—",cc:"UAE",ch:"WhatsApp",time:"08:40",text:"Hi, how r u? Thanks, regards and take care."},
@@ -516,13 +522,17 @@ var CASES0=[
  {id:4,tag:"信息齐全",sender:"Aziz Rahman",co:"Klang Electro Sdn Bhd",cc:"Malaysia",ch:"邮件",time:"09:31",text:"Need a quote for 2000 pcs LX-M12-4P, FOB Shenzhen, destination Port Klang. Packing: carton, 500 pcs per box."},
  {id:5,tag:"砍价，带 Inshallah",sender:"Omar H.",co:"Gulf Parts Trading",cc:"UAE",ch:"WhatsApp",time:"09:47",text:"bro send me best price for 3000 pcs LX-M12-4P to Jebel Ali. FOB Shenzhen. best price please. Inshallah"},
  {id:6,tag:"有型号，缺数量和目的地",sender:"Jonas Weber",co:"Weber Elektro GmbH",cc:"Germany",ch:"邮件",time:"10:15",text:"Price for LX-RJ45-8P? Urgent ASAP, repeat order from last time."},
- {id:7,tag:"大单，要贴牌，比价",sender:"Maria Santos",co:"Pinoy Distribution Inc",cc:"Philippines",ch:"平台询盘",time:"10:42",text:"We are a distributor. We want OEM service with our logo, 12000 pcs LX-M12-4P and LX-D38-6P. Competitor X offers a better price."}
+ {id:7,tag:"大单，要贴牌，比价",sender:"Maria Santos",co:"Pinoy Distribution Inc",cc:"Philippines",ch:"平台询盘",time:"10:42",text:"We are a distributor. We want OEM service with our logo, 12000 pcs LX-M12-4P and LX-D38-6P. Competitor X offers a better price."},
+ {id:8,tag:"复购，只说“和上次一样”",sender:"Hassan Ali",co:"Al Noor Trading",cc:"UAE",ch:"WhatsApp",time:"11:05",mem:"hassan",text:"Hi, same as last time, 2000 pcs. Send PI."},
+ {id:9,tag:"多 SKU + 贴牌",sender:"Nurul Aini",co:"Aini Electronics Sdn Bhd",cc:"Malaysia",ch:"邮件",time:"11:28",text:"Need quotation: 2000pcs LX-M12-4P + 1500 pcs LX-USBC-24 + 500 pcs LX-RJ45-8P, all for Port Klang, our logo on packing."},
+ {id:10,tag:"OEM 是资格词，只要目录",sender:"Daniel Okafor",co:"—",cc:"Nigeria",ch:"平台询盘",time:"11:50",text:"Do you supply OEM parts for connectors? Just starting my business, can you send catalog first?"}
 ];
 var KW={
  black:["crypto","investment","lottery","you have been selected","click here"],
  hard:["oem","part number","ref no","sku","moq","fob","cif","best price","discount"],
  strong:["our logo","oem service","custom","customized","customised","private label","better price","competitor x"],
- soft:["we are a","distributor","repeat order"],
+ soft:["we are a","distributor","repeat order","same as last time","as last time"],
+ catalog:["catalog","catalogue","brochure","price list"],
  polite:["thanks","regards","take care","how r u"],
  urgent:["urgent","asap","next month"],
  prod:["connector","connectors","cable","plug","socket","jack","receptacle","terminal","harness"]
@@ -530,7 +540,7 @@ var KW={
 var DEST=["port klang","jebel ali","dubai","malaysia","vietnam","hamburg","los angeles","manila"];
 var LV={1:"垃圾 / 无效",2:"简单咨询",3:"明确报价",4:"复杂 / 高风险"};
 var RT={filter:"已过滤",auto:"自动回复",draft:"待销售确认",human:"转人工"};
-var S={anim:true,tab:"wb",cur:4,filter:"all",cfg:Object.assign({},DEF),cases:CASES0.slice(),status:{},flag:{},edits:{},story:0,nid:8};
+var S={anim:true,tab:"wb",cur:4,filter:"all",cfg:Object.assign({},DEF),cases:CASES0.slice(),status:{},flag:{},edits:{},story:0,sid:0,nid:8};
 
 function ini(n){var w=String(n).replace(/[^A-Za-z\u4e00-\u9fa5 ]/g,"").trim().split(/\s+/);return ((w[0]||"?")[0]+(w[1]?w[1][0]:"")).toUpperCase()}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -542,10 +552,16 @@ function qtyList(t){var o=[],m,r=/(\d[\d,]*)\s*\+?\s*(pcs|units|pieces)\b/gi;whi
 function fmt(n){return n.toFixed(2)}
 function money(n){return "US$"+n.toFixed(2)}
 
-function analyze(text,cfg){
+function analyze(text,cfg,mem){
   var low=text.toLowerCase(),r={spans:[],why:[]};
-  var bl=hits(low,KW.black),hd=hits(low,KW.hard),st=hits(low,KW.strong),so=hits(low,KW.soft),po=hits(low,KW.polite),ur=hits(low,KW.urgent),pr=hits(low,KW.prod),hg=hits(low,["inshallah"]);
-  var skus=skuList(text),qs=qtyList(text),bigQ=qs.some(function(q){return q.n>=cfg.big}),down=cfg.hedge==="downgrade";
+  var bl=hits(low,KW.black),hd=hits(low,KW.hard),st=hits(low,KW.strong),so=hits(low,KW.soft),po=hits(low,KW.polite),ur=hits(low,KW.urgent),pr=hits(low,KW.prod),hg=hits(low,["inshallah"]),ct=hits(low,KW.catalog);
+  var skus=skuList(text),qs=qtyList(text),down=cfg.hedge==="downgrade";
+  if(!cfg.multi){skus=skus.slice(0,1);qs=qs.slice(0,1);st=st.filter(function(h){return h.w!=="our logo"})}
+  var bigQ=qs.some(function(q){return q.n>=cfg.big});
+  if(cfg.mem&&mem&&/same as last time|as last time|same as before/i.test(text)&&!skus.length){skus=[mem.sku];r.mem=mem}
+  var qual=false;
+  if(cfg.oemGuard&&hd.length&&hd.every(function(h){return h.w==="oem"})&&!skus.length&&!qs.length&&ct.length){
+    qual=true;hd.forEach(function(h){r.spans.push({s:h.s,e:h.e,c:"k-qual"})});ct.forEach(function(h){r.spans.push({s:h.s,e:h.e,c:"k-soft"})});hd=[]}
   bl.forEach(function(h){r.spans.push({s:h.s,e:h.e,c:"k-black"})});
   hd.forEach(function(h){r.spans.push({s:h.s,e:h.e,c:"k-hard"})});
   st.forEach(function(h){r.spans.push({s:h.s,e:h.e,c:"k-strong"})});
@@ -554,7 +570,7 @@ function analyze(text,cfg){
   hg.forEach(function(h){r.spans.push({s:h.s,e:h.e,c:down?"k-black":"k-polite"})});
   var m,rr=/\bLX-[A-Z0-9]+(?:-[A-Z0-9]+)+\b/gi;while((m=rr.exec(text)))r.spans.push({s:m.index,e:m.index+m[0].length,c:"k-hard"});
   qs.forEach(function(q){r.spans.push({s:q.s,e:q.e,c:q.n>=cfg.big?"k-strong":"k-hard"})});
-  var hasProd=pr.length>0||skus.length>0||qs.length>0,level;
+  var hasProd=pr.length>0||skus.length>0||qs.length>0||qual,level;
   if(bl.length){level=1;r.why.push("命中黑名单词："+uniq(bl.map(function(h){return h.w})).join("、"))}
   else if(!hasProd){level=1;r.why.push("全篇没有商品词，也没有型号或数量");if(po.length)r.why.push("出现客套话（"+uniq(po.map(function(h){return h.w})).join("、")+"），属于降级信号")}
   else{
@@ -563,17 +579,23 @@ function analyze(text,cfg){
     if(bigQ)w4.push("数量达到大单阈值（≥"+cfg.big+"）");
     if(st.some(function(h){return /better price|competitor/.test(h.w)}))w4.push("提到竞品或要求更低价，属于比价");
     if(skus.length>=3)w4.push("多 SKU 组合");
+    if(skus.length>=2&&st.some(function(h){return /logo/.test(h.w)}))w4.push("多 SKU 加贴牌，需要拆单报价");
     if(w4.length){level=4;w4.forEach(function(x){r.why.push(x)})}
-    else if(hd.length||skus.length||qs.length){
-      level=3;var p=[];if(skus.length)p.push("型号 "+skus.join("、"));if(qs.length)p.push("数量 "+qs.map(function(q){return q.n}).join("、"));
+    else if(hd.length||skus.length){
+      level=3;
+      if(r.mem)r.why.push("客户记忆字段命中：复购客户 "+mem.name+"（"+mem.co+"），上次成交 "+mem.sku+" × "+mem.qty+" pcs，单价 US$"+mem.price.toFixed(2)+"，直接拉上次成交价");
+      var p=[];if(skus.length)p.push("型号 "+skus.join("、")+(r.mem?"（取自客户记忆）":""));if(qs.length)p.push("数量 "+qs.map(function(q){return q.n}).join("、"));
       uniq(hd.map(function(h){return h.w})).forEach(function(w){p.push("“"+w+"”")});
       r.why.push("命中硬升级信号："+p.join("；")+"，至少升到 L3")}
-    else{level=2;r.why.push("有商品大类词（"+uniq(pr.map(function(h){return h.w})).join("、")+"），但缺型号和数量")}
+    else if(qs.length){level=2;r.why.push("只有数量（"+qs.map(function(q){return q.n}).join("、")+"），没有型号，也认不出是不是老客户，缺关键字段，先按 L2 模板回复")}
+    else{level=2;
+      if(qual)r.why.push("“OEM”在这里只是资格词（问你们能不能做），不是意图词；同时还要 catalog，说明还在了解阶段，降回 L2");
+      if(pr.length)r.why.push("有商品大类词（"+uniq(pr.map(function(h){return h.w})).join("、")+"），但缺型号和数量")}
   }
   if(hg.length&&level>=3&&down){level--;r.why.push("命中 “inshallah”，被当成犹豫信号，降了一级")}
   if(so.length)r.why.push("软信号："+uniq(so.map(function(h){return h.w})).join("、")+"（只上调对应评分，不直接升级）");
   if(ur.length)r.why.push("时间信号："+uniq(ur.map(function(h){return h.w})).join("、")+"，处理优先级调高");
-  r.level=level;r.skus=skus;r.qs=qs;r.so=so;r.low=low;r.urgent=ur.length>0;return r;
+  r.level=level;r.skus=skus;r.qs=qs;r.so=so;r.low=low;r.urgent=ur.length>0;r.logo=st.some(function(h){return h.w==="our logo"});return r;
 }
 function score(a,cfg){
   var hist=0,full=0;
@@ -589,7 +611,7 @@ function score(a,cfg){
   return {hist:hist,full:full,par:par,qty:qty,dest:dest,miss:miss,adj:adj,nw:{h:cfg.wh/sw,s:cfg.ws/sw,p:cfg.wp/sw},total:(hist*cfg.wh+full*cfg.ws+par*cfg.wp)/sw};
 }
 function run(c,cfg){
-  var a=analyze(c.text,cfg),sc=null,route;
+  var a=analyze(c.text,cfg,c.mem?CUSTOMERS[c.mem]:null),sc=null,route;
   if(a.level===1)route="filter";else if(a.level===2)route="auto";
   else{sc=score(a,cfg);route=sc.total>=cfg.th?"draft":"human"}
   return {a:a,sc:sc,route:route};
@@ -600,15 +622,18 @@ function highlight(text,spans){
   return out+esc(text.slice(pos));
 }
 function makeDraft(a,sc){
-  var L=[],multi=a.skus.length>1;
-  L.push("Subject: Quotation"+(sc.qty&&!multi?" for "+sc.qty+" pcs "+a.skus[0]:" for your inquiry"));
-  L.push("");L.push("Dear customer,");L.push("");L.push("Thank you for your inquiry. Here is our quotation:");L.push("");
-  a.skus.forEach(function(s){var k=SKUS[s];if(!k)return;
-    L.push("- "+s+" ("+k.name+")");L.push("  Unit price: "+money(k.avg)+(/fob/.test(a.low)?" FOB Shenzhen":""));
-    if(sc.qty&&!multi){L.push("  Quantity: "+sc.qty+" pcs  |  Total: "+money(k.avg*sc.qty));
-      L.push(sc.qty>k.stock?"  Stock now: "+k.stock+" pcs; the rest follows lead time of "+k.lead+" days.":"  In stock. Lead time: "+k.lead+" days after payment.")}
+  var L=[],multi=a.skus.length>1,mem=a.mem;
+  L.push("Subject: Quotation"+(a.qs.length&&!multi?" for "+a.qs[0].n+" pcs "+a.skus[0]:" for your inquiry"));
+  L.push("");L.push("Dear customer,");L.push("");L.push(mem?"Thank you for your order again. Here is our quotation:":"Thank you for your inquiry. Here is our quotation:");L.push("");
+  a.skus.forEach(function(s,i){var k=SKUS[s];if(!k)return;
+    var q=(a.qs.length===a.skus.length)?a.qs[i].n:(multi?0:(a.qs[0]?a.qs[0].n:0)),same=mem&&mem.sku===s,up=same?mem.price:k.avg;
+    L.push("- "+s+" ("+k.name+")");
+    L.push("  Unit price: "+money(up)+(/fob/.test(a.low)?" FOB Shenzhen":"")+(same?" (same as your last order, "+mem.date+")":""));
+    if(q){L.push("  Quantity: "+q+" pcs  |  Total: "+money(up*q));
+      L.push(q>k.stock?"  Stock now: "+k.stock+" pcs; the rest follows lead time of "+k.lead+" days.":"  In stock. Lead time: "+k.lead+" days after payment.")}
     else L.push("  Lead time: "+k.lead+" days after payment.")});
   if(sc.dest){L.push("");L.push("Destination noted: "+sc.dest.replace(/\b\w/g,function(c){return c.toUpperCase()})+".")}
+  if(multi&&a.logo){L.push("");L.push("Logo on packing: quoted as a split order per SKU. Artwork and MOQ to be confirmed by our sales.")}
   L.push("");L.push("Price is valid for 7 days. Please confirm to proceed with the PI.");L.push("");L.push("Best regards,");L.push("Sales team");
   return L.join("\n");
 }
@@ -638,9 +663,12 @@ function timeline(){
    ["“AI 写的邮件太长太正式，老客户看着生分。”","给老客户切简版语气，写进角色描述。","设计规则、写入角色描述、用金标集验证采纳率有没有涨","客户销售负责人：讨论哪些算老客户"],
    ["“阶梯价的档位不对，我们实际不是这样分的。”","发现是主数据缺失，改 prompt 解决不了，需要补一张阶梯价表。","发现问题、定义需要这张表、写清字段口径、验证 Agent 调出的价格对不对","客户 IT：建表、录数据、开只读权限"],
    ["“交期直接抄系统标准值，旺季不准。”","加旺季规则：交期自动加 7 天兜底，草稿里注明“旺季估算，以 PI 确认为准”。","设计规则逻辑、写入 prompt、回测准确率",""],
-   ["“客户发 send me best price，被判成 L2 直接模板回复了，其实是想砍价。”","加关键词规则：best price、discount、提到竞品的，升到 L3。","抓 badcase、加关键词规则、跑测试集确认准确率回升","销售：标注询盘等级"]
+   ["“客户发 send me best price，被判成 L2 直接模板回复了，其实是想砍价。”","加关键词规则：best price、discount、提到竞品的，升到 L3。","抓 badcase、加关键词规则、跑测试集确认准确率回升","销售：标注询盘等级"],
+   ["“客户发 ‘Hi, same as last time, 2000 pcs. Send PI.’，AI 只看字段，判成 L2 回了模板。人工看是 L3，因为认识这个客户，还要拉上次的成交价。”","要认出复购客户，Agent 必须有客户记忆字段。补上之后，识别到“和上次一样”就取上次成交的型号和价格，直接判 L3 起草。","对比 AI 和人工的判断，找出差在哪；定义要补哪些客户记忆字段；加规则，跑测试集回归",""],
+   ["“客户要三个 SKU 还要在包装上贴牌，被判成普通 L3，只报了一个 SKU。”","多 SKU 加贴牌，升到 L4，按 SKU 拆单报价，由销售把关后发。","抓 badcase、改分级规则、调整草稿格式、回归验证",""],
+   ["“客户问 ‘Do you supply OEM parts…? Just starting my business, can you send catalog first?’，因为有 OEM 被判成 L3，其实只是要目录。”","OEM 是资格词，不是意图词。要和型号、数量、报价这类意图词一起出现才升级；只有 OEM 加 catalog，降回 L2，发目录模板。","抓 badcase、区分资格词和意图词、改规则，跑测试集确认没有把真正的 OEM 询价也降下来",""]
   ];
-  document.getElementById("tl").innerHTML='<div class="tl">'+it.map(function(r){return '<div class="tli"><div class="q">'+r[0]+'</div><p class="ac2">→ '+r[1]+'</p><div class="who"><span class="tg me">我：'+r[2]+'</span>'+(r[3]?'<span class="tg ot">'+r[3]+'</span>':'')+'</div></div>'}).join("")+'</div><p class="hint">第 4 条，就是产品里“一条被判错的询盘”那一页。</p>';
+  document.getElementById("tl").innerHTML='<div class="tl">'+it.map(function(r){return '<div class="tli"><div class="q">'+r[0]+'</div><p class="ac2">→ '+r[1]+'</p><div class="who"><span class="tg me">我：'+r[2]+'</span>'+(r[3]?'<span class="tg ot">'+r[3]+'</span>':'')+'</div></div>'}).join("")+'</div><p class="hint">后三条都能在产品里“被判错的询盘”那一页逐条看；第 4 条相关的砍价询盘，见同一页的 Inshallah 例子。</p>';
 }
 function reveal(){
   var els=document.querySelectorAll(".rvl"),i;
@@ -667,13 +695,13 @@ function renderDetail(anim){
   var sent=S.status[c.id]==="sent";
   var steps=sc?[["分级",.5],["查数据",.95],["置信度评分",1.3],["结果",1.7]]:[["分级",.5],["结果",1.0]];
   h+='<div class="'+(anim?'anim':'')+'"><div class="stp">'+steps.map(function(x,i){return '<span class="s on" style="--d:'+x[1]+'s">'+x[0]+'</span>'+(i<steps.length-1?'<span class="ar">→</span>':'')}).join("")+'</div>';
-  h+='<div class="card rv" style="--d:0s"><div class="dh"><span class="av L'+a.level+'">'+esc(ini(c.sender))+'</span><div><b>'+esc(c.sender)+'</b><span class="sub">'+esc([c.co,c.cc].filter(function(v){return v!=="—"}).join(" · "))+' · '+esc(c.ch)+' · '+esc(c.time)+'</span></div><span style="margin-left:auto"></span>'+(a.urgent?'<span class="urg">加急</span>':'')+'<span class="rt '+(sent?"sent":r.route)+'">'+(sent?"已发送":RT[r.route])+'</span></div><p class="msg">'+highlight(c.text,a.spans)+'</p><div class="legend"><span><i style="background:var(--bad-soft)"></i>黑名单</span><span><i style="background:var(--blue-soft)"></i>硬升级</span><span><i style="background:var(--warn-soft)"></i>强升级</span><span><i style="background:var(--good-soft)"></i>软信号</span><span><i style="outline:1px dashed var(--line)"></i>客套话</span></div></div>';
+  h+='<div class="card rv" style="--d:0s"><div class="dh"><span class="av L'+a.level+'">'+esc(ini(c.sender))+'</span><div><b>'+esc(c.sender)+'</b><span class="sub">'+esc([c.co,c.cc].filter(function(v){return v!=="—"}).join(" · "))+' · '+esc(c.ch)+' · '+esc(c.time)+'</span></div><span style="margin-left:auto"></span>'+(a.urgent?'<span class="urg">加急</span>':'')+'<span class="rt '+(sent?"sent":r.route)+'">'+(sent?"已发送":RT[r.route])+'</span></div><p class="msg">'+highlight(c.text,a.spans)+'</p><div class="legend"><span><i style="background:var(--bad-soft)"></i>黑名单</span><span><i style="background:var(--blue-soft)"></i>硬升级</span><span><i style="background:var(--warn-soft)"></i>强升级</span><span><i style="background:var(--good-soft)"></i>软信号</span><span><i style="outline:1px dashed var(--blue)"></i>资格词</span><span><i style="outline:1px dashed var(--line)"></i>客套话</span></div></div>';
   h+='<div class="card rv" style="--d:.5s"><div class="hd"><span class="big badge L'+a.level+'">L'+a.level+'</span><div><b>'+LV[a.level]+'</b><div class="sub">AI 为什么这样分</div></div></div><ul class="why">'+a.why.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>';
   if(sc){
     var rows=a.skus.map(function(s){var k=SKUS[s];return k?'<tr><td>'+esc(s)+'</td><td>'+k.stock.toLocaleString("en-US")+'</td><td>'+money(k.avg)+'</td><td>'+fmt(k.stab)+'</td></tr>':'<tr><td>'+esc(s)+'</td><td colspan="3">示例库里没有这个型号</td></tr>'}).join("");
     var feats=[["历史匹配度",sc.hist,sc.nw.h,"近 90 天成交价是否稳定"],["SKU 完整度",sc.full,sc.nw.s,"型号规格库存是否齐全"],["参数齐全度",sc.par,sc.nw.p,"数量、目的地、包装"+(sc.miss.length?"（缺："+sc.miss.join("、")+"）":"")]];
     h+='<div class="card rv" style="--d:.95s"><h2>查到的数据与置信度</h2>'+(rows?'<div class="tw"><table class="t"><tr><th>型号</th><th>库存（pcs）</th><th>90 天成交均价</th><th>价格稳定度</th></tr>'+rows+'</table></div>':'<p class="hint" style="margin:0">询盘里没有可识别的型号。</p>')+
-    '<div class="sc" style="margin-top:12px">'+ring(sc.total,cfg.th)+'<div class="feat">'+feats.map(function(f){return '<div>'+f[0]+'<div class="sub">权重 '+fmt(f[2])+'</div></div><div><div class="track"><div class="fill" style="width:'+Math.round(f[1]*100)+'%"></div></div><div class="sub" style="margin-top:3px">'+esc(f[3])+'</div></div><div class="num">'+fmt(f[1])+'</div>'}).join("")+'</div></div>'+(sc.adj.length?'<p class="hint">软信号调整：'+sc.adj.map(esc).join("；")+'</p>':'')+'</div>';
+    (a.mem?'<div class="ck" style="margin-top:10px"><span class="y">客户记忆命中：'+esc(a.mem.name)+'（'+esc(a.mem.co)+'），上次成交 '+esc(a.mem.sku)+' × '+a.mem.qty+' pcs @ '+money(a.mem.price)+'，'+esc(a.mem.date)+'</span></div>':'')+'<div class="sc" style="margin-top:12px">'+ring(sc.total,cfg.th)+'<div class="feat">'+feats.map(function(f){return '<div>'+f[0]+'<div class="sub">权重 '+fmt(f[2])+'</div></div><div><div class="track"><div class="fill" style="width:'+Math.round(f[1]*100)+'%"></div></div><div class="sub" style="margin-top:3px">'+esc(f[3])+'</div></div><div class="num">'+fmt(f[1])+'</div>'}).join("")+'</div></div>'+(sc.adj.length?'<p class="hint">软信号调整：'+sc.adj.map(esc).join("；")+'</p>':'')+'</div>';
   }
   var D=sc?1.7:1.0;
   if(r.route==="draft"){
@@ -702,6 +730,9 @@ function renderRules(){
   '<p class="hint" id="nw" style="margin:-6px 0 12px"></p>'+ctl("th","转人工阈值",0.5,0.95,0.01,c.th)+
   '<div class="ctl"><label for="big">大单阈值（pcs）</label><select id="big" data-chg="big">'+[5000,10000,20000].map(function(n){return '<option value="'+n+'"'+(c.big===n?' selected':'')+'>'+n.toLocaleString("en-US")+'</option>'}).join("")+'</select></div>'+
   '<div class="ctl"><label class="ck2" style="justify-content:flex-start"><input type="checkbox" id="polite" data-chg="polite"'+(c.hedge==="polite"?' checked':'')+'><span>中东客户常见的 Inshallah 当作礼貌用语，不当作犹豫信号</span></label></div>'+
+  '<div class="ctl"><label class="ck2" style="justify-content:flex-start"><input type="checkbox" id="mem" data-chg="mem"'+(c.mem?' checked':'')+'><span>Agent 带客户记忆字段：认出“和上次一样”的复购客户，拉上次成交价</span></label></div>'+
+  '<div class="ctl"><label class="ck2" style="justify-content:flex-start"><input type="checkbox" id="oemGuard" data-chg="oemGuard"'+(c.oemGuard?' checked':'')+'><span>OEM 只是资格词：只有 OEM 加 catalog、没有型号数量时，降回 L2</span></label></div>'+
+  '<div class="ctl"><label class="ck2" style="justify-content:flex-start"><input type="checkbox" id="multi" data-chg="multi"'+(c.multi?' checked':'')+'><span>多 SKU 加贴牌升 L4，按 SKU 拆单报价</span></label></div>'+
   '<button class="btn ghost sm" data-act="reset">恢复默认</button></div><div id="rout"></div></div>';
   renderRulesOut();
 }
@@ -723,24 +754,53 @@ function renderRulesOut(){
 }
 
 /* ---------- 复盘 ---------- */
+var STORIES=[
+ {id:5,nm:"Inshallah 被当成犹豫",old:{hedge:"downgrade"},
+  sys:"系统的处理：用模板回复了目录和样品政策，没有生成报价。",
+  prob:"这位客户给了型号、数量、FOB，还连续两次要最低价。他要的是报价，拿到的却是一封目录邮件。价格敏感的客户遇到这种回复，很可能直接去问下一家。",
+  diag:["型号、数量 3000 pcs、FOB、best price 都是硬升级信号，按规则至少是 L3。","但最后一个词 <b>Inshallah</b>，在当时的规则里被当成犹豫信号，分级降了一级，落到 L2。（演示里用一条降级规则来示意当时的偏差。）","Inshallah 在中东客户的邮件里很常见，是一种礼貌用语，不是“我不确定要不要买”。"],
+  b:"Inshallah 属于犹豫信号，命中后分级降一级。",a:"Inshallah 视为礼貌用语，不参与分级，其余规则不变。",
+  res:"",quote:"这类中东客户的礼貌用语，不能当作拒绝的信号。"},
+ {id:8,nm:"“和上次一样”",old:{mem:false},
+  sys:"系统的处理：只看到数量，没有型号，判成 L2，回了一封要他补充型号、数量、目的地的模板。",
+  prob:"这是复购老客户，只说了一句“和上次一样”。AI 只看这条消息里的字段，认不出他是谁，把老客户当新客户回了模板。人工看到会判 L3。",
+  diag:["消息里只有数量，没有型号、目的地，只看字段，只能判 L2。","人工能判 L3，是因为认识这个客户，知道“上次”指什么，还要翻上次的成交价才能报。","所以关键不只是规则，而是 Agent 手里有没有客户记忆字段：有了，才能认出复购客户，知道上次买的型号，直接拉上次成交价。"],
+  b:"没有客户记忆字段，只看这一条消息里的字段。",a:"Agent 带客户记忆字段：认出“和上次一样”，取上次成交的型号和价格，判 L3 起草。",
+  res:"单价直接取上次成交价 US$0.79，草稿里注明与上次订单相同。",quote:"“和上次一样”，AI 得先知道上次是什么。"},
+ {id:9,nm:"多 SKU + 贴牌",old:{multi:false},
+  sys:"系统的处理：当成普通 L3，只对第一个 SKU 报了价，另外两个型号和贴牌都没有处理。",
+  prob:"客户一次要三个 SKU，还要在包装上印自己的 logo。AI 当成普通询价，只报了一个 SKU，另外两个丢了，贴牌也没提。这种单子需要拆单报价。",
+  diag:["三个型号、三个数量、一个目的地，字段很齐，所以被当成明确报价（L3）。","但多个 SKU 还要贴牌（our logo on packing），不能一口价报完，需要拆单报价。","所以这张单实际是 L4，应该由销售把关。"],
+  b:"多 SKU 和贴牌不升级，只取第一个 SKU 报价。",a:"多 SKU 加贴牌一起出现，升 L4，按 SKU 拆单报价，销售把关后发。",
+  res:"草稿按 SKU 分行列价，贴牌单独注明，不再漏项。",quote:"字段齐，不等于简单。多 SKU 加贴牌，是 L4。"},
+ {id:10,nm:"OEM 是资格词",old:{oemGuard:false},
+  sys:"系统的处理：因为出现 OEM，判成 L3，但没有型号也没有数量，置信度很低，转给了销售。",
+  prob:"这位客户刚起步，只想先要一份目录。AI 看到 OEM 就升到 L3，一个还没到报价阶段的客户占用了销售的时间。",
+  diag:["OEM 是硬升级信号，所以被判成 L3。","但 OEM 在这里是资格词：客户在问你们能不能做 OEM 件，不是在问价。","这句话真正的意图是 catalog。OEM 要和型号、数量、报价这类意图词一起出现才算升级；只有 OEM 加 catalog，应该降回 L2。"],
+  b:"只要出现 OEM，就升到 L3。",a:"OEM 是资格词。只有 OEM 加 catalog、没有型号数量，降回 L2，发目录模板。",
+  res:"",quote:"OEM 是资格词，不是意图词。"}
+];
 function renderStory(){
-  var BAD=CASES0[4],old=Object.assign({},DEF,{hedge:"downgrade"}),nw=DEF,step=S.story,h="";
+  var st=STORIES[S.sid],BAD=CASES0.filter(function(x){return x.id===st.id})[0],old=Object.assign({},DEF,st.old),nw=DEF,step=S.story,h="";
+  h+='<div class="chips">'+STORIES.map(function(x,i){return '<button class="chipb" data-act="sid" data-v="'+i+'" aria-pressed="'+(i===S.sid)+'">'+x.nm+'</button>'}).join("")+'</div>';
   h+='<div class="dots">'+["现象","定位","修改与验证","结果"].map(function(n,i){return '<span class="'+(i===step?'on':i<step?'done':'')+'">'+(i+1)+' · '+n+'</span>'}).join("")+'</div>';
   var ro=run(BAD,old),rn=run(BAD,nw);
   if(step===0){
-    h+='<div class="card"><h2>上线初版：这条询盘被判成了 L'+ro.a.level+'</h2><p class="msg">'+esc(BAD.text)+'</p><div class="hd" style="margin-top:12px"><span class="big badge L'+ro.a.level+' stamp">L'+ro.a.level+'</span><b>'+LV[ro.a.level]+'</b></div><p style="margin:0">系统的处理：用模板回复了目录和样品政策，没有生成报价。</p></div>'+
-    '<div class="act human"><h3>问题在哪里？</h3><p style="margin:0">这位客户给了型号、数量、FOB，还连续两次要最低价。他要的是报价，拿到的却是一封目录邮件。价格敏感的客户遇到这种回复，很可能直接去问下一家。</p></div><div class="acts"><button class="btn" data-act="snext">继续：我是怎么定位原因的</button></div>';
+    h+='<div class="card"><h2>上线初版：这条询盘被判成了 L'+ro.a.level+'</h2><p class="msg">'+esc(BAD.text)+'</p><div class="hd" style="margin-top:12px"><span class="big badge L'+ro.a.level+' stamp">L'+ro.a.level+'</span><b>'+LV[ro.a.level]+'</b></div><p style="margin:0">'+st.sys+'</p></div>'+
+    '<div class="act human"><h3>问题在哪里？</h3><p style="margin:0">'+st.prob+'</p></div><div class="acts"><button class="btn" data-act="snext">继续：我是怎么定位原因的</button></div>';
   } else if(step===1){
-    h+='<div class="card"><h2>定位：哪一个信号把它拉下来了</h2><p class="msg pulse">'+highlight(BAD.text,ro.a.spans)+'</p><ul class="why" style="margin-top:12px"><li>型号、数量 3000 pcs、FOB、best price 都是硬升级信号，按规则至少是 L3。</li><li>但最后一个词 <b>Inshallah</b>，在当时的规则里被当成犹豫信号，分级降了一级，落到 L2。（演示里用一条降级规则来示意当时的偏差。）</li><li>Inshallah 在中东客户的邮件里很常见，是一种礼貌用语，不是“我不确定要不要买”。</li></ul></div><div class="acts"><button class="btn ghost" data-act="sprev">上一步</button><button class="btn" data-act="snext">继续：我改了什么</button></div>';
+    h+='<div class="card"><h2>定位：是哪个信号、哪个环节出了问题</h2><p class="msg pulse">'+highlight(BAD.text,ro.a.spans)+'</p><ul class="why" style="margin-top:12px">'+st.diag.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul></div><div class="acts"><button class="btn ghost" data-act="sprev">上一步</button><button class="btn" data-act="snext">继续：我改了什么</button></div>';
   } else if(step===2){
-    var tb=CASES0.map(function(x,ri){var o=run(x,old).a.level,n=run(x,nw).a.level,ch=o!==n;return '<tr style="--r:'+(ri+1)+'"'+(ch?' class="diff"':'')+'><td>'+x.id+'</td><td>'+esc(x.tag)+'</td><td><span class="badge L'+o+'">L'+o+'</span></td><td><span class="badge L'+n+'">L'+n+'</span></td><td>'+(ch?'已修正':'不变')+'</td></tr>'}).join("");
-    h+='<div class="card"><h2>修改：把 Inshallah 当作礼貌用语</h2><div class="cols"><div class="col before"><h4>修改前</h4><p style="margin:0">Inshallah 属于犹豫信号，命中后分级降一级。</p></div><div class="col after"><h4>修改后</h4><p style="margin:0">Inshallah 视为礼貌用语，不参与分级，其余规则不变。</p></div></div></div>'+
-    '<div class="card"><h2>回归验证：别的询盘有没有被连带影响</h2><div class="tw"><table class="t stag"><tr><th>#</th><th>询盘类型</th><th>修改前</th><th>修改后</th><th></th></tr>'+tb+'</table></div><p class="hint">示意：用这 7 条询盘重跑，只有第 5 条变化。真实项目里我用测试集做同样的回归。</p></div><div class="acts"><button class="btn ghost" data-act="sprev">上一步</button><button class="btn" data-act="snext">继续：看修正后的结果</button></div>';
+    var chg=[];
+    var tb=CASES0.map(function(x,ri){var o=run(x,old).a.level,n=run(x,nw).a.level,ch=o!==n;if(ch)chg.push(x.id);return '<tr style="--r:'+(ri+1)+'"'+(ch?' class="diff"':'')+'><td>'+x.id+'</td><td>'+esc(x.tag)+'</td><td><span class="badge L'+o+'">L'+o+'</span></td><td><span class="badge L'+n+'">L'+n+'</span></td><td>'+(ch?'已修正':'不变')+'</td></tr>'}).join("");
+    h+='<div class="card"><h2>修改</h2><div class="cols"><div class="col before"><h4>修改前</h4><p style="margin:0">'+st.b+'</p></div><div class="col after"><h4>修改后</h4><p style="margin:0">'+st.a+'</p></div></div></div>'+
+    '<div class="card"><h2>回归验证：别的询盘有没有被连带影响</h2><div class="tw"><table class="t stag"><tr><th>#</th><th>询盘类型</th><th>修改前</th><th>修改后</th><th></th></tr>'+tb+'</table></div><p class="hint">示意：用这 '+CASES0.length+' 条询盘重跑，只有第 '+chg.join("、")+' 条变化。真实项目里我用测试集做同样的回归。</p></div><div class="acts"><button class="btn ghost" data-act="sprev">上一步</button><button class="btn" data-act="snext">继续：看修正后的结果</button></div>';
   } else {
-    h+='<div class="card"><h2>修正后：这条询盘现在是 L'+rn.a.level+'</h2><div class="hd"><span class="badge L'+ro.a.level+'" style="text-decoration:line-through;opacity:.65">L'+ro.a.level+'</span><span class="arrowx">→</span><span class="big badge L'+rn.a.level+' stamp" style="--sd:.5s">L'+rn.a.level+'</span><b>'+LV[rn.a.level]+'</b></div><div class="anim" style="--rd:.9s"><div class="sc">'+ring(rn.sc.total,DEF.th)+'<p style="margin:0;flex:1;min-width:220px">置信度 '+fmt(rn.sc.total)+'，高于阈值 '+fmt(DEF.th)+'，生成报价草稿，等销售确认后发出。</p></div></div></div><div class="quote">这类中东客户的礼貌用语，不能当作拒绝的信号。</div>'+
+    var tail=rn.sc?'<div class="anim" style="--rd:.9s"><div class="sc">'+ring(rn.sc.total,DEF.th)+'<p style="margin:0;flex:1;min-width:220px">置信度 '+fmt(rn.sc.total)+'，'+(rn.route==="draft"?'高于阈值 '+fmt(DEF.th)+'，生成报价草稿，等销售确认后发出。':'低于阈值 '+fmt(DEF.th)+'，转人工。')+(st.res?st.res:'')+'</p></div></div>':'<p style="margin:0">AI 用目录模板直接回复，销售不用介入。客户补充型号和数量后，会重新进入分级。</p>';
+    h+='<div class="card"><h2>修正后：这条询盘现在是 L'+rn.a.level+'</h2><div class="hd"><span class="badge L'+ro.a.level+'" style="text-decoration:line-through;opacity:.65">L'+ro.a.level+'</span><span class="arrowx">→</span><span class="big badge L'+rn.a.level+' stamp" style="--sd:.5s">L'+rn.a.level+'</span><b>'+LV[rn.a.level]+'</b></div>'+tail+'</div><div class="quote">'+st.quote+'</div>'+
     '<div class="acts"><button class="btn ghost" data-act="sprev">上一步</button><button class="btn" data-act="gowb5">到工作台看这条</button><button class="btn ghost" data-act="tab" data-v="rules">自己调调规则试试</button><button class="btn ghost" data-act="sagain">重新看一遍</button></div>';
   }
-  document.getElementById("view").innerHTML=ctx('这是销售反馈后，我定位原因、修改规则、做回归验证的完整过程。')+h;
+  document.getElementById("view").innerHTML=ctx('这是销售反馈后，我定位原因、修改规则、做回归验证的完整过程。上面可以切换不同的判错例子。')+h;
 }
 
 function render(){
@@ -764,7 +824,8 @@ document.addEventListener("click",function(e){
   else if(a==="snext"){S.story++;renderStory();toWin()}
   else if(a==="sprev"){S.story--;renderStory()}
   else if(a==="sagain"){S.story=0;renderStory();toWin()}
-  else if(a==="gowb5"){S.cur=5;S.anim=true;S.tab="wb";render();toWin()}
+  else if(a==="sid"){S.sid=parseInt(v,10);S.story=0;renderStory()}
+  else if(a==="gowb5"){S.cur=STORIES[S.sid].id;S.anim=true;S.tab="wb";render();toWin()}
 });
 document.addEventListener("input",function(e){
   var id=e.target.getAttribute&&e.target.getAttribute("data-in");if(!id)return;
@@ -775,6 +836,7 @@ document.addEventListener("change",function(e){
   var id=e.target.getAttribute&&e.target.getAttribute("data-chg");if(!id)return;
   if(id==="big")S.cfg.big=parseInt(e.target.value,10);
   if(id==="polite")S.cfg.hedge=e.target.checked?"polite":"downgrade";
+  if(id==="mem"||id==="oemGuard"||id==="multi")S.cfg[id]=e.target.checked;
   renderRulesOut();
 });
 render();
