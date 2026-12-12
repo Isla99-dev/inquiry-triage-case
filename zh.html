@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>询盘分级路由演示 · Chinese version</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400&family=Noto+Serif+SC:wght@400&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#000;--bg2:#06060a;--card:#0a0a0c;--ink:#fcfdff;--muted:#a1a4a5;--line:rgba(255,255,255,.10);
+  --accent:#fcfdff;--accent-soft:rgba(255,255,255,.07);
+  --blue:#3b9eff;--blue-soft:rgba(59,158,255,.13);
+  --good:#11ff99;--good-soft:rgba(17,255,153,.10);--warn:#ff801f;--warn-soft:rgba(255,128,31,.13);
+  --bad:#ff5c78;--bad-soft:rgba(255,32,71,.14);--info:#a1a4a5;--info-soft:rgba(255,255,255,.05);--bar:#000;
+  --hair2:rgba(255,255,255,.14);
+  --sans:Inter,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --serif:"Instrument Serif","Noto Serif SC","Songti SC","Source Han Serif SC",Georgia,serif;
+  --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+  --shadow:none;
+}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65}
+h1,h2,h3,h4{margin:0;font-weight:600;text-wrap:balance}
+button,select,textarea,input{font:inherit;color:inherit}
+button:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.bar{background:var(--bar);color:#fff}
+.bar .in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font-weight:600;font-size:17px;letter-spacing:.01em}
+.logo small{font-weight:400;opacity:.7;margin-left:8px;font-size:12px}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav button{border:0;background:transparent;color:rgba(255,255,255,.72);padding:7px 14px;border-radius:8px;cursor:pointer;font-size:14px}
+.nav button[aria-pressed="true"]{background:rgba(255,255,255,.16);color:#fff;font-weight:500}
+.demo{margin-left:auto;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.4)}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 16px 48px}
+.note{background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn);border-radius:8px;padding:8px 14px;font-size:13px;margin-bottom:14px}
+
+.badge{font-family:var(--mono);font-size:12px;font-weight:500;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.L1{background:var(--info-soft);color:var(--info)}
+.L2{background:var(--blue-soft);color:var(--blue)}
+.L3{background:var(--good-soft);color:var(--good)}
+.L4{background:var(--warn-soft);color:var(--warn)}
+.rt{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.rt.draft{border-color:var(--good);color:var(--good)}
+.rt.human{border-color:var(--warn);color:var(--warn)}
+.rt.auto{border-color:var(--blue);color:var(--blue)}
+.rt.sent{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.urg{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--bad-soft);color:var(--bad)}
+
+.wb{display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.wb{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chipb{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 11px;font-size:12.5px;cursor:pointer;color:var(--muted)}
+.chipb[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left-width:4px;border-radius:10px;padding:9px 12px;cursor:pointer;box-shadow:var(--shadow)}
+.item[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.item .top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px}
+.item .tag{font-size:13px;font-weight:500}
+.item .pv{font-size:12.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .meta{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap}
+.item.b1{border-left-color:var(--info)}.item.b2{border-left-color:var(--accent)}.item.b3{border-left-color:var(--good)}.item.b4{border-left-color:var(--warn)}
+.item.flagged{outline:1px dashed var(--bad)}
+details.newq{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+details.newq summary{cursor:pointer;font-size:13.5px}
+details.newq textarea{width:100%;min-height:84px;margin:8px 0;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card h2{font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.hd .big{font-family:var(--mono);font-size:22px;font-weight:500;padding:1px 14px;border-radius:10px}
+.msg{font-family:var(--mono);font-size:13.5px;line-height:1.8;white-space:pre-wrap;word-break:break-word;margin:0;background:var(--info-soft);border-radius:8px;padding:12px 14px}
+mark{border-radius:3px;padding:0 2px;color:inherit}
+mark.k-black{background:var(--bad-soft);color:var(--bad)}
+mark.k-hard{background:var(--blue-soft);color:var(--blue)}
+mark.k-strong{background:var(--warn-soft);color:var(--warn)}
+mark.k-soft{background:var(--good-soft);color:var(--good)}
+mark.k-qual{background:var(--blue-soft);color:var(--blue);outline:1px dashed var(--blue)}
+mark.k-polite{background:var(--card);color:var(--muted);outline:1px dashed var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12px;color:var(--muted)}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:4px;vertical-align:-1px}
+ul.why{margin:0;padding-left:18px}ul.why li{margin:3px 0}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}
+table.t th,table.t td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+table.t th{color:var(--muted);font-weight:500;font-size:12.5px}
+table.t tr.diff td{background:var(--warn-soft)}
+.tw{overflow-x:auto;overflow-y:hidden}
+.sc{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.ring{position:relative;width:116px;height:116px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--mono)}
+.ring .v b{font-size:24px;font-weight:500}.ring .v span{font-size:11px;color:var(--muted)}
+.feat{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:8px 12px;align-items:center;font-size:13.5px;flex:1;min-width:260px}
+.track{height:10px;background:var(--info-soft);border-radius:5px;overflow:hidden}
+.fill{height:100%;background:var(--accent);border-radius:5px}
+.num{font-family:var(--mono);text-align:right}
+.sub{font-size:12px;color:var(--muted)}
+.hint{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.act{border-top:5px solid;border-radius:14px;padding:16px 18px;margin-bottom:12px;border-left:1px solid;border-right:1px solid;border-bottom:1px solid}
+.act.draft{background:var(--good-soft);border-color:var(--good)}
+.act.human{background:var(--warn-soft);border-color:var(--warn)}
+.act.auto{background:var(--blue-soft);border-color:var(--blue)}
+.act.filter{background:var(--info-soft);border-color:var(--info)}
+.act h3{font-size:16px;margin-bottom:6px}
+textarea.draft{width:100%;min-height:230px;font-family:var(--mono);font-size:13px;line-height:1.7;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;resize:vertical}
+.ck{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.ck span{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.ck .y::before{content:"✓ ";color:var(--good)}.ck .n::before{content:"✕ ";color:var(--bad)}
+.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;padding:8px 16px;cursor:pointer;font-size:14px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.sent{background:transparent;color:var(--good);border-color:var(--good);cursor:default}
+.btn.sm{padding:5px 12px;font-size:13px}
+.flagbox{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13.5px;margin-top:6px}
+.flagbox select{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--card)}
+.flagged-note{background:var(--bad-soft);color:var(--bad);border-radius:8px;padding:6px 12px;font-size:13px}
+
+.rules{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.rules{grid-template-columns:minmax(0,1fr)}}
+.ctl{margin-bottom:14px}
+.ctl label{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:2px}
+.ctl label b{font-family:var(--mono);font-weight:500}
+.ctl input[type=range]{width:100%;accent-color:var(--accent)}
+.ctl select{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--card);width:100%}
+.ctl .ck2{display:flex;gap:8px;align-items:flex-start;font-size:13.5px}
+.bars{display:grid;grid-template-columns:96px minmax(0,1fr) 34px;gap:6px 10px;align-items:center;font-size:13px}
+
+.dots{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.dots span{font-size:12.5px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.dots .on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:500}
+.dots .done{border-color:var(--accent);color:var(--accent)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.cols{grid-template-columns:minmax(0,1fr)}}
+.col{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.col.before{border-color:var(--bad);background:var(--bad-soft)}.col.after{border-color:var(--good);background:var(--good-soft)}
+.col h4{font-size:13px;margin-bottom:6px}
+.acts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.quote{border-left:3px solid var(--accent);padding:2px 0 2px 12px;color:var(--muted);margin:10px 0}
+.hero{background:linear-gradient(135deg,var(--bar),var(--accent));color:#fff;border-radius:14px;padding:22px 24px;margin-bottom:14px}
+.hero .eb{font-family:var(--mono);font-size:12px;opacity:.8}
+.hero h1{font-size:24px;margin:6px 0 8px;letter-spacing:-.01em}
+.hero p{margin:0;max-width:72ch;opacity:.93}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+@media (max-width:760px){.g3{grid-template-columns:minmax(0,1fr)}}
+.g3 .card{margin:0}
+.g3 ul,.bgl{margin:0;padding-left:18px}.g3 li,.bgl li{margin:4px 0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+@media (max-width:760px){.g2{grid-template-columns:minmax(0,1fr)}}
+.g2 .card{margin:0}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:860px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.route{grid-template-columns:minmax(0,1fr)}}
+.route button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;cursor:pointer}
+.route button b{display:block;font-size:14px;margin-bottom:2px}
+.route button span{font-size:12.5px;color:var(--muted)}
+.route .n{font-family:var(--mono);color:var(--accent);font-size:12px}
+.ctx{font-size:13px;color:var(--muted);margin:0 0 12px;padding:8px 12px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0}
+
+.foot{font-size:12.5px;color:var(--muted);margin:26px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+/* inbox */
+.inbox{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.row{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;padding:11px 12px;border:0;border-bottom:1px solid var(--line);width:100%;text-align:left;background:transparent;cursor:pointer;color:var(--ink)}
+.row:last-child{border-bottom:0}
+.row:hover{background:var(--info-soft)}
+.row[aria-current="true"]{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px}
+.row .n1{display:flex;justify-content:space-between;gap:6px;font-weight:600;font-size:13.5px}
+.row .n1 span.t{font-weight:400;font-size:12px;color:var(--muted);white-space:nowrap}
+.row .co{font-size:12px;color:var(--muted)}
+.row .pv{font-size:12.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+.row .co{display:block}.row .meta{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;align-items:center}
+.row.flagged .av{outline:2px dashed var(--bad);outline-offset:2px}
+.ch2{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px}
+.dh{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.dh .av{width:44px;height:44px;font-size:15px}
+.dh b{font-size:16px}.dh .sub{display:block}
+/* pipeline animation */
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes lit{from{background:var(--card);border-color:var(--line);color:var(--muted)}to{background:var(--accent);border-color:var(--accent);color:#fff}}
+.anim .rv{animation:up .45s both;animation-delay:var(--d,0s)}
+.stp{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px;font-size:12.5px}
+.stp .s{padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.stp .s.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:500}
+.anim .stp .s.on{animation:lit .3s both;animation-delay:var(--d,0s)}
+.stp .ar{color:var(--muted)}
+/* process page */
+.chap{display:flex;gap:12px;align-items:baseline;margin-bottom:12px}
+.chap .no{font-family:var(--mono);font-size:26px;font-weight:500;color:var(--accent);line-height:1}
+.chap h2{font-size:17px}
+.sq{display:grid;grid-template-columns:repeat(40,1fr);gap:2px;margin:10px 0 6px}
+.sq i{aspect-ratio:1;background:var(--line);border-radius:2px;display:block}
+.sq i.h{background:var(--accent)}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}
+.fb{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:13px}
+.fb.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.fb.ok{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+.fb.ac{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.fb.wn{border-color:var(--warn);background:var(--warn-soft);color:var(--warn)}
+.flow .ar{color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}
+.tile .lb{font-size:12.5px;color:var(--muted)}
+.tile .big{font-size:26px;font-weight:600;line-height:1.2;margin:6px 0;font-variant-numeric:tabular-nums}
+.tile .big s{color:var(--muted);font-weight:400;font-size:17px;margin-right:4px}
+.tile .big b{color:var(--accent)}
+.tile .def{font-size:12px;color:var(--muted);line-height:1.5}
+.tl{position:relative;padding-left:28px}
+.tl:before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tli{position:relative;margin-bottom:16px}
+.tli:before{content:"";position:absolute;left:-26px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--card)}
+.tli .q{background:var(--info-soft);border-radius:10px;padding:8px 12px;font-size:14px}
+.tli .ac2{margin:6px 0 0;font-size:14px}
+.who{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:12.5px}
+.tg{padding:2px 10px;border-radius:999px}
+.tg.me{background:var(--accent-soft);color:var(--accent)}
+.tg.ot{background:var(--info-soft);color:var(--muted)}
+
+/* ---- motion ---- */
+@keyframes stamp{from{opacity:0;transform:scale(2.2)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--bad)}100%{box-shadow:0 0 0 9px transparent}}
+@keyframes flash{from{background:var(--card)}to{background:var(--warn-soft)}}
+@keyframes inl{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes inr{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@keyframes hl{from{background:var(--line);transform:scale(.55)}to{background:var(--accent);transform:none}}
+@keyframes fillring{from{stroke-dasharray:0 1000}}
+@keyframes growbar{from{width:0}}
+.enter>*{animation:up .5s both}
+.enter>*:nth-child(2){animation-delay:.12s}.enter>*:nth-child(3){animation-delay:.24s}.enter>*:nth-child(4){animation-delay:.36s}
+.enter>*:nth-child(5){animation-delay:.48s}.enter>*:nth-child(6){animation-delay:.6s}.enter>*:nth-child(7){animation-delay:.72s}
+.enter .g3>.card,.enter .g2>.card,.enter .route>button,.enter .tiles>.tile,.enter .tli{animation:up .5s both}
+.enter .g3>:nth-child(2),.enter .g2>:nth-child(2),.enter .route>:nth-child(2),.enter .tiles>:nth-child(2),.enter .tli:nth-child(2){animation-delay:.15s}
+.enter .g3>:nth-child(3),.enter .route>:nth-child(3),.enter .tiles>:nth-child(3),.enter .tli:nth-child(3){animation-delay:.3s}
+.enter .route>:nth-child(4),.enter .tiles>:nth-child(4),.enter .tli:nth-child(4){animation-delay:.45s}
+.enter .tiles>:nth-child(5){animation-delay:.6s}
+.enter .col.before{animation:inl .5s both .1s}
+.enter .col.after{animation:inr .5s both .35s}
+.rvl.in .sq i.h{animation:hl .4s both;animation-delay:calc(.5s + var(--j,0)*45ms)}
+.stamp{animation:stamp .45s both;animation-delay:var(--sd,.5s)}
+.msg.pulse mark.k-black{animation:pulse 1.1s ease-out .7s 3}
+.enter table.t.stag tr{animation:up .4s both;animation-delay:calc(.3s + var(--r,0)*.1s)}
+.enter table.t.stag tr.diff td{animation:flash .6s both;animation-delay:1.5s}
+.anim .ring circle:last-of-type{animation:fillring 1s ease-out both;animation-delay:var(--rd,1.3s)}
+.anim .fill{animation:growbar .8s ease-out both;animation-delay:var(--rd,1.3s)}
+.arrowx{font-size:20px;color:var(--muted)}
+
+
+/* ===== Resend-style case-study layout ===== */
+body{font-size:15.5px;font-feature-settings:"ss01","ss03"}
+h1,h2,h3,h4{font-weight:500}
+.w{max-width:1160px;margin:0 auto;padding:0 28px}
+section{scroll-margin-top:64px}
+.top{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.72);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:20px;height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px;color:var(--ink);text-decoration:none}
+.brand:before{content:"";width:18px;height:18px;border-radius:5px;border:1px solid rgba(255,255,255,.4);display:inline-block}
+.brand{white-space:nowrap;flex:none}
+@media (max-width:760px){.brand small{display:none}}
+.brand small{font-weight:400;font-size:12px;color:var(--muted);margin-left:2px}
+.anc{display:flex;gap:2px;margin-left:12px;overflow-x:auto}
+.anc a{color:rgba(252,253,255,.7);text-decoration:none;font-size:13.5px;padding:6px 10px;border-radius:8px;white-space:nowrap}
+.anc a:hover{background:var(--info-soft);color:var(--ink)}
+.top .tag{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+@media (max-width:760px){.top .tag{display:none}}
+.eb{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted);margin-bottom:16px;display:inline-block;border:1px solid var(--hair2);border-radius:9999px;padding:4px 14px}
+.sec{padding:96px 0;border-top:1px solid rgba(255,255,255,.06);position:relative}
+.sec h2.h{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4.6vw,52px);line-height:1.1;letter-spacing:-.5px;margin-bottom:16px}
+.sec h2.h:last-child{margin-bottom:32px}
+.sec p.lede{font-size:18px;line-height:1.55;color:rgba(252,253,255,.7);max-width:60ch;margin:0 0 32px}
+.rvl{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rvl.in{opacity:1;transform:none}
+/* hero */
+.hero2{position:relative;padding:48px 0 64px;text-align:center;overflow:hidden}
+.glow{position:absolute;pointer-events:none;animation:hglow 7s ease-in-out infinite}
+.glow.o{left:-200px;top:-180px;width:820px;height:640px;background:radial-gradient(closest-side,rgba(255,89,0,.22),transparent)}
+.glow.b{right:-220px;top:120px;width:860px;height:720px;background:radial-gradient(closest-side,rgba(0,117,255,.34),transparent);opacity:.5}
+@keyframes hglow{0%,100%{opacity:.8}50%{opacity:1}}
+.hero2 .w{position:relative}
+.hu{animation:hup .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--hd,0s)}
+@keyframes hup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero2 h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,6vw,68px);line-height:1.08;letter-spacing:-.7px;margin:4px 0 0}
+.hero2 h1 span{color:rgba(252,253,255,.6)}
+.hero2 h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,3vw,38px);line-height:1.22;letter-spacing:-.4px;margin:16px auto 0;max-width:980px}
+.hero2 .role{font-size:13.5px;color:var(--muted);margin:18px 0 0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+.cta a{text-decoration:none;font-size:14px;font-weight:500;padding:10px 18px;border-radius:8px;border:1px solid var(--hair2);color:var(--ink)}
+.cta a.p{background:#fcfdff;color:#000;border-color:#fcfdff}
+.cta a.p:hover{background:#e8eaee}
+.cta a:not(.p):hover{background:var(--info-soft)}
+.hpan{display:grid;grid-template-columns:1.25fr .9fr .95fr;gap:16px;margin-top:38px;text-align:left}
+@media (max-width:900px){.hpan{grid-template-columns:minmax(0,1fr)}}
+.pn{border:1px solid var(--hair2);border-radius:12px;background:var(--card);overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.pn.deep{background:var(--bg2)}
+.pn .ph{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.06);font-family:var(--mono);font-size:11px;color:#888e90;display:flex;align-items:center;gap:8px}
+.pn .ph i{width:8px;height:8px;border-radius:9999px;background:#464a4d;display:block}
+.pn .ph i+i{margin-left:-2px}
+.pn .pb{padding:14px 18px;flex:1}
+.code{font-family:var(--mono);font-size:13px;line-height:1.7;color:rgba(252,253,255,.86)}
+.cl{opacity:0;white-space:pre-wrap;animation:hln 11s infinite both;animation-delay:calc(var(--i)*.45s)}
+@keyframes hln{0%{opacity:0;transform:translateY(4px)}4%{opacity:1;transform:none}86%{opacity:1}94%,100%{opacity:0}}
+.code .k{color:#888e90}.code .o{color:#ff801f}.code .y{color:#ffc53d}
+.cur{display:inline-block;width:7px;height:14px;background:#fcfdff;vertical-align:-2px;animation:hcur 1s steps(1) infinite}
+@keyframes hcur{0%,49%{opacity:1}50%,100%{opacity:0}}
+.rs{opacity:0;animation:hres 11s infinite both}
+@keyframes hres{0%,52%{opacity:0;transform:translateY(6px)}58%,86%{opacity:1;transform:none}94%,100%{opacity:0}}
+.rbig{font-family:var(--serif);font-size:32px;line-height:1.12}
+.rsub{font-size:13px;color:var(--muted);line-height:1.55;margin-top:10px}
+.ag{opacity:0;animation:htl 11s infinite both;animation-delay:var(--d)}
+@keyframes htl{0%{opacity:0;transform:translateY(5px)}3%{opacity:1;transform:none}88%{opacity:1}95%,100%{opacity:0}}
+.ag+.ag{margin-top:13px}
+.ag .r{display:flex;justify-content:space-between;gap:10px;font-size:12.5px}
+.ag .r em{font-style:normal;font-family:var(--mono);font-size:11px;color:#888e90;text-align:right}
+.agt{position:relative;height:8px;margin-top:7px;background:rgba(255,255,255,.05);border-radius:4px;overflow:hidden}
+.agt i{position:absolute;top:0;bottom:0;border-radius:4px;opacity:.9;transform-origin:left;transform:scaleX(0);animation:hsx 11s infinite both;animation-delay:var(--d)}
+@keyframes hsx{0%,4%{transform:scaleX(0)}20%,88%{transform:scaleX(1)}95%,100%{transform:scaleX(0)}}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:32px;text-align:left}
+@media (max-width:700px){.hstats{grid-template-columns:minmax(0,1fr);gap:16px}}
+.hstats>div{padding:0 24px;border-left:1px solid rgba(255,255,255,.06)}
+.hstats>div:first-child{padding-left:0;border-left:0}
+.hstats .l{font-family:var(--mono);font-size:12px;color:#888e90}
+.hstats .n{font-family:var(--serif);font-size:42px;line-height:1.12;margin-top:4px;font-variant-numeric:tabular-nums}
+.hstats .n s{color:#888e90;text-decoration:none;font-size:30px}
+.hstats .n b{font-weight:400}
+.hero2 .hint{text-align:left;margin-top:12px}
+/* problem */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:28px}}
+.obs{list-style:none;padding:0;margin:0}
+.obs li{padding:16px 0;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:16px}
+.obs li b{font-family:var(--mono);color:var(--muted);font-weight:400}
+.sq{grid-template-columns:repeat(40,1fr)}
+.sq i{background:rgba(255,255,255,.08)}
+.sq i.h{background:#fcfdff}
+/* decision */
+.dark{background:var(--bg)}
+.dark:before{content:"";position:absolute;left:-160px;top:40px;width:700px;height:560px;background:radial-gradient(closest-side,rgba(255,89,0,.16),transparent);pointer-events:none}
+.dark>.w{position:relative}
+.dgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px}
+@media (max-width:860px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.dcard{border-radius:12px;padding:22px 24px;border:1px solid var(--hair2);background:var(--card)}
+.dcard h3{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--muted);margin-bottom:14px}
+.dcard.no{opacity:.85}
+.dcard.no .fb:last-child{text-decoration:line-through;color:var(--muted)}
+.dcard.yes{border-color:rgba(255,255,255,.3)}
+.dcard .fb{background:var(--bg2)}
+.quote2{font-family:var(--serif);font-size:clamp(26px,3.8vw,40px);line-height:1.25;margin:44px 0 22px;max-width:30ch}
+.quote2 span{color:#ff801f}
+.gchips{display:flex;gap:8px;flex-wrap:wrap}
+.gchips span{border:1px solid var(--hair2);border-radius:9999px;padding:5px 14px;font-size:13.5px;color:rgba(252,253,255,.86)}
+.dark .small{font-size:12.5px;color:var(--muted);margin-top:18px;max-width:70ch;line-height:1.7}
+/* product window */
+.win{background:var(--bg2);border:1px solid var(--hair2);border-radius:16px;overflow:hidden;position:relative}
+.wbar{display:flex;align-items:center;gap:14px;padding:10px 16px;background:var(--card);border-bottom:1px solid rgba(255,255,255,.06);flex-wrap:wrap}
+.dots3{display:flex;gap:6px}.dots3 i{width:10px;height:10px;border-radius:50%;background:#464a4d;display:block}
+.win .nav{display:flex;gap:4px;margin-left:8px;flex-wrap:wrap}
+.win .nav button{border:0;background:transparent;color:var(--muted);padding:6px 14px;border-radius:8px;cursor:pointer;font-size:14px}
+.win .nav button:hover{color:var(--ink)}
+.win .nav button[aria-pressed="true"]{background:#fcfdff;color:#000;font-weight:500}
+.win .wt{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:#888e90}
+#view{padding:20px}
+/* results */
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0;background:var(--bg);border:1px solid var(--hair2);border-radius:12px;overflow:hidden}
+.nm{padding:26px 26px 24px;box-shadow:inset -1px -1px 0 rgba(255,255,255,.08)}
+.nm .lb{font-family:var(--mono);font-size:12px;color:#888e90}
+.nm .big2{font-family:var(--serif);font-size:38px;font-weight:400;line-height:1.15;margin:8px 0;font-variant-numeric:tabular-nums}
+.nm .big2 s{color:#888e90;text-decoration:none;font-size:26px}
+.nm .big2 b{font-weight:400}
+.nm .def{font-size:12.5px;color:var(--muted);line-height:1.65}
+/* iterate */
+.tl{max-width:760px}
+/* scope */
+.sc2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+@media (max-width:760px){.sc2{grid-template-columns:minmax(0,1fr)}}
+.sc2 .card{margin:0}
+.sc2 ul{margin:0;padding-left:18px}.sc2 li{margin:6px 0}
+footer.f{padding:34px 0 64px;border-top:1px solid rgba(255,255,255,.06);font-size:12.5px;color:var(--muted);line-height:1.7}
+.pq{margin:24px 0 0;padding:16px 20px;border-left:2px solid var(--hair2);background:var(--card);border-radius:0 12px 12px 0;font-family:var(--serif);font-size:20px;line-height:1.55}
+.pq cite{display:block;font-family:var(--sans);font-style:normal;font-size:12.5px;color:var(--muted);margin-top:8px}
+.sig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+@media (max-width:860px){.sig{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.sig{grid-template-columns:minmax(0,1fr)}}
+.sig>div{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
+.sig h4{font-size:13.5px;margin-bottom:2px}
+.sig .sb{font-size:12px;color:var(--muted);margin-bottom:8px}
+.sig code{display:inline-block;font-family:var(--mono);font-size:12px;border-radius:5px;padding:1px 7px;margin:2px 3px 2px 0}
+.sig .a code{background:var(--blue-soft);color:var(--blue)}
+.sig .b code{background:var(--warn-soft);color:var(--warn)}
+.sig .c code{background:var(--good-soft);color:var(--good)}
+.sig .d code{background:var(--info-soft);color:var(--info)}
+.bc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.bc{grid-template-columns:minmax(0,1fr)}}
+.bc .card{margin:0}
+.bc .msg{margin:8px 0 10px}
+.bc .res{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.v3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.v3{grid-template-columns:minmax(0,1fr)}}
+.v3 .card{margin:0}
+.v3 .no2{font-family:var(--mono);color:var(--muted);font-size:12px}
+.loop{margin-top:22px}
+/* ---- skin overrides for demo components ---- */
+.card{border-radius:12px;padding:18px 20px;border-color:var(--line)}
+.card h2{font-weight:500}
+.chipb{border-color:var(--hair2);background:transparent}
+.chipb:hover{color:var(--ink)}
+.chipb[aria-pressed="true"]{background:#fcfdff;border-color:#fcfdff;color:#000}
+.btn{background:#fcfdff;border-color:#fcfdff;color:#000;border-radius:8px;font-weight:500}
+.btn:hover{background:#e8eaee}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--hair2)}
+.btn.ghost:hover{background:var(--info-soft)}
+.btn.sent{background:transparent;color:var(--good);border-color:var(--good)}
+.dots span{background:transparent;border-color:var(--hair2)}
+.dots .on{background:#fcfdff;border-color:#fcfdff;color:#000}
+.dots .done{border-color:rgba(255,255,255,.5);color:var(--ink)}
+.stp .s{background:transparent}
+.stp .s.on{background:#fcfdff;border-color:#fcfdff;color:#000}
+@keyframes lit{from{background:transparent;border-color:var(--line);color:var(--muted)}to{background:#fcfdff;border-color:#fcfdff;color:#000}}
+.act{border-top-width:2px;border-radius:12px}
+.act.draft{background:var(--good-soft)}.act.human{background:var(--warn-soft)}.act.auto{background:var(--blue-soft)}.act.filter{background:var(--info-soft)}
+.inbox{border-radius:12px;background:var(--card)}
+.row[aria-current="true"]{background:var(--accent-soft);box-shadow:inset 2px 0 0 #fcfdff}
+.row:hover{background:var(--info-soft)}
+.col{border-radius:12px}
+.ctx{border-left:2px solid var(--hair2);background:var(--accent-soft);color:var(--muted)}
+.quote{border-left:2px solid var(--hair2);font-family:var(--serif);font-size:18px}
+.tli:before{background:#fcfdff;border-color:var(--bg)}
+.tl:before{background:rgba(255,255,255,.1)}
+.tg.me{background:rgba(255,255,255,.1);color:var(--ink)}
+.tile .big b,.hc .big b{color:var(--ink)}
+textarea.draft,details.newq textarea{background:var(--bg2);border-color:var(--line);color:var(--ink)}
+.ctl select,.flagbox select{background:var(--bg2);border-color:var(--line);color:var(--ink)}
+.msg{background:var(--bg2);border:1px solid rgba(255,255,255,.06)}
+.fb{border-radius:8px;background:var(--bg2)}
+.fb.ac{color:var(--ink);border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.07)}
+@media (prefers-reduced-motion:reduce){.cl,.rs,.ag{opacity:1}.agt i{transform:none}.rvl{opacity:1;transform:none}}
+/* ===== v2: 渐变底色 / 悬停 / 轨迹 / 凸起 ===== */
+body{background:#070914}
+.sec{background:
+  radial-gradient(900px 520px at 8% 0%,var(--c1),transparent 70%),
+  radial-gradient(820px 560px at 100% 100%,var(--c2),transparent 70%),
+  linear-gradient(180deg,var(--b1),var(--b2))}
+#problem{--c1:rgba(255,110,40,.20);--c2:rgba(255,70,110,.13);--b1:#15101a;--b2:#0b0d1c}
+#decision{--c1:rgba(150,110,255,.24);--c2:rgba(255,128,31,.13);--b1:#0f1026;--b2:#150c22}
+#rules{--c1:rgba(17,255,153,.13);--c2:rgba(59,158,255,.18);--b1:#08161c;--b2:#0a1124}
+#product{--c1:rgba(59,158,255,.24);--c2:rgba(150,110,255,.15);--b1:#0b1328;--b2:#080d1e}
+#verify{--c1:rgba(150,110,255,.20);--c2:rgba(17,255,153,.11);--b1:#10102a;--b2:#09161f}
+#results{--c1:rgba(17,255,153,.17);--c2:rgba(255,180,84,.15);--b1:#08171b;--b2:#12150f}
+#iterate{--c1:rgba(255,92,150,.19);--c2:rgba(59,158,255,.14);--b1:#170d1d;--b2:#0b0c1d}
+#scope{--c1:rgba(94,231,255,.18);--c2:rgba(150,110,255,.15);--b1:#08151f;--b2:#0b0d20}
+#decision:before{display:none}
+footer.f{background:linear-gradient(180deg,#0b0d1c,#070914)}
+.top{background:rgba(7,9,20,.72)}
+.hero2{background:linear-gradient(180deg,#05060d 0%,#090c1c 55%,#0b0a18 100%)}
+.card,.pn,.dcard,.sig>div,.tile,.fb,.win{background:rgba(9,11,20,.74)}
+.win .wbar{background:rgba(255,255,255,.03)}
+.inbox{background:rgba(9,11,20,.7)}
+.nums{background:rgba(7,9,20,.5)}
+
+/* 悬停：卡片抬起 + 光斑跟随鼠标 */
+.card,.nm,.pn,.dcard,.sig>div,.tile{position:relative;transition:translate .28s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .3s}
+.card::after,.nm::after,.pn::after,.dcard::after,.sig>div::after,.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(140,170,255,.13),transparent 65%)}
+@media (hover:hover){
+ .card:hover,.nm:hover,.pn:hover,.dcard:hover,.sig>div:hover,.tile:hover{translate:0 -3px;border-color:rgba(255,255,255,.3);box-shadow:0 14px 34px -14px rgba(0,0,0,.9),0 0 0 1px rgba(140,170,255,.10)}
+ .card:hover::after,.nm:hover::after,.pn:hover::after,.dcard:hover::after,.sig>div:hover::after,.tile:hover::after{opacity:1}
+ .btn:hover,.chipb:hover,.nav button:hover,.cta a:hover,.anc a:hover,summary:hover,.ck2:hover{translate:0 -2px;box-shadow:0 8px 20px -8px rgba(110,150,255,.55)}
+ .chipb:hover,.btn.ghost:hover,.cta a:not(.p):hover{border-color:rgba(140,170,255,.65)}
+ .row:hover{translate:3px 0;background:rgba(140,170,255,.09)}
+ .ctl:hover,.flagbox:hover{translate:0 -2px}
+}
+/* 点按 / 拖动：凸起 */
+.btn,.chipb,.row,.nav button,.cta a,.anc a,summary,select,.ck2,.ctl,.flagbox{transition:translate .22s cubic-bezier(.2,.9,.3,1.25),scale .22s cubic-bezier(.2,.9,.3,1.25),box-shadow .22s,background .2s,border-color .2s,color .2s}
+.ctl,.flagbox{border-radius:10px;padding:6px 8px;margin-left:-8px;margin-right:-8px}
+.lift{scale:1.05;translate:0 -4px;box-shadow:0 14px 30px -8px rgba(110,150,255,.6),0 0 0 1px rgba(140,170,255,.35);position:relative;z-index:2}
+.row.lift{scale:1.015;translate:4px 0;background:rgba(140,170,255,.14)}
+.ctl.lift,.flagbox.lift{background:rgba(140,170,255,.08);scale:1.02}
+@keyframes pop{0%{scale:1;translate:0 0}35%{scale:1.07;translate:0 -5px;box-shadow:0 16px 32px -8px rgba(110,150,255,.65)}70%{scale:.985;translate:0 0}100%{scale:1;translate:0 0}}
+.bump{animation:pop .5s cubic-bezier(.2,.9,.3,1.3)!important}
+.row.bump{animation-name:popr!important}
+@keyframes popr{0%{scale:1}35%{scale:1.02;translate:5px 0;box-shadow:0 8px 22px -6px rgba(110,150,255,.55)}100%{scale:1;translate:0 0}}
+input[type=range]{accent-color:#8fb0ff}
+input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
+#trail{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999}
+
+/* 06 结果：每个数字一种颜色 */
+.nm{position:relative;background:linear-gradient(160deg,color-mix(in srgb,var(--k) 13%,transparent),transparent 62%)}
+.nm::before{content:"";position:absolute;left:26px;top:0;width:40px;height:3px;border-radius:0 0 3px 3px;background:var(--k);box-shadow:0 0 14px var(--k)}
+.nm .lb{color:color-mix(in srgb,var(--k) 65%,#fff)}
+.nm .big2 b{color:var(--k)}
+.nm:nth-child(1){--k:#11ff99}.nm:nth-child(2){--k:#3b9eff}.nm:nth-child(3){--k:#5ee7ff}.nm:nth-child(4){--k:#b794ff}.nm:nth-child(5){--k:#ffb454}
+
+/* 07 迭代：每条一种颜色 */
+.tli:nth-child(7n+1){--k:#ff8a4c}.tli:nth-child(7n+2){--k:#3b9eff}.tli:nth-child(7n+3){--k:#ffb454}.tli:nth-child(7n+4){--k:#ff5c78}.tli:nth-child(7n+5){--k:#b794ff}.tli:nth-child(7n+6){--k:#11ff99}.tli:nth-child(7n){--k:#5ee7ff}
+.tl:before{background:linear-gradient(180deg,#ff8a4c,#3b9eff,#b794ff,#11ff99);opacity:.5}
+.tli:before{background:var(--k);border-color:#0b0c1d;box-shadow:0 0 12px var(--k)}
+.tli .q{background:color-mix(in srgb,var(--k) 11%,transparent);border-left:2px solid var(--k)}
+.tli .arw{color:var(--k);font-weight:600}
+.tg.me{background:color-mix(in srgb,var(--k) 16%,transparent);color:color-mix(in srgb,var(--k) 70%,#fff)}
+.tg.ot{background:rgba(255,255,255,.06);color:var(--muted)}
+
+/* 08 角色与边界 */
+#scope .sc2>.card:first-child{border-color:rgba(17,255,153,.38);background:linear-gradient(160deg,rgba(17,255,153,.10),rgba(9,11,20,.74) 60%)}
+#scope .sc2>.card:first-child h2{color:#11ff99}
+#scope .sc2>.card:first-child li::marker{color:#11ff99}
+#scope .sc2>.card:last-child{border-color:rgba(59,158,255,.38);background:linear-gradient(160deg,rgba(59,158,255,.11),rgba(9,11,20,.74) 60%)}
+#scope .sc2>.card:last-child h2{color:#6db4ff}
+#scope .sc2>.card:last-child li::marker{color:#3b9eff}
+#scope .w>.card{border-color:rgba(255,180,84,.4);background:linear-gradient(160deg,rgba(255,180,84,.11),rgba(9,11,20,.74) 60%)}
+#scope .w>.card h2{color:#ffb454}
+#scope .w>.card li::marker{color:#ffb454}
+@media (prefers-reduced-motion:reduce){#trail{display:none}.bump{animation:none!important}}
+.nm .big2{font-size:34px}.nm .big2 s{font-size:22px}.nm .big2 b{white-space:nowrap}.nm .big2 s{white-space:nowrap}.pq{background:rgba(9,11,20,.7)}
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="#top">询盘分流台<small>案例研究</small></a>
+<nav class="anc"><a href="#problem">问题</a><a href="#decision">决策</a><a href="#rules">分级</a><a href="#product">产品</a><a href="#verify">验证</a><a href="#results">结果</a><a href="#iterate">迭代</a><a href="#scope">角色</a></nav>
+<span class="tag">Chinese version · 演示数据均为虚构</span></div></header>
+
+<section id="top" class="hero2"><div class="glow o"></div><div class="glow b"></div><div class="w">
+ <div class="eb hu">案例 · AI 询盘分级路由</div>
+ <h1 class="hu" style="--hd:.1s">老板说：让 AI 自动发报价<br><span>我说：不能这样做</span></h1>
+ <h2 class="hu" style="--hd:.2s"><span style="display:inline-block">我把它改成了：AI 负责分级、查数据、起草；</span> <span style="display:inline-block">最后点“发送”的，一定是人</span></h2>
+ <p class="role hu" style="--hd:.28s">团队项目 · 我负责需求定义、规则与提示词设计、测试集验证和 badcase 迭代</p>
+ <div class="cta hu" style="--hd:.34s"><a class="p" href="#product">体验这个产品</a><a href="#results">先看结果</a></div>
+ <div class="hpan hu" style="--hd:.46s">
+  <div class="pn"><div class="ph"><i></i><i></i><i></i><span>route.json · 示意</span></div><div class="pb code" aria-label="一条询盘的分级输出">
+   <div class="cl" style="--i:0">{</div>
+   <div class="cl" style="--i:1">  <span class="k">"text"</span>: "<span class="o">our logo</span>, <span class="y">12000 pcs</span>…",</div>
+   <div class="cl" style="--i:2">  <span class="k">"level"</span>: "<span id="hf-lv">L4</span>",</div>
+   <div class="cl" style="--i:3">  <span class="k">"confidence"</span>: <span class="y" id="hf-cf">0.69</span>,</div>
+   <div class="cl" style="--i:4">  <span class="k">"threshold"</span>: <span id="hf-th">0.75</span>,</div>
+   <div class="cl" style="--i:5">  <span class="k">"send"</span>: "human_only"<span class="cur"></span></div>
+   <div class="cl" style="--i:6">}</div></div></div>
+  <div class="pn deep"><div class="ph">route →</div><div class="pb" style="display:flex;flex-direction:column;justify-content:center">
+   <div class="rs rbig"><span id="hf-cf2">0.69</span> &lt; <span id="hf-th2">0.75</span><br>转人工，销售把关</div>
+   <div class="rs rsub">高风险询盘：要贴牌、数量 12000 pcs、还在比价。AI 不替人拍板，也不生成对外草稿。</div></div></div>
+  <div class="pn"><div class="ph">agent · 处理这条询盘</div><div class="pb">
+   <div class="ag" style="--d:0s"><div class="r"><span>读询盘</span><em>贴牌 + 大单 + 比价</em></div><div class="agt"><i style="left:0;width:16%;background:#dfa88f;--d:0s"></i></div></div>
+   <div class="ag" style="--d:.6s"><div class="r"><span>查库存</span><em>LX-M12-4P · LX-D38-6P</em></div><div class="agt"><i style="left:16%;width:20%;background:#9fc9a2;--d:.6s"></i></div></div>
+   <div class="ag" style="--d:1.2s"><div class="r"><span>读客户记忆</span><em>无历史成交</em></div><div class="agt"><i style="left:36%;width:22%;background:#9fbbe0;--d:1.2s"></i></div></div>
+   <div class="ag" style="--d:1.8s"><div class="r"><span>起草</span><em>跳过 · 低于阈值</em></div><div class="agt"><i style="left:58%;width:24%;background:#c0a8dd;--d:1.8s"></i></div></div>
+   <div class="ag" style="--d:2.4s"><div class="r"><span>转人工</span><em style="color:#fcfdff">human_only</em></div><div class="agt"><i style="left:82%;width:18%;background:#c08532;--d:2.4s"></i></div></div>
+  </div></div>
+ </div>
+ <div class="hstats hu" style="--hd:.6s">
+  <div><div class="l">报价出错率</div><div class="n"><s>12%</s> → <b>约 5%</b></div></div>
+  <div><div class="l">高价值询盘首响</div><div class="n"><s>11–15h</s> → <b>约 2h</b></div></div>
+  <div><div class="l">AI 草稿采纳率 · 迭代 6 周</div><div class="n"><s>35–40%</s> → <b>79%</b></div></div>
+ </div>
+ <p class="hint">以上数字的口径写在下面“结果”一节。右上方三块是用下面产品里同一套规则算出来的一条演示询盘，不是截图。</p>
+</div></section>
+
+<section id="problem" class="sec"><div class="w two">
+ <div class="rvl"><div class="eb">01 · 问题</div>
+  <h2 class="h">200 条询盘里，真正能成交的，只有大约 30 条</h2>
+  <ul class="obs">
+   <li><b>01</b><span>销售烦的不是“回得慢”，而是高价值询盘被淹没：要手动翻 200 条才能捞出来。</span></li>
+   <li><b>02</b><span>报价出错率约 12%：销售手上没有实时库存和历史成交价，经常凭感觉报。</span></li>
+   <li><b>03</b><span>业务员担心 AI 乱报价，“最后锅还是我们背”。</span></li>
+  </ul>
+  <blockquote class="pq">“老板想用 AI 省人力，但我们怕 AI 乱报价把客户得罪了，最后锅还是我们背。”<cite>业务员私下对我说。我是在他们团队里跟岗，看完处理询盘的全过程，才发现这些。</cite></blockquote></div>
+ <div class="rvl"><div class="sq" id="sq" role="img" aria-label="200 条询盘里约 30 条是高价值询盘"></div><p class="hint">每个方块是一条询盘，深色是真正能成交的 L3/L4，约占 15%。位置是示意。</p></div>
+</div></section>
+
+<section id="decision" class="sec dark"><div class="w">
+ <div class="rvl"><div class="eb">02 · 决策</div><h2 class="h">我没有照老板说的做</h2>
+ <p class="lede">老板的需求是：每天约 200 条询盘回不过来，让 AI 自动回复所有询盘，直接发报价，不让人插手。</p></div>
+ <div class="dgrid rvl">
+  <div class="dcard no"><h3>原需求</h3><div class="flow"><span class="fb">询盘</span><span class="ar">→</span><span class="fb">AI</span><span class="ar">→</span><span class="fb">自动发出报价</span></div></div>
+  <div class="dcard yes"><h3>重新定义后的方案</h3>
+   <div class="flow"><span class="fb">询盘</span><span class="ar">→</span><span class="fb ac">AI 分级</span><span class="ar">→</span><span class="fb">L1/L2：AI 直接回</span></div>
+   <div class="flow"><span class="fb ac">L3/L4</span><span class="ar">→</span><span class="fb">查实时库存与成交价</span><span class="ar">→</span><span class="fb wn">置信度 &lt; 0.75 转人工</span></div>
+   <div class="flow"><span class="fb">置信度 ≥ 0.75</span><span class="ar">→</span><span class="fb ac">AI 起草</span><span class="ar">→</span><span class="fb ok">销售确认并发送</span></div></div>
+ </div>
+ <div class="rvl"><p class="quote2">12% 的错误率交给 AI 只会被放大。<span>一次客诉的损失，可能超过一年的人工成本。</span></p>
+ <div class="gchips"><span>置信度低于 0.75 强制转人工</span><span>禁用 “original OEM” 等敏感词</span><span>所有报价必须查实时库存</span></div>
+ <p class="small">0.75 的来源：拿过去 6 个月的成交数据回测，低于 0.75 错误率从约 8% 升到 15% 以上，所以定为转人工的边界。另一个理由：没接实时数据的 AI 一定会乱报价，业务员也会因抵触而消极使用，项目等于白做。</p></div>
+</div></section>
+
+<section id="rules" class="sec"><div class="w">
+ <div class="rvl"><div class="eb">03 · 分级规则</div><h2 class="h">四个等级，靠信号来判断</h2>
+ <p class="lede">分级由我和客户的销售负责人一起定，上线后根据 badcase 持续改。下面的词表是示意。</p></div>
+ <div class="card rvl"><div class="tw"><table class="t"><tr><th>等级</th><th>是什么</th><th>怎么判断</th><th>怎么处理</th></tr>
+  <tr><td><span class="badge L1">L1</span></td><td>垃圾 / 无效：广告、钓鱼、纯 spam</td><td>命中黑名单词（crypto、investment、lottery 等），或全篇没有商品词</td><td>直接过滤，不进入后续流程</td></tr>
+  <tr><td><span class="badge L2">L2</span></td><td>简单咨询：要目录、问公司、要样品</td><td>有商品大类词，但缺型号和数量；OEM 只是资格词、只要目录的也算</td><td>AI 用模板直接回</td></tr>
+  <tr><td><span class="badge L3">L3</span></td><td>明确报价：有型号、数量、目的地</td><td>命中型号、数量、目的地字段；复购客户的型号可由客户记忆补全</td><td>AI 起草，销售确认后发</td></tr>
+  <tr><td><span class="badge L4">L4</span></td><td>复杂 / 高风险：大单、贴牌定制、多 SKU、比价</td><td>命中升级关键词任一，或数量超阈值</td><td>AI 起草，销售把关后发</td></tr></table></div></div>
+ <div class="sig rvl">
+  <div class="a"><h4>硬升级信号</h4><div class="sb">命中任一，至少 L3</div><code>OEM</code><code>part number</code><code>SKU</code><code>pcs</code><code>MOQ</code><code>FOB</code><code>CIF</code></div>
+  <div class="b"><h4>强升级信号</h4><div class="sb">命中任一，直接 L4</div><code>our logo</code><code>OEM service</code><code>10000+ 大单</code><code>竞品名</code><code>better price</code></div>
+  <div class="c"><h4>软信号</h4><div class="sb">不升级，只调评分</div><code>we are a … company</code><code>repeat order</code><code>urgent / ASAP</code></div>
+  <div class="d"><h4>降级信号</h4><div class="sb">客套话、只要资料</div><code>thanks</code><code>regards</code><code>take care</code><code>how r u</code><code>catalog</code><code>brochure</code></div>
+ </div>
+ <p class="hint rvl" style="max-width:80ch;margin:0 0 22px">上线后补的三条规则，都来自 badcase：① OEM 单独出现只算资格词，要和型号、数量、报价这类意图词一起出现才升 L3；只有 OEM 加 catalog，降回 L2。② 客户说“和上次一样”这类话，先查客户记忆字段，认出复购客户，直接拉上次成交的型号和价格。③ 多个 SKU 加贴牌一起出现，升 L4，按 SKU 拆单报价。</p>
+ <div class="rvl"><h3 style="font-size:16px;margin:0 0 12px">几条典型的询盘：判错的，和判对的</h3>
+ <div class="bc">
+  <div class="card"><div class="res"><span class="badge L2">AI 判成 L2</span><span style="color:var(--muted)">→</span><span class="badge L3">应该是 L3</span></div><p class="msg">bro send me best price for 3000 pcs xxx for xx, FOB xx. best price please. Inshallah</p><p style="margin:0;font-size:14px">客户给了数量、贸易术语，还连续两次要最低价，是在砍价。团队后来发现 Inshallah 不是拒绝，而是一种礼貌表达，所以改成判 L3。</p></div>
+  <div class="card"><div class="res"><span class="badge L2">AI 判成 L2</span><span style="color:var(--muted)">→</span><span class="badge L3">应该是 L3</span></div><p class="msg">Hi, same as last time, 2000 pcs. Send PI.</p><p style="margin:0;font-size:14px">消息里只有数量，AI 只看字段，判成 L2，回了模板。人工能判 L3，是因为认识这个客户、知道“上次”买了什么，还要翻上次的成交价。所以 Agent 要有客户记忆字段，才能认出复购客户，直接拉上次成交价。</p></div>
+  <div class="card"><div class="res"><span class="badge L3">AI 判成 L3</span><span style="color:var(--muted)">→</span><span class="badge L4">应该是 L4</span></div><p class="msg">Need quotation: 2000pcs xxx + 1500 pcs xxx + 500 pcs xxx, all for xxx, our logo on packing.</p><p style="margin:0;font-size:14px">AI 当成普通 L3，只给了一个 SKU 的报价。多个 SKU 还要贴牌，需要拆单报价，所以应该是 L4。</p></div>
+  <div class="card"><div class="res"><span class="badge L3">AI 判成 L3</span><span style="color:var(--muted)">→</span><span class="badge L2">应该是 L2</span></div><p class="msg">Do you supply OEM parts for xxx? Just starting my business, can you send catalog first?</p><p style="margin:0;font-size:14px">因为出现 OEM 被判成 L3。但客户还没到报价阶段，只想先要一份目录。OEM 在这里是资格词，不是意图词，要结合 catalog 这样的信号降回 L2。</p></div>
+  <div class="card"><div class="res"><span class="badge L1">AI 判成 L1</span><span style="color:var(--good)">✓ 判对了</span></div><p class="msg">Congratulations! you have been selected for investment opportunity. click here xxx.</p><p style="margin:0;font-size:14px">命中黑名单词，直接过滤，不进入后续流程，销售完全不会看到它。</p></div>
+ </div></div>
+</div></section>
+
+<section id="product" class="sec"><div class="w">
+ <div class="rvl"><div class="eb">04 · 产品</div><h2 class="h">做出来是这样的</h2>
+ <p class="lede">下面可以点：像销售一样处理收件箱，像我一样调规则，再看一条被判错的询盘是怎么修好的。</p></div>
+ <div class="win rvl" id="pwin"><div class="wbar"><div class="dots3"><i></i><i></i><i></i></div>
+  <div class="nav" role="group" aria-label="产品页面"><button data-act="tab" data-v="wb" aria-pressed="true">销售工作台</button><button data-act="tab" data-v="rules" aria-pressed="false">规则配置</button><button data-act="tab" data-v="story" aria-pressed="false">被判错的询盘</button></div>
+  <span class="wt">演示 · 虚构数据 · 规则与权重为示意</span></div>
+  <div id="view"></div></div>
+</div></section>
+
+<section id="verify" class="sec"><div class="w">
+ <div class="rvl"><div class="eb">05 · 验证</div><h2 class="h">每一次改动，都要证明没有弄坏别的</h2>
+ <p class="lede">规则改一条很容易，难的是确认它真的变好了，而且没有让别的询盘变差。我用三种办法互相印证。</p></div>
+ <div class="v3 rvl">
+  <div class="card"><div class="no2">01</div><h2>回归测试</h2><p style="margin:0;font-size:14.5px">每次改规则或 prompt，都用金标集和测试集重跑一遍，确认准确率没有掉，别的询盘没有被连带影响。</p></div>
+  <div class="card"><div class="no2">02</div><h2>每周抽检</h2><p style="margin:0;font-size:14.5px">每周从已发出的 L3/L4 报价里抽 50 条，逐条核对价格、型号、交期。只要有一项错，就算一条错误。</p></div>
+  <div class="card"><div class="no2">03</div><h2>客诉归因</h2><p style="margin:0;font-size:14.5px">客户回复里的“价格不对”“型号不符”“交期说错了”“要求取消或改单”，全部归因到对应的报价单上。</p></div>
+ </div>
+ <div class="card rvl loop"><h2>报价出错率怎么算</h2><div class="flow"><span class="fb">内部抽检发现的错误</span><span class="ar">+</span><span class="fb">客户争议归因的错误</span><span class="ar">÷</span><span class="fb ac">同期发出的报价总数</span></div>
+ <h2 style="margin-top:18px">收到反馈之后</h2><div class="flow"><span class="fb">查日志和测试集，确认是不是普遍问题</span><span class="ar">→</span><span class="fb">改 prompt / 规则 / 模板 / 数据</span><span class="ar">→</span><span class="fb">回测，确认没引入新问题</span><span class="ar">→</span><span class="fb ok">灰度放量</span></div>
+ <p class="hint">需要改代码或排期的，走需求评审。</p></div>
+</div></section>
+
+<section id="results" class="sec"><div class="w">
+ <div class="rvl"><div class="eb">06 · 结果</div><h2 class="h">上线后，数字这样变</h2><p class="lede">每个数字旁边都写了怎么算的。</p></div>
+ <div class="nums rvl">
+  <div class="nm"><div class="lb">报价出错率</div><div class="big2"><s>12%</s> → <b>约 5%</b></div><div class="def">每周从已发出的 L3/L4 报价里抽检 50 条，核对价格、型号、交期，再加客户争议归因；错误条数 ÷ 发出报价总数。上线前按同口径回溯 3 个月。“约 5%”是按既定口径复算的管理指标，不是系统自动输出的精确值。</div></div>
+  <div class="nm"><div class="lb">高价值询盘（L3/L4）首响</div><div class="big2"><s>11–15 小时</s> → <b>约 2 小时</b></div><div class="def">上线前要先从大量询盘里翻出来、查数据、写邮件；上线后 AI 起草，销售确认。</div></div>
+  <div class="nm"><div class="lb">简单询盘（L1/L2）首响</div><div class="big2"><s>4–6 小时</s> → <b>2–5 分钟</b></div><div class="def">上线后由 AI 直接用模板回复。</div></div>
+  <div class="nm"><div class="lb">AI 草稿采纳率</div><div class="big2"><s>35–40%</s> → <b>79%</b></div><div class="def">上线后迭代 6 周。采纳指销售在草稿基础上改动不大就发出（价格变动 &lt; 5%，文本改动 &lt; 20%）。</div></div>
+  <div class="nm"><div class="lb">报价相关客诉</div><div class="big2"><s>约 10 起/月</s> → <b>约 6 起/月</b></div><div class="def">上线前 3 个月平均，对比上线后第 2–3 个月平均，第 1 个月磨合期不算。下降约 40%。</div></div>
+ </div>
+</div></section>
+
+<section id="iterate" class="sec"><div class="w">
+ <div class="rvl"><div class="eb">07 · 迭代</div><h2 class="h">上线之后，每条反馈对应一个动作</h2>
+ <p class="lede">收到反馈后，先查日志和测试集，确认是不是普遍问题；再改 prompt、规则、模板或数据；回测确认没有引入新问题，才放量。</p></div>
+ <div class="rvl" id="tl"></div>
+</div></section>
+
+<section id="scope" class="sec"><div class="w">
+ <div class="rvl"><div class="eb">08 · 角色与边界</div><h2 class="h">团队项目：我做的，和别人做的</h2></div>
+ <div class="sc2 rvl">
+  <div class="card"><h2>我负责</h2><ul><li>跟岗观察，把需求理清、写成需求文档</li><li>设计分级规则和提示词</li><li>用金标集和测试集做验证、回测</li><li>挖 badcase，推动迭代</li></ul></div>
+  <div class="card"><h2>其他同事负责</h2><ul><li>客户 IT：建表、录数据、开权限</li><li>数据同事：字段映射</li><li>客户成功：上线后的运营</li><li>客户销售：标注询盘等级</li></ul></div>
+ </div>
+ <div class="card rvl"><h2>没解决的</h2><ul class="bgl"><li>客诉没法降到零：还有约 20% 的询盘由 AI 转人工，人工也会出错；物流、质量等非报价原因的客诉，AI 管不了。</li><li>我没有改客户生产系统的权限，我做的是把业务需求翻译成 AI 能执行、也能验证的规则，并推动它在一线真正被用起来。</li></ul></div>
+</div></section>
+
+<footer class="f"><div class="w">演示版：页面里的数据均为虚构，规则与权重为示意，不是真实系统的截图，也不含任何客户信息。“问题 / 决策 / 分级 / 验证 / 结果 / 迭代 / 角色”几节讲的是真实项目的经过，已匿名化，数字为我根据记录和记忆整理。</div></footer>
+
+<script>
+
+var SKUS={
+ "LX-M12-4P":{name:"M12 4-pin circular connector",avg:0.82,stab:0.90,stock:18000,lead:12,full:1.00},
+ "LX-D38-6P":{name:"D38 6-pin heavy-duty connector",avg:3.40,stab:0.60,stock:2500,lead:20,full:0.67},
+ "LX-RJ45-8P":{name:"RJ45 8-pin shielded jack",avg:0.46,stab:0.55,stock:40000,lead:9,full:0.67},
+ "LX-USBC-24":{name:"USB-C 24-pin receptacle",avg:0.31,stab:0.85,stock:60000,lead:7,full:1.00}
+};
+var DEF={wh:0.40,ws:0.35,wp:0.25,th:0.75,hedge:"polite",big:10000,mem:true,oemGuard:true,multi:true};
+var CUSTOMERS={hassan:{name:"Hassan Ali",co:"Al Noor Trading",sku:"LX-M12-4P",qty:2000,price:0.79,date:"2026-09"}};
+var CASES0=[
+ {id:1,tag:"纯 spam",sender:"Allen Cole",co:"Global Fortune Ltd",cc:"—",ch:"平台询盘",time:"08:12",text:"Congratulations! you have been selected for investment opportunity. click here http://example.invalid/claim"},
+ {id:2,tag:"闲聊，无商品词",sender:"Samir",co:"—",cc:"UAE",ch:"WhatsApp",time:"08:40",text:"Hi, how r u? Thanks, regards and take care."},
+ {id:3,tag:"要目录，没有型号",sender:"Linh Tran",co:"VN Smart Devices",cc:"Vietnam",ch:"平台询盘",time:"09:05",text:"Hello, we are looking for connectors for our new product line. Please send your catalog and sample policy."},
+ {id:4,tag:"信息齐全",sender:"Aziz Rahman",co:"Klang Electro Sdn Bhd",cc:"Malaysia",ch:"邮件",time:"09:31",text:"Need a quote for 2000 pcs LX-M12-4P, FOB Shenzhen, destination Port Klang. Packing: carton, 500 pcs per box."},
+ {id:5,tag:"砍价，带 Inshallah",sender:"Omar H.",co:"Gulf Parts Trading",cc:"UAE",ch:"WhatsApp",time:"09:47",text:"bro send me best price for 3000 pcs LX-M12-4P to Jebel Ali. FOB Shenzhen. best price please. Inshallah"},
+ {id:6,tag:"有型号，缺数量和目的地",sender:"Jonas Weber",co:"Weber Elektro GmbH",cc:"Germany",ch:"邮件",time:"10:15",text:"Price for LX-RJ45-8P? Urgent ASAP, repeat order from last time."},
+ {id:7,tag:"大单，要贴牌，比价",sender:"Maria Santos",co:"Pinoy Distribution Inc",cc:"Philippines",ch:"平台询盘",time:"10:42",text:"We are a distributor. We want OEM service with our logo, 12000 pcs LX-M12-4P and LX-D38-6P. Competitor X offers a better price."},
+ {id:8,tag:"复购，只说“和上次一样”",sender:"Hassan Ali",co:"Al Noor Trading",cc:"UAE",ch:"WhatsApp",time:"11:05",mem:"hassan",text:"Hi, same as last time, 2000 pcs. Send PI."},
+ {id:9,tag:"多 SKU + 贴牌",sender:"Nurul Aini",co:"Aini Electronics Sdn Bhd",cc:"Malaysia",ch:"邮件",time:"11:28",text:"Need quotation: 2000pcs LX-M12-4P + 1500 pcs LX-USBC-24 + 500 pcs LX-RJ45-8P, all for Port Klang, our logo on packing."},
+ {id:10,tag:"OEM 是资格词，只要目录",sender:"Daniel Okafor",co:"—",cc:"Nigeria",ch:"平台询盘",time:"11:50",text:"Do you supply OEM parts for connectors? Just starting my business, can you send catalog first?"}
+];
+var KW={
+ black:["crypto","investment","lottery","you have been selected","click here"],
+ hard:["oem","part number","ref no","sku","moq","fob","cif","best price","discount"],
+ strong:["our logo","oem service","custom","customized","customised","private label","better price","competitor x"],
+ soft:["we are a","distributor","repeat order","same as last time","as last time"],
+ catalog:["catalog","catalogue","brochure","price list"],
+ polite:["thanks","regards","take care","how r u"],
+ urgent:["urgent","asap","next month"],
+ prod:["connector","connectors","cable","plug","socket","jack","receptacle","terminal","harness"]
+};
+var DEST=["port klang","jebel ali","dubai","malaysia","vietnam","hamburg","los angeles","manila"];
+var LV={1:"垃圾 / 无效",2:"简单咨询",3:"明确报价",4:"复杂 / 高风险"};
+var RT={filter:"已过滤",auto:"自动回复",draft:"待销售确认",human:"转人工"};
+var S={anim:true,tab:"wb",cur:4,filter:"all",cfg:Object.assign({},DEF),cases:CASES0.slice(),status:{},flag:{},edits:{},story:0,sid:0,nid:8};
+
+function ini(n){var w=String(n).replace(/[^A-Za-z\u4e00-\u9fa5 ]/g,"").trim().split(/\s+/);return ((w[0]||"?")[0]+(w[1]?w[1][0]:"")).toUpperCase()}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function rx(w){return new RegExp("\\b"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","gi")}
+function hits(t,l){var o=[];l.forEach(function(w){var m,r=rx(w);while((m=r.exec(t)))o.push({s:m.index,e:m.index+m[0].length,w:m[0].toLowerCase()})});return o}
+function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i})}
+function skuList(t){var m=t.match(/\bLX-[A-Z0-9]+(?:-[A-Z0-9]+)+\b/gi)||[];return uniq(m.map(function(x){return x.toUpperCase()}))}
+function qtyList(t){var o=[],m,r=/(\d[\d,]*)\s*\+?\s*(pcs|units|pieces)\b/gi;while((m=r.exec(t)))o.push({n:parseInt(m[1].replace(/,/g,""),10),s:m.index,e:m.index+m[0].length});return o}
+function fmt(n){return n.toFixed(2)}
+function money(n){return "US$"+n.toFixed(2)}
+
+function analyze(text,cfg,mem){
+  var low=text.toLowerCase(),r={spans:[],why:[]};
+  var bl=hits(low,KW.black),hd=hits(low,KW.hard),st=hits(low,KW.strong),so=hits(low,KW.soft),po=hits(low,KW.polite),ur=hits(low,KW.urgent),pr=hits(low,KW.prod),hg=hits(low,["inshallah"]),ct=hits(low,KW.catalog);
+  var skus=skuList(text),qs=qtyList(text),down=cfg.hedge==="downgrade";
+  if(!cfg.multi){skus=skus.slice(0,1);qs=qs.slice(0,1);st=st.filter(function(h){return h.w!=="our logo"})}
+  var bigQ=qs.some(function(q){return q.n>=cfg.big});
+  if(cfg.mem&&mem&&/same as last time|as last time|same as before/i.test(text)&&!skus.length){skus=[mem.sku];r.mem=mem}
+  var qual=false;
+  if(cfg.oemGuard&&hd.length&&hd.every(function(h){return h.w==="oem"})&&!skus.length&&!qs.length&&ct.length){
+    qual=true;hd.forEach(function(h){r.spans.push({s:h.s,e:h.e,c:"k-qual"})});ct.forEach(function(h){r.spans.push({s:h.s,e:h.e,c:"k-soft"})});hd=[]}
+  bl.forEach(function(h){r.spans.push({s:h.s,e:h.e,c:"k-black"})});
+  hd.forEach(function(h){r.spans.push({s:h.s,e:h.e,c:"k-hard"})});
+  st.forEach(function(h){r.spans.push({s:h.s,e:h.e,c:"k-strong"})});
+  so.forEach(function(h){r.spans.push({s:h.s,e:h.e,c:"k-soft"})});
+  po.forEach(function(h){r.spans.push({s:h.s,e:h.e,c:"k-polite"})});
+  hg.forEach(function(h){r.spans.push({s:h.s,e:h.e,c:down?"k-black":"k-polite"})});
+  var m,rr=/\bLX-[A-Z0-9]+(?:-[A-Z0-9]+)+\b/gi;while((m=rr.exec(text)))r.spans.push({s:m.index,e:m.index+m[0].length,c:"k-hard"});
+  qs.forEach(function(q){r.spans.push({s:q.s,e:q.e,c:q.n>=cfg.big?"k-strong":"k-hard"})});
+  var hasProd=pr.length>0||skus.length>0||qs.length>0||qual,level;
+  if(bl.length){level=1;r.why.push("命中黑名单词："+uniq(bl.map(function(h){return h.w})).join("、"))}
+  else if(!hasProd){level=1;r.why.push("全篇没有商品词，也没有型号或数量");if(po.length)r.why.push("出现客套话（"+uniq(po.map(function(h){return h.w})).join("、")+"），属于降级信号")}
+  else{
+    var w4=[];
+    if(st.some(function(h){return /logo|oem service|custom|private/.test(h.w)}))w4.push("直接要贴牌或定制");
+    if(bigQ)w4.push("数量达到大单阈值（≥"+cfg.big+"）");
+    if(st.some(function(h){return /better price|competitor/.test(h.w)}))w4.push("提到竞品或要求更低价，属于比价");
+    if(skus.length>=3)w4.push("多 SKU 组合");
+    if(skus.length>=2&&st.some(function(h){return /logo/.test(h.w)}))w4.push("多 SKU 加贴牌，需要拆单报价");
+    if(w4.length){level=4;w4.forEach(function(x){r.why.push(x)})}
+    else if(hd.length||skus.length){
+      level=3;
+      if(r.mem)r.why.push("客户记忆字段命中：复购客户 "+mem.name+"（"+mem.co+"），上次成交 "+mem.sku+" × "+mem.qty+" pcs，单价 US$"+mem.price.toFixed(2)+"，直接拉上次成交价");
+      var p=[];if(skus.length)p.push("型号 "+skus.join("、")+(r.mem?"（取自客户记忆）":""));if(qs.length)p.push("数量 "+qs.map(function(q){return q.n}).join("、"));
+      uniq(hd.map(function(h){return h.w})).forEach(function(w){p.push("“"+w+"”")});
+      r.why.push("命中硬升级信号："+p.join("；")+"，至少升到 L3")}
+    else if(qs.length){level=2;r.why.push("只有数量（"+qs.map(function(q){return q.n}).join("、")+"），没有型号，也认不出是不是老客户，缺关键字段，先按 L2 模板回复")}
+    else{level=2;
+      if(qual)r.why.push("“OEM”在这里只是资格词（问你们能不能做），不是意图词；同时还要 catalog，说明还在了解阶段，降回 L2");
+      if(pr.length)r.why.push("有商品大类词（"+uniq(pr.map(function(h){return h.w})).join("、")+"），但缺型号和数量")}
+  }
+  if(hg.length&&level>=3&&down){level--;r.why.push("命中 “inshallah”，被当成犹豫信号，降了一级")}
+  if(so.length)r.why.push("软信号："+uniq(so.map(function(h){return h.w})).join("、")+"（只上调对应评分，不直接升级）");
+  if(ur.length)r.why.push("时间信号："+uniq(ur.map(function(h){return h.w})).join("、")+"，处理优先级调高");
+  r.level=level;r.skus=skus;r.qs=qs;r.so=so;r.low=low;r.urgent=ur.length>0;r.logo=st.some(function(h){return h.w==="our logo"});return r;
+}
+function score(a,cfg){
+  var hist=0,full=0;
+  if(a.skus.length){var kn=a.skus.map(function(s){return SKUS[s]});
+    hist=kn.reduce(function(x,k){return x+(k?k.stab:0.3)},0)/kn.length;
+    full=kn.reduce(function(x,k){return x+(k?k.full:0)},0)/kn.length}
+  var qty=a.qs.length?a.qs[0].n:0,dest=DEST.filter(function(d){return a.low.indexOf(d)>=0})[0]||"",pack=/carton|pallet|packing|packaging|box/.test(a.low);
+  var par=((qty?1:0)+(dest?1:0)+(pack?1:0))/3,adj=[];
+  if(a.so.some(function(h){return h.w==="repeat order"})){hist=Math.min(1,hist+0.08);adj.push("repeat order：历史匹配度 +0.08")}
+  if(a.so.some(function(h){return h.w==="we are a"||h.w==="distributor"})){par=Math.min(1,par+0.04);adj.push("客户身份说明：参数齐全度 +0.04")}
+  var miss=[];if(!qty)miss.push("数量");if(!dest)miss.push("目的地");if(!pack)miss.push("包装");
+  var sw=cfg.wh+cfg.ws+cfg.wp||1;
+  return {hist:hist,full:full,par:par,qty:qty,dest:dest,miss:miss,adj:adj,nw:{h:cfg.wh/sw,s:cfg.ws/sw,p:cfg.wp/sw},total:(hist*cfg.wh+full*cfg.ws+par*cfg.wp)/sw};
+}
+function run(c,cfg){
+  var a=analyze(c.text,cfg,c.mem?CUSTOMERS[c.mem]:null),sc=null,route;
+  if(a.level===1)route="filter";else if(a.level===2)route="auto";
+  else{sc=score(a,cfg);route=sc.total>=cfg.th?"draft":"human"}
+  return {a:a,sc:sc,route:route};
+}
+function highlight(text,spans){
+  spans=spans.slice().sort(function(a,b){return a.s-b.s||b.e-a.e});var out="",pos=0;
+  spans.forEach(function(sp){if(sp.s<pos)return;out+=esc(text.slice(pos,sp.s))+'<mark class="'+sp.c+'">'+esc(text.slice(sp.s,sp.e))+"</mark>";pos=sp.e});
+  return out+esc(text.slice(pos));
+}
+function makeDraft(a,sc){
+  var L=[],multi=a.skus.length>1,mem=a.mem;
+  L.push("Subject: Quotation"+(a.qs.length&&!multi?" for "+a.qs[0].n+" pcs "+a.skus[0]:" for your inquiry"));
+  L.push("");L.push("Dear customer,");L.push("");L.push(mem?"Thank you for your order again. Here is our quotation:":"Thank you for your inquiry. Here is our quotation:");L.push("");
+  a.skus.forEach(function(s,i){var k=SKUS[s];if(!k)return;
+    var q=(a.qs.length===a.skus.length)?a.qs[i].n:(multi?0:(a.qs[0]?a.qs[0].n:0)),same=mem&&mem.sku===s,up=same?mem.price:k.avg;
+    L.push("- "+s+" ("+k.name+")");
+    L.push("  Unit price: "+money(up)+(/fob/.test(a.low)?" FOB Shenzhen":"")+(same?" (same as your last order, "+mem.date+")":""));
+    if(q){L.push("  Quantity: "+q+" pcs  |  Total: "+money(up*q));
+      L.push(q>k.stock?"  Stock now: "+k.stock+" pcs; the rest follows lead time of "+k.lead+" days.":"  In stock. Lead time: "+k.lead+" days after payment.")}
+    else L.push("  Lead time: "+k.lead+" days after payment.")});
+  if(sc.dest){L.push("");L.push("Destination noted: "+sc.dest.replace(/\b\w/g,function(c){return c.toUpperCase()})+".")}
+  if(multi&&a.logo){L.push("");L.push("Logo on packing: quoted as a split order per SKU. Artwork and MOQ to be confirmed by our sales.")}
+  L.push("");L.push("Price is valid for 7 days. Please confirm to proceed with the PI.");L.push("");L.push("Best regards,");L.push("Sales team");
+  return L.join("\n");
+}
+var AUTO="Hello,\n\nThanks for contacting us. Our catalog and sample policy are attached.\nTo quote, please send the model or OEM number, quantity and destination.\n\nBest regards,\nSales team";
+function ring(v,th){var C=2*Math.PI*46,ok=v>=th,col=ok?"var(--good)":"var(--bad)";
+  return '<div class="ring"><svg width="116" height="116" viewBox="0 0 116 116" role="img" aria-label="置信度 '+fmt(v)+'"><circle cx="58" cy="58" r="46" fill="none" stroke="var(--info-soft)" stroke-width="11"/><circle cx="58" cy="58" r="46" fill="none" stroke="'+col+'" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+(C*Math.min(v,1)).toFixed(1)+' '+C.toFixed(1)+'"/></svg><div class="v"><b style="color:'+col+'">'+fmt(v)+'</b><span>阈值 '+fmt(th)+'</span></div></div>'}
+
+
+
+function ctx(t){return '<p class="ctx">'+t+'</p>'}
+function toWin(){var w=document.getElementById("pwin");if(w&&w.scrollIntoView)w.scrollIntoView({block:"start"})}
+function heroFill(){
+  var c=CASES0.filter(function(x){return x.id===7})[0],r=run(c,DEF),set=function(id,t){var e=document.getElementById(id);if(e)e.textContent=t};
+  set("hf-lv","L"+r.a.level);if(r.sc){set("hf-cf",fmt(r.sc.total));set("hf-cf2",fmt(r.sc.total))}
+  set("hf-th",fmt(DEF.th));set("hf-th2",fmt(DEF.th));
+}
+function squares(){
+  var hi={},n=0,k=0;while(n<30&&k<2000){var ix=(k*67+((k*k)%13)*5)%200;if(!hi[ix]){hi[ix]=1;n++}k++}
+  var h="",j=0;for(var i=0;i<200;i++)h+='<i'+(hi[i]?' class="h" style="--j:'+(j++)+'"':'')+'></i>';
+  document.getElementById("sq").innerHTML=h;
+}
+function timeline(){
+  var it=[
+   ["“AI 写的邮件太长太正式，老客户看着生分。”","给老客户切简版语气，写进角色描述。","设计规则、写入角色描述、用金标集验证采纳率有没有涨","客户销售负责人：讨论哪些算老客户"],
+   ["“阶梯价的档位不对，我们实际不是这样分的。”","发现是主数据缺失，改 prompt 解决不了，需要补一张阶梯价表。","发现问题、定义需要这张表、写清字段口径、验证 Agent 调出的价格对不对","客户 IT：建表、录数据、开只读权限"],
+   ["“交期直接抄系统标准值，旺季不准。”","加旺季规则：交期自动加 7 天兜底，草稿里注明“旺季估算，以 PI 确认为准”。","设计规则逻辑、写入 prompt、回测准确率",""],
+   ["“客户发 send me best price，被判成 L2 直接模板回复了，其实是想砍价。”","加关键词规则：best price、discount、提到竞品的，升到 L3。","抓 badcase、加关键词规则、跑测试集确认准确率回升","销售：标注询盘等级"],
+   ["“客户发 ‘Hi, same as last time, 2000 pcs. Send PI.’，AI 只看字段，判成 L2 回了模板。人工看是 L3，因为认识这个客户，还要拉上次的成交价。”","要认出复购客户，Agent 必须有客户记忆字段。补上之后，识别到“和上次一样”就取上次成交的型号和价格，直接判 L3 起草。","对比 AI 和人工的判断，找出差在哪；定义要补哪些客户记忆字段；加规则，跑测试集回归",""],
+   ["“客户要三个 SKU 还要在包装上贴牌，被判成普通 L3，只报了一个 SKU。”","多 SKU 加贴牌，升到 L4，按 SKU 拆单报价，由销售把关后发。","抓 badcase、改分级规则、调整草稿格式、回归验证",""],
+   ["“客户问 ‘Do you supply OEM parts…? Just starting my business, can you send catalog first?’，因为有 OEM 被判成 L3，其实只是要目录。”","OEM 是资格词，不是意图词。要和型号、数量、报价这类意图词一起出现才升级；只有 OEM 加 catalog，降回 L2，发目录模板。","抓 badcase、区分资格词和意图词、改规则，跑测试集确认没有把真正的 OEM 询价也降下来",""]
+  ];
+  document.getElementById("tl").innerHTML='<div class="tl">'+it.map(function(r){return '<div class="tli"><div class="q">'+r[0]+'</div><p class="ac2"><span class="arw">→</span> '+r[1]+'</p><div class="who"><span class="tg me">我：'+r[2]+'</span>'+(r[3]?'<span class="tg ot">'+r[3]+'</span>':'')+'</div></div>'}).join("")+'</div><p class="hint">后三条都能在产品里“被判错的询盘”那一页逐条看；第 4 条相关的砍价询盘，见同一页的 Inshallah 例子。</p>';
+}
+function reveal(){
+  var els=document.querySelectorAll(".rvl"),i;
+  if(typeof IntersectionObserver==="undefined"){for(i=0;i<els.length;i++)els[i].classList.add("in");return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});
+  for(i=0;i<els.length;i++)io.observe(els[i]);
+}
+/* ---------- 销售工作台 ---------- */
+function statusOf(c,r){return S.status[c.id]==="sent"?"sent":r.route}
+function renderWB(){
+  var rows=S.cases.map(function(c){return {c:c,r:run(c,S.cfg)}});
+  var cnt={all:rows.length,draft:0,human:0,auto:0,filter:0};rows.forEach(function(x){cnt[x.r.route]++});
+  var fl=[["all","全部"],["draft","待销售确认"],["human","转人工"],["auto","自动回复"],["filter","已过滤"]];
+  var vis=rows.filter(function(x){return S.filter==="all"||x.r.route===S.filter});
+  var h='<div class="wb"><div><div class="chips">'+fl.map(function(f){return '<button class="chipb" data-act="filter" data-v="'+f[0]+'" aria-pressed="'+(S.filter===f[0])+'">'+f[1]+' '+cnt[f[0]]+'</button>'}).join("")+'</div><div class="inbox">'+
+  vis.map(function(x){var st=statusOf(x.c,x.r);
+    return '<button class="row'+(S.flag[x.c.id]?' flagged':'')+'" data-act="pick" data-v="'+x.c.id+'" aria-current="'+(x.c.id===S.cur)+'"><span class="av L'+x.r.a.level+'">'+esc(ini(x.c.sender))+'</span><span><span class="n1"><span>'+esc(x.c.sender)+'</span><span class="t">'+esc(x.c.time)+'</span></span><span class="co">'+esc(x.c.co==="—"?x.c.cc:(x.c.cc==="—"?x.c.co:x.c.co+" · "+x.c.cc))+'</span><span class="pv">'+esc(x.c.text)+'</span><span class="meta"><span class="badge L'+x.r.a.level+'">L'+x.r.a.level+'</span><span class="rt '+(st==="sent"?"sent":x.r.route)+'">'+(st==="sent"?"已发送":RT[x.r.route])+'</span>'+(x.r.a.urgent?'<span class="urg">加急</span>':'')+(S.flag[x.c.id]?'<span class="urg">已标记判错</span>':'')+'<span class="ch2">'+esc(x.c.ch)+'</span></span></span></button>'}).join("")+(vis.length?'':'<p class="hint" style="padding:12px">这个分类下暂时没有询盘。</p>')+
+  '</div><details class="newq"><summary>模拟收一条新询盘（自己输入）</summary><textarea id="newq" placeholder="例：Need 5000 pcs LX-USBC-24 CIF Hamburg, packing in carton. Please quote."></textarea><button class="btn sm" data-act="addcase">加入收件箱</button><p class="hint">型号请用示例库里的：LX-M12-4P、LX-D38-6P、LX-RJ45-8P、LX-USBC-24。</p></details></div><div id="detail"></div></div>';
+  document.getElementById("view").innerHTML=ctx('你现在是销售：收件箱里的询盘已经被 AI 分好级。先看依据，再改草稿、确认发送；觉得分错了就标记。')+h;
+  var an=S.anim;S.anim=false;renderDetail(an);
+}
+function renderDetail(anim){
+  var c=S.cases.filter(function(x){return x.id===S.cur})[0]||S.cases[0],r=run(c,S.cfg),a=r.a,sc=r.sc,cfg=S.cfg,h="";
+  var sent=S.status[c.id]==="sent";
+  var steps=sc?[["分级",.5],["查数据",.95],["置信度评分",1.3],["结果",1.7]]:[["分级",.5],["结果",1.0]];
+  h+='<div class="'+(anim?'anim':'')+'"><div class="stp">'+steps.map(function(x,i){return '<span class="s on" style="--d:'+x[1]+'s">'+x[0]+'</span>'+(i<steps.length-1?'<span class="ar">→</span>':'')}).join("")+'</div>';
+  h+='<div class="card rv" style="--d:0s"><div class="dh"><span class="av L'+a.level+'">'+esc(ini(c.sender))+'</span><div><b>'+esc(c.sender)+'</b><span class="sub">'+esc([c.co,c.cc].filter(function(v){return v!=="—"}).join(" · "))+' · '+esc(c.ch)+' · '+esc(c.time)+'</span></div><span style="margin-left:auto"></span>'+(a.urgent?'<span class="urg">加急</span>':'')+'<span class="rt '+(sent?"sent":r.route)+'">'+(sent?"已发送":RT[r.route])+'</span></div><p class="msg">'+highlight(c.text,a.spans)+'</p><div class="legend"><span><i style="background:var(--bad-soft)"></i>黑名单</span><span><i style="background:var(--blue-soft)"></i>硬升级</span><span><i style="background:var(--warn-soft)"></i>强升级</span><span><i style="background:var(--good-soft)"></i>软信号</span><span><i style="outline:1px dashed var(--blue)"></i>资格词</span><span><i style="outline:1px dashed var(--line)"></i>客套话</span></div></div>';
+  h+='<div class="card rv" style="--d:.5s"><div class="hd"><span class="big badge L'+a.level+'">L'+a.level+'</span><div><b>'+LV[a.level]+'</b><div class="sub">AI 为什么这样分</div></div></div><ul class="why">'+a.why.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>';
+  if(sc){
+    var rows=a.skus.map(function(s){var k=SKUS[s];return k?'<tr><td>'+esc(s)+'</td><td>'+k.stock.toLocaleString("en-US")+'</td><td>'+money(k.avg)+'</td><td>'+fmt(k.stab)+'</td></tr>':'<tr><td>'+esc(s)+'</td><td colspan="3">示例库里没有这个型号</td></tr>'}).join("");
+    var feats=[["历史匹配度",sc.hist,sc.nw.h,"近 90 天成交价是否稳定"],["SKU 完整度",sc.full,sc.nw.s,"型号规格库存是否齐全"],["参数齐全度",sc.par,sc.nw.p,"数量、目的地、包装"+(sc.miss.length?"（缺："+sc.miss.join("、")+"）":"")]];
+    h+='<div class="card rv" style="--d:.95s"><h2>查到的数据与置信度</h2>'+(rows?'<div class="tw"><table class="t"><tr><th>型号</th><th>库存（pcs）</th><th>90 天成交均价</th><th>价格稳定度</th></tr>'+rows+'</table></div>':'<p class="hint" style="margin:0">询盘里没有可识别的型号。</p>')+
+    (a.mem?'<div class="ck" style="margin-top:10px"><span class="y">客户记忆命中：'+esc(a.mem.name)+'（'+esc(a.mem.co)+'），上次成交 '+esc(a.mem.sku)+' × '+a.mem.qty+' pcs @ '+money(a.mem.price)+'，'+esc(a.mem.date)+'</span></div>':'')+'<div class="sc" style="margin-top:12px">'+ring(sc.total,cfg.th)+'<div class="feat">'+feats.map(function(f){return '<div>'+f[0]+'<div class="sub">权重 '+fmt(f[2])+'</div></div><div><div class="track"><div class="fill" style="width:'+Math.round(f[1]*100)+'%"></div></div><div class="sub" style="margin-top:3px">'+esc(f[3])+'</div></div><div class="num">'+fmt(f[1])+'</div>'}).join("")+'</div></div>'+(sc.adj.length?'<p class="hint">软信号调整：'+sc.adj.map(esc).join("；")+'</p>':'')+'</div>';
+  }
+  var D=sc?1.7:1.0;
+  if(r.route==="draft"){
+    var d=S.edits[c.id]!=null?S.edits[c.id]:makeDraft(a,sc);
+    h+='<div class="act draft rv" style="--d:'+D+'s"><h3>AI 已起草报价，等你确认</h3><div class="ck"><span class="y">置信度 ≥ '+fmt(cfg.th)+'</span><span class="y">已查实时库存</span><span class="y">敏感词检查通过</span></div><textarea class="draft" data-in="draft" aria-label="报价草稿，可编辑"'+(sent?' readonly':'')+'>'+esc(d)+'</textarea><button class="btn'+(sent?' sent':'')+'" data-act="send">'+(sent?'已确认并发出（示意）':'确认并发送')+'</button><p class="hint">草稿可以直接改。真实流程里最后点“发送”的一定是销售，AI 不会自己把报价发出去。</p></div>';
+  } else if(r.route==="human"){
+    var worst=[["历史匹配度",sc.hist*sc.nw.h],["SKU 完整度",sc.full*sc.nw.s],["参数齐全度",sc.par*sc.nw.p]].sort(function(x,y){return x[1]-y[1]})[0][0];
+    h+='<div class="act human rv" style="--d:'+D+'s"><h3>置信度不够，转给你处理</h3><div class="ck"><span class="n">置信度 '+fmt(sc.total)+' &lt; '+fmt(cfg.th)+'</span><span class="y">已查实时库存</span></div><p style="margin:6px 0 0">拖低分数的主要是“'+worst+'”。'+(sc.miss.length?'建议先向客户确认'+sc.miss.join("、")+'，再报价。':'')+(a.level===4?'这是高风险询盘，本来也需要你亲自把关。':'')+'AI 没有生成对外草稿，避免把不确定的价格发出去。</p><div class="acts"><button class="btn'+(S.status[c.id]==="done"?' sent':'')+' sm" data-act="done">'+(S.status[c.id]==="done"?'已标记为人工处理':'我已人工处理')+'</button></div></div>';
+  } else if(r.route==="auto"){
+    h+='<div class="act auto rv" style="--d:'+D+'s"><h3>AI 已用模板回复，不占用你的时间</h3><textarea class="draft" style="min-height:150px" readonly>'+esc(AUTO)+'</textarea><p class="hint" style="margin:0">客户补充型号和数量后会重新进入分级。</p></div>';
+  } else {
+    h+='<div class="act filter rv" style="--d:'+D+'s"><h3>已过滤</h3><p style="margin:0">'+(a.why[0].indexOf("黑名单")>=0?'命中黑名单词，不进入后续流程。':'没有商品信息，自动回复“请提供具体产品需求”，标记为低优先。')+'</p></div>';
+  }
+  var f=S.flag[c.id];
+  h+='<div class="card rv" style="--d:'+(D+.3)+'s"><h2>觉得 AI 判错了？</h2>'+(f?'<div class="flagged-note">已标记：你认为应该是 L'+f+'，当前规则下是 L'+a.level+'。去“规则配置”页调规则，看这条能不能被改对，同时不影响别的询盘。</div><div class="acts"><button class="btn ghost sm" data-act="unflag">撤销标记</button><button class="btn sm" data-act="tab" data-v="rules">去规则配置</button></div>':
+  '<div class="flagbox">我认为应该是 <select id="flsel" aria-label="期望等级"><option value="1">L1 垃圾</option><option value="2">L2 简单咨询</option><option value="3" selected>L3 明确报价</option><option value="4">L4 复杂</option></select><button class="btn ghost sm" data-act="flag">标记为 badcase</button></div><p class="hint">标记后会进入规则配置页的 badcase 清单，调规则时用它们做回归检查。</p>')+'</div></div>';
+  document.getElementById("detail").innerHTML=h;
+}
+
+/* ---------- 规则配置 ---------- */
+function ctl(id,label,min,max,step,val){return '<div class="ctl"><label for="'+id+'">'+label+' <b id="v-'+id+'">'+fmt(val)+'</b></label><input id="'+id+'" type="range" data-in="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"></div>'}
+function renderRules(){
+  var c=S.cfg;
+  document.getElementById("view").innerHTML=ctx('这是我在项目里做的部分：改规则前后对比，确认改一条不会弄坏别的。')+'<div class="rules"><div class="card"><h2>规则与阈值</h2><p class="hint" style="margin:0 0 12px">改动会立刻作用在所有询盘上，右边显示和默认规则相比哪些变了。</p>'+
+  ctl("wh","历史匹配度权重",0,1,0.05,c.wh)+ctl("ws","SKU 完整度权重",0,1,0.05,c.ws)+ctl("wp","参数齐全度权重",0,1,0.05,c.wp)+
+  '<p class="hint" id="nw" style="margin:-6px 0 12px"></p>'+ctl("th","转人工阈值",0.5,0.95,0.01,c.th)+
+  '<div class="ctl"><label for="big">大单阈值（pcs）</label><select id="big" data-chg="big">'+[5000,10000,20000].map(function(n){return '<option value="'+n+'"'+(c.big===n?' selected':'')+'>'+n.toLocaleString("en-US")+'</option>'}).join("")+'</select></div>'+
+  '<div class="ctl"><label class="ck2" style="justify-content:flex-start"><input type="checkbox" id="polite" data-chg="polite"'+(c.hedge==="polite"?' checked':'')+'><span>中东客户常见的 Inshallah 当作礼貌用语，不当作犹豫信号</span></label></div>'+
+  '<div class="ctl"><label class="ck2" style="justify-content:flex-start"><input type="checkbox" id="mem" data-chg="mem"'+(c.mem?' checked':'')+'><span>Agent 带客户记忆字段：认出“和上次一样”的复购客户，拉上次成交价</span></label></div>'+
+  '<div class="ctl"><label class="ck2" style="justify-content:flex-start"><input type="checkbox" id="oemGuard" data-chg="oemGuard"'+(c.oemGuard?' checked':'')+'><span>OEM 只是资格词：只有 OEM 加 catalog、没有型号数量时，降回 L2</span></label></div>'+
+  '<div class="ctl"><label class="ck2" style="justify-content:flex-start"><input type="checkbox" id="multi" data-chg="multi"'+(c.multi?' checked':'')+'><span>多 SKU 加贴牌升 L4，按 SKU 拆单报价</span></label></div>'+
+  '<button class="btn ghost sm" data-act="reset">恢复默认</button></div><div id="rout"></div></div>';
+  renderRulesOut();
+}
+function renderRulesOut(){
+  var c=S.cfg,sw=c.wh+c.ws+c.wp||1,el=document.getElementById("nw");
+  if(el)el.textContent="归一化后实际权重："+fmt(c.wh/sw)+" / "+fmt(c.ws/sw)+" / "+fmt(c.wp/sw);
+  var rows=S.cases.map(function(x){return {c:x,b:run(x,DEF),n:run(x,c)}});
+  var changed=rows.filter(function(x){return x.b.a.level!==x.n.a.level||x.b.route!==x.n.route}).length;
+  var tb=rows.map(function(x){var ch=x.b.a.level!==x.n.a.level||x.b.route!==x.n.route;
+    return '<tr'+(ch?' class="diff"':'')+'><td>'+x.c.id+'</td><td>'+esc(x.c.tag)+'</td><td><span class="badge L'+x.b.a.level+'">L'+x.b.a.level+'</span> '+RT[x.b.route]+'</td><td><span class="badge L'+x.n.a.level+'">L'+x.n.a.level+'</span> '+RT[x.n.route]+'</td><td>'+(ch?'变了':'不变')+'</td></tr>'}).join("");
+  var cnt={filter:0,auto:0,draft:0,human:0};rows.forEach(function(x){cnt[x.n.route]++});var tot=rows.length;
+  var bars=["filter","auto","draft","human"].map(function(k){return '<div>'+RT[k]+'</div><div class="track"><div class="fill" style="width:'+Math.round(cnt[k]/tot*100)+'%"></div></div><div class="num">'+cnt[k]+'</div>'}).join("");
+  var fl=Object.keys(S.flag).map(function(id){var x=rows.filter(function(r){return String(r.c.id)===id})[0];if(!x)return "";var ok=x.n.a.level===S.flag[id];
+    return '<tr><td>'+id+'</td><td>'+esc(x.c.tag)+'</td><td>L'+S.flag[id]+'</td><td>L'+x.n.a.level+'</td><td style="color:var(--'+(ok?'good':'bad')+')">'+(ok?'已改对':'仍判错')+'</td></tr>'}).join("");
+  document.getElementById("rout").innerHTML=
+  '<div class="card"><h2>你标记的 badcase</h2>'+(fl?'<div class="tw"><table class="t"><tr><th>#</th><th>类型</th><th>期望</th><th>当前</th><th>状态</th></tr>'+fl+'</table></div>':'<p class="hint" style="margin:0">还没有标记。在工作台里选一条询盘，点“标记为 badcase”。</p>')+'</div>'+
+  '<div class="card"><h2>回归检查：和默认规则相比 <span class="rt'+(changed?' human':'')+'">'+changed+' 条有变化</span></h2><div class="tw"><table class="t"><tr><th>#</th><th>类型</th><th>默认规则</th><th>当前规则</th><th></th></tr>'+tb+'</table></div><p class="hint">改规则最怕“修好一条，弄坏几条”，所以每次调整后都要看别的询盘有没有被连带影响。</p></div>'+
+  '<div class="card"><h2>当前规则下的分流（基于上面 '+tot+' 条示例计算）</h2><div class="bars">'+bars+'</div><p class="hint">销售需要亲自处理 '+(cnt.draft+cnt.human)+' / '+tot+' 条。这只是示例数据算出来的，不代表真实业务的比例。</p></div>';
+}
+
+/* ---------- 复盘 ---------- */
+var STORIES=[
+ {id:5,nm:"Inshallah 被当成犹豫",old:{hedge:"downgrade"},
+  sys:"系统的处理：用模板回复了目录和样品政策，没有生成报价。",
+  prob:"这位客户给了型号、数量、FOB，还连续两次要最低价。他要的是报价，拿到的却是一封目录邮件。价格敏感的客户遇到这种回复，很可能直接去问下一家。",
+  diag:["型号、数量 3000 pcs、FOB、best price 都是硬升级信号，按规则至少是 L3。","但最后一个词 <b>Inshallah</b>，在当时的规则里被当成犹豫信号，分级降了一级，落到 L2。（演示里用一条降级规则来示意当时的偏差。）","Inshallah 在中东客户的邮件里很常见，是一种礼貌用语，不是“我不确定要不要买”。"],
+  b:"Inshallah 属于犹豫信号，命中后分级降一级。",a:"Inshallah 视为礼貌用语，不参与分级，其余规则不变。",
+  res:"",quote:"这类中东客户的礼貌用语，不能当作拒绝的信号。"},
+ {id:8,nm:"“和上次一样”",old:{mem:false},
+  sys:"系统的处理：只看到数量，没有型号，判成 L2，回了一封要他补充型号、数量、目的地的模板。",
+  prob:"这是复购老客户，只说了一句“和上次一样”。AI 只看这条消息里的字段，认不出他是谁，把老客户当新客户回了模板。人工看到会判 L3。",
+  diag:["消息里只有数量，没有型号、目的地，只看字段，只能判 L2。","人工能判 L3，是因为认识这个客户，知道“上次”指什么，还要翻上次的成交价才能报。","所以关键不只是规则，而是 Agent 手里有没有客户记忆字段：有了，才能认出复购客户，知道上次买的型号，直接拉上次成交价。"],
+  b:"没有客户记忆字段，只看这一条消息里的字段。",a:"Agent 带客户记忆字段：认出“和上次一样”，取上次成交的型号和价格，判 L3 起草。",
+  res:"单价直接取上次成交价 US$0.79，草稿里注明与上次订单相同。",quote:"“和上次一样”，AI 得先知道上次是什么。"},
+ {id:9,nm:"多 SKU + 贴牌",old:{multi:false},
+  sys:"系统的处理：当成普通 L3，只对第一个 SKU 报了价，另外两个型号和贴牌都没有处理。",
+  prob:"客户一次要三个 SKU，还要在包装上印自己的 logo。AI 当成普通询价，只报了一个 SKU，另外两个丢了，贴牌也没提。这种单子需要拆单报价。",
+  diag:["三个型号、三个数量、一个目的地，字段很齐，所以被当成明确报价（L3）。","但多个 SKU 还要贴牌（our logo on packing），不能一口价报完，需要拆单报价。","所以这张单实际是 L4，应该由销售把关。"],
+  b:"多 SKU 和贴牌不升级，只取第一个 SKU 报价。",a:"多 SKU 加贴牌一起出现，升 L4，按 SKU 拆单报价，销售把关后发。",
+  res:"草稿按 SKU 分行列价，贴牌单独注明，不再漏项。",quote:"字段齐，不等于简单。多 SKU 加贴牌，是 L4。"},
+ {id:10,nm:"OEM 是资格词",old:{oemGuard:false},
+  sys:"系统的处理：因为出现 OEM，判成 L3，但没有型号也没有数量，置信度很低，转给了销售。",
+  prob:"这位客户刚起步，只想先要一份目录。AI 看到 OEM 就升到 L3，一个还没到报价阶段的客户占用了销售的时间。",
+  diag:["OEM 是硬升级信号，所以被判成 L3。","但 OEM 在这里是资格词：客户在问你们能不能做 OEM 件，不是在问价。","这句话真正的意图是 catalog。OEM 要和型号、数量、报价这类意图词一起出现才算升级；只有 OEM 加 catalog，应该降回 L2。"],
+  b:"只要出现 OEM，就升到 L3。",a:"OEM 是资格词。只有 OEM 加 catalog、没有型号数量，降回 L2，发目录模板。",
+  res:"",quote:"OEM 是资格词，不是意图词。"}
+];
+function renderStory(){
+  var st=STORIES[S.sid],BAD=CASES0.filter(function(x){return x.id===st.id})[0],old=Object.assign({},DEF,st.old),nw=DEF,step=S.story,h="";
+  h+='<div class="chips">'+STORIES.map(function(x,i){return '<button class="chipb" data-act="sid" data-v="'+i+'" aria-pressed="'+(i===S.sid)+'">'+x.nm+'</button>'}).join("")+'</div>';
+  h+='<div class="dots">'+["现象","定位","修改与验证","结果"].map(function(n,i){return '<span class="'+(i===step?'on':i<step?'done':'')+'">'+(i+1)+' · '+n+'</span>'}).join("")+'</div>';
+  var ro=run(BAD,old),rn=run(BAD,nw);
+  if(step===0){
+    h+='<div class="card"><h2>上线初版：这条询盘被判成了 L'+ro.a.level+'</h2><p class="msg">'+esc(BAD.text)+'</p><div class="hd" style="margin-top:12px"><span class="big badge L'+ro.a.level+' stamp">L'+ro.a.level+'</span><b>'+LV[ro.a.level]+'</b></div><p style="margin:0">'+st.sys+'</p></div>'+
+    '<div class="act human"><h3>问题在哪里？</h3><p style="margin:0">'+st.prob+'</p></div><div class="acts"><button class="btn" data-act="snext">继续：我是怎么定位原因的</button></div>';
+  } else if(step===1){
+    h+='<div class="card"><h2>定位：是哪个信号、哪个环节出了问题</h2><p class="msg pulse">'+highlight(BAD.text,ro.a.spans)+'</p><ul class="why" style="margin-top:12px">'+st.diag.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul></div><div class="acts"><button class="btn ghost" data-act="sprev">上一步</button><button class="btn" data-act="snext">继续：我改了什么</button></div>';
+  } else if(step===2){
+    var chg=[];
+    var tb=CASES0.map(function(x,ri){var o=run(x,old).a.level,n=run(x,nw).a.level,ch=o!==n;if(ch)chg.push(x.id);return '<tr style="--r:'+(ri+1)+'"'+(ch?' class="diff"':'')+'><td>'+x.id+'</td><td>'+esc(x.tag)+'</td><td><span class="badge L'+o+'">L'+o+'</span></td><td><span class="badge L'+n+'">L'+n+'</span></td><td>'+(ch?'已修正':'不变')+'</td></tr>'}).join("");
+    h+='<div class="card"><h2>修改</h2><div class="cols"><div class="col before"><h4>修改前</h4><p style="margin:0">'+st.b+'</p></div><div class="col after"><h4>修改后</h4><p style="margin:0">'+st.a+'</p></div></div></div>'+
+    '<div class="card"><h2>回归验证：别的询盘有没有被连带影响</h2><div class="tw"><table class="t stag"><tr><th>#</th><th>询盘类型</th><th>修改前</th><th>修改后</th><th></th></tr>'+tb+'</table></div><p class="hint">示意：用这 '+CASES0.length+' 条询盘重跑，只有第 '+chg.join("、")+' 条变化。真实项目里我用测试集做同样的回归。</p></div><div class="acts"><button class="btn ghost" data-act="sprev">上一步</button><button class="btn" data-act="snext">继续：看修正后的结果</button></div>';
+  } else {
+    var tail=rn.sc?'<div class="anim" style="--rd:.9s"><div class="sc">'+ring(rn.sc.total,DEF.th)+'<p style="margin:0;flex:1;min-width:220px">置信度 '+fmt(rn.sc.total)+'，'+(rn.route==="draft"?'高于阈值 '+fmt(DEF.th)+'，生成报价草稿，等销售确认后发出。':'低于阈值 '+fmt(DEF.th)+'，转人工。')+(st.res?st.res:'')+'</p></div></div>':'<p style="margin:0">AI 用目录模板直接回复，销售不用介入。客户补充型号和数量后，会重新进入分级。</p>';
+    h+='<div class="card"><h2>修正后：这条询盘现在是 L'+rn.a.level+'</h2><div class="hd"><span class="badge L'+ro.a.level+'" style="text-decoration:line-through;opacity:.65">L'+ro.a.level+'</span><span class="arrowx">→</span><span class="big badge L'+rn.a.level+' stamp" style="--sd:.5s">L'+rn.a.level+'</span><b>'+LV[rn.a.level]+'</b></div>'+tail+'</div><div class="quote">'+st.quote+'</div>'+
+    '<div class="acts"><button class="btn ghost" data-act="sprev">上一步</button><button class="btn" data-act="gowb5">到工作台看这条</button><button class="btn ghost" data-act="tab" data-v="rules">自己调调规则试试</button><button class="btn ghost" data-act="sagain">重新看一遍</button></div>';
+  }
+  document.getElementById("view").innerHTML=ctx('这是销售反馈后，我定位原因、修改规则、做回归验证的完整过程。上面可以切换不同的判错例子。')+h;
+}
+
+function render(){
+  document.getElementById("view").className=(S.tab==="wb")?"":"enter";
+  var n=document.querySelectorAll(".nav button");
+  for(var i=0;i<n.length;i++)n[i].setAttribute("aria-pressed",n[i].getAttribute("data-v")===S.tab);
+  if(S.tab==="wb")renderWB();else if(S.tab==="rules")renderRules();else renderStory();
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest?e.target.closest("[data-act]"):null;if(!t)return;
+  var a=t.getAttribute("data-act"),v=t.getAttribute("data-v");
+  if(a==="tab"){S.tab=v;if(v==="wb")S.anim=true;if(v==="story")S.story=0;render();toWin()}
+  else if(a==="pick"){S.cur=parseInt(v,10);S.anim=true;renderWB()}
+  else if(a==="filter"){S.filter=v;renderWB()}
+  else if(a==="send"){S.status[S.cur]="sent";renderWB()}
+  else if(a==="done"){S.status[S.cur]="done";renderDetail(false)}
+  else if(a==="flag"){S.flag[S.cur]=parseInt(document.getElementById("flsel").value,10);renderWB()}
+  else if(a==="unflag"){delete S.flag[S.cur];renderWB()}
+  else if(a==="addcase"){var el=document.getElementById("newq"),tx=el.value.trim();if(tx){S.cases.push({id:S.nid,tag:"自定义",sender:"新询盘",co:"—",cc:"—",ch:"手动输入",time:"刚刚",text:tx});S.cur=S.nid++;S.filter="all";renderWB()}}
+  else if(a==="reset"){S.cfg=Object.assign({},DEF);renderRules()}
+  else if(a==="snext"){S.story++;renderStory();toWin()}
+  else if(a==="sprev"){S.story--;renderStory()}
+  else if(a==="sagain"){S.story=0;renderStory();toWin()}
+  else if(a==="sid"){S.sid=parseInt(v,10);S.story=0;renderStory()}
+  else if(a==="gowb5"){S.cur=STORIES[S.sid].id;S.anim=true;S.tab="wb";render();toWin()}
+});
+document.addEventListener("input",function(e){
+  var id=e.target.getAttribute&&e.target.getAttribute("data-in");if(!id)return;
+  if(id==="draft"){S.edits[S.cur]=e.target.value;return}
+  S.cfg[id]=parseFloat(e.target.value);var lab=document.getElementById("v-"+id);if(lab)lab.textContent=fmt(S.cfg[id]);renderRulesOut();
+});
+document.addEventListener("change",function(e){
+  var id=e.target.getAttribute&&e.target.getAttribute("data-chg");if(!id)return;
+  if(id==="big")S.cfg.big=parseInt(e.target.value,10);
+  if(id==="polite")S.cfg.hedge=e.target.checked?"polite":"downgrade";
+  if(id==="mem"||id==="oemGuard"||id==="multi")S.cfg[id]=e.target.checked;
+  renderRulesOut();
+});
+render();
+
+squares();timeline();heroFill();reveal();
+/* ---------- 悬停光斑 / 鼠标轨迹 / 点按凸起 ---------- */
+(function(){
+  var SP=".card,.nm,.pn,.dcard,.sig>div,.tile";
+  var SEL="button,.cta a,.anc a,summary,select,label.ck2,.ctl,.flagbox";
+  var cur=null,pressed=null,locked=false,rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function ctrl(t){return t&&t.closest?t.closest(SEL):null}
+  function sig(el){if(!el)return null;if(el.id)return "#"+el.id;var a=el.getAttribute("data-act");if(a){var v=el.getAttribute("data-v");return '[data-act="'+a+'"]'+(v!==null?'[data-v="'+v+'"]':"")}return null}
+  function bump(el){el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump");setTimeout(function(){el.classList.remove("bump")},560)}
+  function drop(){if(cur){cur.classList.remove("lift");cur=null}locked=false}
+  document.addEventListener("pointerdown",function(e){
+    var el=ctrl(e.target);if(!el)return;
+    drop();cur=el;locked=!!(e.target.closest&&e.target.closest("input[type=range]"));
+    el.classList.add("lift");if(!rm)bump(el);
+    pressed={el:el,s:sig(el)};
+  },true);
+  document.addEventListener("click",function(){
+    var p=pressed;pressed=null;if(!p||!p.s||rm)return;
+    setTimeout(function(){if(p.el.isConnected)return;var n=document.querySelector(p.s);if(n)bump(n)},0);
+  });
+  document.addEventListener("pointerup",drop,true);
+  document.addEventListener("pointercancel",drop,true);
+  document.addEventListener("pointermove",function(e){
+    var sp=e.target.closest&&e.target.closest(SP);
+    if(sp){var r=sp.getBoundingClientRect();sp.style.setProperty("--mx",(e.clientX-r.left)+"px");sp.style.setProperty("--my",(e.clientY-r.top)+"px")}
+    if(e.buttons&&cur&&!locked){ /* 按住滑过：凸起跟着手指走 */
+      var el=ctrl(document.elementFromPoint(e.clientX,e.clientY));
+      if(el&&el!==cur){cur.classList.remove("lift");cur=el;el.classList.add("lift")}
+    }
+  },true);
+  /* 鼠标轨迹 */
+  if(rm||!window.matchMedia||!matchMedia("(hover:hover)").matches)return;
+  var cv=document.createElement("canvas");cv.id="trail";document.body.appendChild(cv);
+  var cx=cv.getContext("2d"),W,H,dpr=Math.min(window.devicePixelRatio||1,2),pts=[],run=false,last=null;
+  function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+  size();addEventListener("resize",size);
+  function tick(){
+    var now=performance.now();cx.clearRect(0,0,W,H);cx.globalCompositeOperation="lighter";
+    var keep=[];
+    for(var i=0;i<pts.length;i++){var p=pts[i],a=(now-p.t)/750;if(a>=1)continue;keep.push(p);
+      var k=1-a,rad=4+16*k*k;
+      var g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,rad);
+      g.addColorStop(0,"hsla("+p.h+",95%,72%,"+(.5*k*k)+")");g.addColorStop(1,"hsla("+p.h+",95%,60%,0)");
+      cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,rad,0,6.2832);cx.fill();
+    }
+    pts=keep;
+    if(pts.length)requestAnimationFrame(tick);else{run=false;cx.clearRect(0,0,W,H)}
+  }
+  addEventListener("pointermove",function(e){
+    if(e.pointerType==="touch")return;
+    var now=performance.now(),h=Math.round(225+75*Math.sin(now/700));
+    if(last){var dx=e.clientX-last.x,dy=e.clientY-last.y,d=Math.hypot(dx,dy),n=Math.min(10,Math.floor(d/5));
+      for(var i=1;i<=n;i++)pts.push({x:last.x+dx*i/(n+1),y:last.y+dy*i/(n+1),t:now,h:h})}
+    pts.push({x:e.clientX,y:e.clientY,t:now,h:h});last={x:e.clientX,y:e.clientY};
+    if(pts.length>180)pts.splice(0,pts.length-180);
+    if(!run){run=true;requestAnimationFrame(tick)}
+  },{passive:true});
+})();
+
+
+</script>
+</body>
+</html>
