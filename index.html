@@ -337,6 +337,34 @@ section{scroll-margin-top:64px}
 .pipe .keep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px;margin:16px 0 0;font-size:13px;line-height:1.65;color:var(--muted)}
 .pipe .keep b{color:var(--ink);font-weight:500}
 @media (max-width:900px){.pipe ol{grid-template-columns:minmax(0,1fr);gap:26px}.pipe li+li:before{content:"↓";left:50%;top:-22px;transform:translateX(-50%)}.pipe .keep{grid-template-columns:minmax(0,1fr)}}
+/* daily list */
+#pwin{scroll-margin-top:68px}
+.lchs{display:flex;flex-wrap:wrap;gap:8px}
+.lch{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:8px;padding:5px 11px;font-size:13px}
+.lch i{width:7px;height:7px;border-radius:50%;background:var(--good)}.lch em{font-style:normal;font-size:12px;color:var(--muted)}
+.lch.off{border-color:var(--bad);background:var(--bad-soft)}.lch.off i{background:var(--bad)}.lch.off em{color:var(--bad)}
+.lding{margin-top:12px;border:1px solid var(--blue);background:var(--blue-soft);border-radius:10px;padding:10px 14px;font-size:13.5px}
+.lding b{color:var(--blue);font-weight:500}.lding p{margin:4px 0 0}
+.lw{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px;align-items:start}
+.lhead{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap}.lhead h2{margin:0}
+.lcount{margin-left:auto;font-family:var(--mono);font-size:14px}
+.lw .flagged-note{margin-top:10px}
+.lrow{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.lrow.ok .lm{opacity:.6}
+.ltick{width:28px;height:28px;border-radius:7px;border:1px solid var(--hair2);background:transparent;cursor:pointer;padding:0;line-height:1;position:relative}
+.ltick:before{content:"";position:absolute;inset:-8px}
+.ltick[aria-checked="true"]{background:var(--good);border-color:var(--good);color:#000}
+.lm .l1,.lm .l2{display:flex;gap:4px 8px;align-items:center;flex-wrap:wrap}.lm b{font-weight:500;font-size:14.5px}
+.lm p{margin:4px 0 7px;font-size:13px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
+.lauto{margin-top:12px;font-size:13.5px}.lauto summary{cursor:pointer;padding:6px 0}
+.la{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted);overflow-wrap:anywhere}.la b{color:var(--ink);font-weight:500}
+.lcrm ul{list-style:none;margin:0;padding:0}.lcrm li{padding:8px 0;border-top:1px solid var(--line);font-size:13.5px}.lcrm li:first-child{border-top:0;padding-top:0}
+.lcrm li b{font-weight:500;display:block}.lcrm li span{font-size:12.5px;color:var(--muted)}
+.lorig{border:1px solid var(--hair2);border-radius:12px;overflow:hidden;background:rgba(9,11,20,.74)}
+.lob{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;background:rgba(255,255,255,.05);border-bottom:1px solid var(--line);font-size:13.5px}.lob span{color:var(--muted);font-size:12px}
+.lobd{padding:16px 18px}.lobd h3{font-size:14.5px;margin-top:16px}
+@media (max-width:860px){.lw{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.lrow{grid-template-columns:28px minmax(0,1fr);align-items:start}.lrow>.btn{grid-column:2;justify-self:start}.la{grid-template-columns:auto minmax(0,1fr)}.la .sub{grid-column:2}}
 /* problem */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
 @media (max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:28px}}
@@ -545,7 +573,7 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
  <div class="pipe hu" style="--hd:.4s">
   <p class="say">Triage is only the middle step. The full pipeline gathers inquiries from several channels into one list, triages them, drafts quotes, and leaves sending to sales.</p>
   <ol>
-   <li style="--k:#5ee7ff"><b>Gather channels</b><span>New inquiries from Alibaba.com, Gmail and WhatsApp go into one “to answer today” list, pushed to DingTalk every day</span></li>
+   <li style="--k:#5ee7ff"><b>Gather channels</b><span>Inquiries from Alibaba.com, Gmail, WhatsApp, trade-show cards and Excel go into one “to answer today” list, pushed to DingTalk at 8 a.m.</span></li>
    <li style="--k:#b794ff"><b>L1–L4 triage</b><span>L1 is filtered, L2 gets a template reply; L3/L4 get a confidence score, and below 0.75 goes to a human</span></li>
    <li style="--k:#ffb454"><b>L3/L4 quote draft</b><span>AI checks live stock and past deal prices, then writes the draft</span></li>
    <li style="--k:#11ff99"><b>A person sends</b><span>Sales checks, edits and sends; the record syncs back to Xiaoman CRM</span></li>
@@ -634,9 +662,9 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
 
 <section id="product" class="sec"><div class="w">
  <div class="rvl"><div class="eb">04 · Product</div><h2 class="h">Here is what I built</h2>
- <p class="lede">Everything below is clickable: work the inbox like a salesperson, tune the rules like I did, then watch how a misjudged inquiry got fixed.</p></div>
+ <p class="lede">Everything below is clickable: start from the morning list, see how each inquiry is triaged in the workbench, tune the rules like I did, then watch how a misjudged inquiry got fixed.</p></div>
  <div class="win rvl" id="pwin"><div class="wbar"><div class="dots3"><i></i><i></i><i></i></div>
-  <div class="nav" role="group" aria-label="Product pages"><button data-act="tab" data-v="wb" aria-pressed="true">Sales workbench</button><button data-act="tab" data-v="rules" aria-pressed="false">Rule settings</button><button data-act="tab" data-v="story" aria-pressed="false">Misjudged inquiry</button></div>
+  <div class="nav" role="group" aria-label="Product pages"><button data-act="tab" data-v="list" aria-pressed="true">Daily list</button><button data-act="tab" data-v="wb" aria-pressed="false">Sales workbench</button><button data-act="tab" data-v="rules" aria-pressed="false">Rule settings</button><button data-act="tab" data-v="story" aria-pressed="false">Misjudged inquiry</button></div>
   <span class="wt">Demo · fictional data · rules and weights are illustrative</span></div>
   <div id="view"></div></div>
 </div></section>
@@ -694,16 +722,16 @@ var SKUS={
 var DEF={wh:0.40,ws:0.35,wp:0.25,th:0.75,hedge:"polite",big:10000,mem:true,oemGuard:true,multi:true};
 var CUSTOMERS={hassan:{name:"Hassan Ali",co:"Al Noor Trading",sku:"LX-M12-4P",qty:2000,price:0.79,date:"2026-09"}};
 var CASES0=[
- {id:1,tag:"Pure spam",sender:"Allen Cole",co:"Global Fortune Ltd",cc:"—",ch:"Platform inquiry",time:"08:12",text:"Congratulations! you have been selected for investment opportunity. click here http://example.invalid/claim"},
- {id:2,tag:"Small talk, no product terms",sender:"Samir",co:"—",cc:"UAE",ch:"WhatsApp",time:"08:40",text:"Hi, how r u? Thanks, regards and take care."},
- {id:3,tag:"Wants a catalog, no model number",sender:"Linh Tran",co:"VN Smart Devices",cc:"Vietnam",ch:"Platform inquiry",time:"09:05",text:"Hello, we are looking for connectors for our new product line. Please send your catalog and sample policy."},
- {id:4,tag:"All details present",sender:"Aziz Rahman",co:"Klang Electro Sdn Bhd",cc:"Malaysia",ch:"Email",time:"09:31",text:"Need a quote for 2000 pcs LX-M12-4P, FOB Shenzhen, destination Port Klang. Packing: carton, 500 pcs per box."},
- {id:5,tag:"Haggling, with Inshallah",sender:"Omar H.",co:"Gulf Parts Trading",cc:"UAE",ch:"WhatsApp",time:"09:47",text:"bro send me best price for 3000 pcs LX-M12-4P to Jebel Ali. FOB Shenzhen. best price please. Inshallah"},
- {id:6,tag:"Model number, missing quantity and destination",sender:"Jonas Weber",co:"Weber Elektro GmbH",cc:"Germany",ch:"Email",time:"10:15",text:"Price for LX-RJ45-8P? Urgent ASAP, repeat order from last time."},
- {id:7,tag:"Large order, private label, price check",sender:"Maria Santos",co:"Pinoy Distribution Inc",cc:"Philippines",ch:"Platform inquiry",time:"10:42",text:"We are a distributor. We want OEM service with our logo, 12000 pcs LX-M12-4P and LX-D38-6P. Competitor X offers a better price."},
- {id:8,tag:"Repeat order, just says “same as last time”",sender:"Hassan Ali",co:"Al Noor Trading",cc:"UAE",ch:"WhatsApp",time:"11:05",mem:"hassan",text:"Hi, same as last time, 2000 pcs. Send PI."},
- {id:9,tag:"Multi-SKU + private label",sender:"Nurul Aini",co:"Aini Electronics Sdn Bhd",cc:"Malaysia",ch:"Email",time:"11:28",text:"Need quotation: 2000pcs LX-M12-4P + 1500 pcs LX-USBC-24 + 500 pcs LX-RJ45-8P, all for Port Klang, our logo on packing."},
- {id:10,tag:"OEM as a qualifier, only wants a catalog",sender:"Daniel Okafor",co:"—",cc:"Nigeria",ch:"Platform inquiry",time:"11:50",text:"Do you supply OEM parts for connectors? Just starting my business, can you send catalog first?"}
+ {id:1,tag:"Pure spam",sender:"Allen Cole",co:"Global Fortune Ltd",cc:"—",ch:"Alibaba.com",time:"Yesterday 21:12",text:"Congratulations! you have been selected for investment opportunity. click here http://example.invalid/claim"},
+ {id:2,tag:"Small talk, no product terms",sender:"Samir",co:"—",cc:"UAE",ch:"WhatsApp Business",time:"Yesterday 22:40",text:"Hi, how r u? Thanks, regards and take care."},
+ {id:3,tag:"Wants a catalog, no model number",sender:"Linh Tran",co:"VN Smart Devices",cc:"Vietnam",ch:"Alibaba.com",time:"Yesterday 23:05",text:"Hello, we are looking for connectors for our new product line. Please send your catalog and sample policy."},
+ {id:4,tag:"All details present",sender:"Aziz Rahman",co:"Klang Electro Sdn Bhd",cc:"Malaysia",ch:"Gmail",time:"Today 01:31",text:"Need a quote for 2000 pcs LX-M12-4P, FOB Shenzhen, destination Port Klang. Packing: carton, 500 pcs per box."},
+ {id:5,tag:"Haggling, with Inshallah",sender:"Omar H.",co:"Gulf Parts Trading",cc:"UAE",ch:"WhatsApp Business",time:"Today 03:47",text:"bro send me best price for 3000 pcs LX-M12-4P to Jebel Ali. FOB Shenzhen. best price please. Inshallah"},
+ {id:6,tag:"Model number, missing quantity and destination",sender:"Jonas Weber",co:"Weber Elektro GmbH",cc:"Germany",ch:"Gmail",time:"Today 04:15",text:"Price for LX-RJ45-8P? Urgent ASAP, repeat order from last time."},
+ {id:7,tag:"Large order, private label, price check",sender:"Maria Santos",co:"Pinoy Distribution Inc",cc:"Philippines",ch:"Alibaba.com",time:"Today 05:42",text:"We are a distributor. We want OEM service with our logo, 12000 pcs LX-M12-4P and LX-D38-6P. Competitor X offers a better price."},
+ {id:8,tag:"Repeat order, just says “same as last time”",sender:"Hassan Ali",co:"Al Noor Trading",cc:"UAE",ch:"WhatsApp Business",time:"Today 06:05",mem:"hassan",text:"Hi, same as last time, 2000 pcs. Send PI."},
+ {id:9,tag:"Multi-SKU + private label",sender:"Nurul Aini",co:"Aini Electronics Sdn Bhd",cc:"Malaysia",ch:"Gmail",time:"Today 06:28",text:"Need quotation: 2000pcs LX-M12-4P + 1500 pcs LX-USBC-24 + 500 pcs LX-RJ45-8P, all for Port Klang, our logo on packing."},
+ {id:10,tag:"OEM as a qualifier, only wants a catalog",sender:"Daniel Okafor",co:"—",cc:"Nigeria",ch:"Alibaba.com",time:"Today 07:50",text:"Do you supply OEM parts for connectors? Just starting my business, can you send catalog first?"}
 ];
 var KW={
  black:["crypto","investment","lottery","you have been selected","click here"],
@@ -718,7 +746,7 @@ var KW={
 var DEST=["port klang","jebel ali","dubai","malaysia","vietnam","hamburg","los angeles","manila"];
 var LV={1:"Junk / invalid",2:"Simple inquiry",3:"Clear quote request",4:"Complex / high-risk"};
 var RT={filter:"Filtered",auto:"Auto-replied",draft:"Awaiting sales",human:"Routed to human"};
-var S={anim:true,tab:"wb",cur:4,filter:"all",cfg:Object.assign({},DEF),cases:CASES0.slice(),status:{},flag:{},edits:{},story:0,sid:0,nid:8};
+var S={anim:true,tab:"list",cur:4,filter:"all",cfg:Object.assign({},DEF),cases:CASES0.slice(),status:{},flag:{},edits:{},story:0,sid:0,nid:11};
 
 function ini(n){var w=String(n).replace(/[^A-Za-z\u4e00-\u9fa5 ]/g,"").trim().split(/\s+/);return ((w[0]||"?")[0]+(w[1]?w[1][0]:"")).toUpperCase()}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -978,16 +1006,91 @@ function renderStory(){
   document.getElementById("view").innerHTML=ctx('This is the full process after sales feedback: I traced the cause, changed the rule and ran regression validation. Use the buttons above to switch between misjudged examples.')+h;
 }
 
+var LCH={ali:"Alibaba.com",gm:"Gmail",wa:"WhatsApp Business",card:"Trade-show card PDF",xls:"Excel follow-up sheet"};
+var LSH={ali:"Alibaba.com",gm:"Gmail",wa:"WhatsApp",card:"card PDF",xls:"Excel"};
+var LEXTRA=[
+ {id:"s1",src:"card",sender:"Priya Nair",co:"Nair Components",cc:"India",time:"From trade show",text:"Booth note: wants LX-USBC-24, 5000 pcs, asked for a quote."},
+ {id:"s2",src:"xls",sender:"Tom Becker",co:"Becker Kabel GmbH",cc:"Germany",time:"Logged by hand",text:"To follow up: asked price for LX-D38-6P, quantity not confirmed yet."}
+];
+var LT={
+ ctx:"You are the salesperson. It is 8 a.m. and this list has just arrived in DingTalk. You used to scan five windows one by one; now you start from one list. AI only gathers, triages and drafts. You send the quotes.",
+ title:"Today’s to-answer list",push:"Pushed to DingTalk at 8 a.m. every day",health:"Connector health check",allok:"All connected",bad:"1 disconnected",on:"OK",off:"Authorization expired",
+ sim:"Simulate WhatsApp authorization expiring",fix:"Reauthorize and reconnect",
+ dingT:"DingTalk alert @admin",dingB:"WhatsApp Business authorization has expired. New messages are not reaching the list. Please reauthorize soon.",
+ why:"Why it exists: WhatsApp authorization once expired and nobody noticed for two days. I then added a daily check that alerts the admin when a connector drops. Reauthorizing is done by the platform team with client IT.",
+ missing:"WhatsApp is disconnected, so % messages are missing from this list. Without the check, sales would not know.",
+ tick:"Tick when handled: ",urgent:"Urgent",hasDraft:"AI draft ready to confirm",noDraft:"Needs your judgment",synced:"Synced to Xiaoman CRM",
+ open:"Open in %",auto:"AI handled % L1/L2 messages, nothing for you to do (open to see)",
+ rule:"L4 and low-confidence inquiries are judged by a person. Tick an item when it is handled and the record syncs back to Xiaoman CRM.",
+ crm:"Xiaoman CRM · follow-up log",crm0:"No records yet. Tick an item in the list and it will appear here.",handled:"Handled",sent:"Quote sent by sales",manual:"Answered by a person",
+ octx:"The list is only a way in. At first we wanted sales to reply in a new interface, and they didn’t want to give up the mailbox they knew. They accepted it once each item opened the original interface.",
+ back:"Back to the list",see:"See why AI chose this level",mock:"Original interface (illustration, not a screenshot)",reply:"Reply",replyMail:"Reply from Gmail",
+ drafted:"AI drafted this quote. Edit it as you like.",blank:"AI did not draft a quote here. You write the reply.",ph:"Write your reply here",
+ send:"Confirm and send",sendm:"Send my reply",demo:" (demo)",next:"Go back and tick the item, and it will sync to Xiaoman CRM."
+};
+/* ---------- 今日待回应清单 / daily list ---------- */
+var CHID={1:"ali",2:"wa",3:"ali",4:"gm",5:"wa",6:"gm",7:"ali",8:"wa",9:"gm",10:"ali"};
+var L={done:{},open:null,down:false};
+function lItems(){
+  return CASES0.map(function(c){return {c:c,ch:CHID[c.id]}}).concat(LEXTRA.map(function(c){return {c:c,ch:c.src}}))
+   .map(function(x){x.r=run(x.c,S.cfg);return x});
+}
+function lWho(c){return [c.co,c.cc].filter(function(v){return v!=="—"}).join(" · ")}
+function lById(id){return lItems().filter(function(x){return String(x.c.id)===String(id)})[0]}
+function lState(x){var s=S.status[x.c.id];return s==="sent"?LT.sent:s==="done"?LT.manual:""}
+function lHealth(){
+  return '<div class="card lh"><h2>'+LT.health+' <span class="rt'+(L.down?' human':' sent')+'">'+(L.down?LT.bad:LT.allok)+'</span></h2><div class="lchs">'+
+   ["ali","gm","wa","card","xls"].map(function(k){var b=L.down&&k==="wa";return '<span class="lch'+(b?' off':'')+'"><i></i>'+LCH[k]+'<em>'+(b?LT.off:LT.on)+'</em></span>'}).join("")+'</div>'+
+   (L.down?'<div class="lding" role="status"><b>'+LT.dingT+'</b><p>'+LT.dingB+'</p></div>':'')+
+   '<div class="acts"><button class="btn ghost sm" data-act="ldown">'+(L.down?LT.fix:LT.sim)+'</button></div><p class="hint">'+LT.why+'</p></div>';
+}
+function lRow(x){
+  var c=x.c,a=x.r.a,d=L.done[c.id],st=lState(x);
+  return '<div class="lrow'+(d?' ok':'')+'"><button class="ltick" role="checkbox" aria-checked="'+(!!d)+'" aria-label="'+LT.tick+esc(c.sender)+'" data-act="ltick" data-v="'+c.id+'">'+(d?'✓':'')+'</button><div class="lm"><div class="l1"><span class="badge L'+a.level+'">L'+a.level+'</span><b>'+esc(c.sender)+'</b><span class="sub">'+esc(lWho(c))+'</span></div><p>'+esc(c.text)+'</p><div class="l2"><span class="ch2">'+LCH[x.ch]+'</span><span class="sub">'+esc(c.time)+'</span>'+(a.urgent?'<span class="urg">'+LT.urgent+'</span>':'')+(st||d?'':'<span class="rt '+x.r.route+'">'+(x.r.route==="draft"?LT.hasDraft:LT.noDraft)+'</span>')+(st?'<span class="rt sent">'+st+'</span>':'')+(d?'<span class="rt sent">'+LT.synced+'</span>':'')+'</div></div><button class="btn sm'+(st||d?' ghost':'')+'" data-act="lopen" data-v="'+c.id+'">'+LT.open.replace("%",LSH[x.ch])+'</button></div>';
+}
+function renderList(){
+  if(L.open!==null){renderOrigin();return}
+  var all=lItems(),vis=all.filter(function(x){return !(L.down&&x.ch==="wa")});
+  var todo=vis.filter(function(x){return x.r.a.level>=3}).sort(function(p,q){return q.r.a.level-p.r.a.level||(q.r.a.urgent?1:0)-(p.r.a.urgent?1:0)});
+  var auto=vis.filter(function(x){return x.r.a.level<3}),n=todo.filter(function(x){return L.done[x.c.id]}).length;
+  var log=all.filter(function(x){return L.done[x.c.id]}).sort(function(p,q){return L.done[q.c.id]-L.done[p.c.id]});
+  document.getElementById("view").innerHTML=ctx(LT.ctx)+lHealth()+'<div class="lw"><div class="card"><div class="lhead"><h2>'+LT.title+'</h2><span class="sub">'+LT.push+'</span><span class="lcount">'+n+' / '+todo.length+'</span></div>'+
+   (L.down?'<div class="flagged-note">'+LT.missing.replace("%",all.length-vis.length)+'</div>':'')+
+   todo.map(lRow).join("")+
+   '<details class="lauto"><summary>'+LT.auto.replace("%",auto.length)+'</summary>'+auto.map(function(x){return '<div class="la"><span class="badge L'+x.r.a.level+'">L'+x.r.a.level+'</span><span><b>'+esc(x.c.sender)+'</b> '+esc(x.c.text)+'</span><span class="sub">'+LCH[x.ch]+' · '+RT[x.r.route]+'</span></div>'}).join("")+'</details><p class="hint">'+LT.rule+'</p></div>'+
+   '<div class="card lcrm"><h2>'+LT.crm+'</h2>'+(log.length?'<ul>'+log.map(function(x){return '<li><b>'+esc(x.c.sender)+'</b><span>'+(lState(x)||LT.handled)+' · L'+x.r.a.level+' · '+LCH[x.ch]+'</span></li>'}).join("")+'</ul>':'<p class="hint" style="margin:0">'+LT.crm0+'</p>')+'</div></div>';
+}
+function renderOrigin(){
+  var x=lById(L.open),c=x.c,r=x.r,st=lState(x),file=x.ch==="card"||x.ch==="xls",dr=r.route==="draft";
+  var d=S.edits[c.id]!=null?S.edits[c.id]:(dr?makeDraft(r.a,r.sc):"");
+  document.getElementById("view").innerHTML=ctx(LT.octx)+'<div class="acts" style="margin:0 0 12px"><button class="btn ghost sm" data-act="lback">← '+LT.back+'</button>'+(file?'':'<button class="btn ghost sm" data-act="lwb" data-v="'+c.id+'">'+LT.see+'</button>')+'</div>'+
+   '<div class="lorig"><div class="lob"><b>'+LCH[x.ch]+'</b><span>'+LT.mock+'</span></div><div class="lobd"><div class="dh"><span class="av L'+r.a.level+'">'+esc(ini(c.sender))+'</span><div><b>'+esc(c.sender)+'</b><span class="sub">'+esc(lWho(c))+' · '+esc(c.time)+'</span></div></div><p class="msg">'+esc(c.text)+'</p>'+
+   '<h3>'+(file?LT.replyMail:LT.reply)+'</h3><p class="hint" style="margin:4px 0 0">'+(dr?LT.drafted:LT.blank)+'</p><textarea class="draft" id="lreply" aria-label="'+LT.reply+'" placeholder="'+LT.ph+'"'+(st?' readonly':'')+(dr?'':' style="min-height:110px"')+'>'+esc(d)+'</textarea>'+
+   '<button class="btn'+(st?' sent':'')+'" data-act="lsend"'+(st?' disabled':'')+'>'+(st?st+LT.demo:(dr?LT.send:LT.sendm))+'</button>'+(st?'<p class="hint">'+LT.next+'</p>':'')+'</div></div>';
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest?e.target.closest("[data-act]"):null;if(!t)return;
+  var a=t.getAttribute("data-act"),v=t.getAttribute("data-v"),f=null;
+  if(a==="ltick"){if(L.done[v])delete L.done[v];else L.done[v]=Date.now();f='[data-act="ltick"][data-v="'+v+'"]';renderList()}
+  else if(a==="ldown"){L.down=!L.down;f='[data-act="ldown"]';renderList()}
+  else if(a==="lopen"){L.open=v;renderList();toWin();f='[data-act="lback"]'}
+  else if(a==="lback"){f='[data-act="lopen"][data-v="'+L.open+'"]';L.open=null;renderList();toWin()}
+  else if(a==="lsend"){var x=lById(L.open);S.status[x.c.id]=x.r.route==="draft"?"sent":"done";f='[data-act="lback"]';renderList()}
+  else if(a==="lwb"){S.cur=parseInt(v,10);S.filter="all";S.anim=true;S.tab="wb";render();toWin()}
+  if(f){var n=document.querySelector(f);if(n)n.focus({preventScroll:true})}
+});
+document.addEventListener("input",function(e){if(e.target.id==="lreply")S.edits[L.open]=e.target.value});
+
 function render(){
-  document.getElementById("view").className=(S.tab==="wb")?"":"enter";
+  document.getElementById("view").className=(S.tab==="wb"||S.tab==="list")?"":"enter";
   var n=document.querySelectorAll(".nav button");
   for(var i=0;i<n.length;i++)n[i].setAttribute("aria-pressed",n[i].getAttribute("data-v")===S.tab);
-  if(S.tab==="wb")renderWB();else if(S.tab==="rules")renderRules();else renderStory();
+  if(S.tab==="list")renderList();else if(S.tab==="wb")renderWB();else if(S.tab==="rules")renderRules();else renderStory();
 }
 document.addEventListener("click",function(e){
   var t=e.target.closest?e.target.closest("[data-act]"):null;if(!t)return;
   var a=t.getAttribute("data-act"),v=t.getAttribute("data-v");
-  if(a==="tab"){S.tab=v;if(v==="wb")S.anim=true;if(v==="story")S.story=0;render();toWin()}
+  if(a==="tab"){S.tab=v;if(v==="wb")S.anim=true;if(v==="list")L.open=null;if(v==="story")S.story=0;render();toWin()}
   else if(a==="pick"){S.cur=parseInt(v,10);S.anim=true;renderWB()}
   else if(a==="filter"){S.filter=v;renderWB()}
   else if(a==="send"){S.status[S.cur]="sent";renderWB()}
