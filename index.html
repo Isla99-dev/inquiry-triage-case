@@ -574,7 +574,7 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
  </div>
  <div class="hstats hu" style="--hd:.6s">
   <div><div class="l">Quote error rate</div><div class="n"><s>12%</s> → <b>~5%</b></div></div>
-  <div><div class="l">Average first response</div><div class="n"><s>11h</s> → <b>2.5h</b></div></div>
+  <div><div class="l">L3/L4 first response · needs a human</div><div class="n"><s>11h</s> → <b>2.5h</b></div></div>
   <div><div class="l">Quote draft acceptance · steady state</div><div class="n"><b>79%</b></div></div>
  </div>
  <p class="hint">Demo data is fictional; the process comes from a real project, anonymized. The numbers above are results from that project, and how they are calculated is explained in the Results section below. The three panels above show one demo inquiry run through the same rules as the product below. They are not screenshots.</p>
@@ -658,7 +658,7 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
  <div class="rvl"><div class="eb">06 · Results</div><h2 class="h">After launch, the numbers moved like this</h2><p class="lede">Next to each number is how it was calculated.</p></div>
  <div class="nums rvl">
   <div class="nm"><div class="lb">Quote error rate</div><div class="big2"><s>12%</s> → <b>~5%</b></div><div class="def">Each week I sample 50 L3/L4 quotes that were sent and check price, model number and lead time, then add errors attributed from customer disputes: error count ÷ total quotes sent. Before launch, the same method was applied retroactively to 3 months. “~5%” is a management metric recalculated on that method, not a precise figure the system outputs automatically.</div></div>
-  <div class="nm"><div class="lb">Average first response</div><div class="big2"><s>11 hours</s> → <b>2.5 hours</b></div><div class="def">Calculated from each channel’s timestamps: first reply time minus inquiry arrival time, with no self-reporting by sales. At least 1 month measured both before and after launch.</div></div>
+  <div class="nm"><div class="lb">L3/L4 first response (needs a human reply)</div><div class="big2"><s>11 hours</s> → <b>2.5 hours</b></div><div class="def">Before launch, sales had to dig out the inquiry, look up data and write the email. After launch, AI drafts and sales confirms and sends. Based on each channel’s timestamps (first reply time minus arrival time), 1 month before and 1 month after. L1/L2 are handled automatically by AI in 2–5 minutes, tracked separately and not included in this number.</div></div>
   <div class="nm"><div class="lb">Alibaba.com inquiries unanswered after 48h</div><div class="big2"><s>3–5 / day</s> → <b>0–1 / day</b></div><div class="def">Taken from Alibaba.com back-office records of inquiries with no reply after 48 hours. Remeasured for 4 consecutive weeks after launch.</div></div>
   <div class="nm"><div class="lb">Quote draft acceptance rate</div><div class="big2"><b>79%</b></div><div class="def">Steady-state figure. A draft counts as accepted when sales send it with only light edits (price change &lt; 5%, text change &lt; 20%).</div></div>
   <div class="nm"><div class="lb">List adoption rate</div><div class="big2"><b>68%</b></div><div class="def">Tracked for 4 consecutive weeks at steady state: replies handled through the list ÷ all replies, including those that bypassed it. The target was above 70%, so it fell slightly short, mainly because veteran reps kept their own follow-up habits.</div></div>
