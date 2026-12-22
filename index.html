@@ -320,11 +320,23 @@ section{scroll-margin-top:64px}
 @media (max-width:700px){.hstats{grid-template-columns:minmax(0,1fr);gap:16px}}
 .hstats>div{padding:0 24px;border-left:1px solid rgba(255,255,255,.06)}
 .hstats>div:first-child{padding-left:0;border-left:0}
+@media (max-width:700px){.hstats>div{padding:0;border-left:0}}
 .hstats .l{font-family:var(--mono);font-size:12px;color:#888e90}
 .hstats .n{font-family:var(--serif);font-size:42px;line-height:1.12;margin-top:4px;font-variant-numeric:tabular-nums}
 .hstats .n s{color:#888e90;text-decoration:none;font-size:30px}
 .hstats .n b{font-weight:400}
 .hero2 .hint{text-align:left;margin-top:12px}
+/* pipeline */
+.pipe{margin-top:38px;text-align:left}
+.pipe .say{font-size:16px;line-height:1.6;color:rgba(252,253,255,.86);text-align:center;max-width:760px;margin:0 auto 18px;text-wrap:balance}
+.pipe ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.pipe li{position:relative;border:1px solid var(--hair2);border-top:2px solid var(--k);border-radius:12px;background:rgba(9,11,20,.74);padding:14px 16px}
+.pipe li+li:before{content:"→";position:absolute;left:-22px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px;line-height:1}
+.pipe li b{display:block;font-weight:500;font-size:15px;color:var(--k)}
+.pipe li span{display:block;font-size:13px;line-height:1.6;color:var(--muted);margin-top:4px}
+.pipe .keep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px;margin:16px 0 0;font-size:13px;line-height:1.65;color:var(--muted)}
+.pipe .keep b{color:var(--ink);font-weight:500}
+@media (max-width:900px){.pipe ol{grid-template-columns:minmax(0,1fr);gap:26px}.pipe li+li:before{content:"↓";left:50%;top:-22px;transform:translateX(-50%)}.pipe .keep{grid-template-columns:minmax(0,1fr)}}
 /* problem */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
 @media (max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:28px}}
@@ -489,7 +501,7 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
 .nm::before{content:"";position:absolute;left:26px;top:0;width:40px;height:3px;border-radius:0 0 3px 3px;background:var(--k);box-shadow:0 0 14px var(--k)}
 .nm .lb{color:color-mix(in srgb,var(--k) 65%,#fff)}
 .nm .big2 b{color:var(--k)}
-.nm:nth-child(1){--k:#11ff99}.nm:nth-child(2){--k:#3b9eff}.nm:nth-child(3){--k:#5ee7ff}.nm:nth-child(4){--k:#b794ff}.nm:nth-child(5){--k:#ffb454}
+.nm:nth-child(1){--k:#11ff99}.nm:nth-child(2){--k:#3b9eff}.nm:nth-child(3){--k:#5ee7ff}.nm:nth-child(4){--k:#b794ff}.nm:nth-child(5){--k:#ffb454}.nm:nth-child(6){--k:#ff8a4c}
 
 
 .tli:nth-child(7n+1){--k:#ff8a4c}.tli:nth-child(7n+2){--k:#3b9eff}.tli:nth-child(7n+3){--k:#ffb454}.tli:nth-child(7n+4){--k:#ff5c78}.tli:nth-child(7n+5){--k:#b794ff}.tli:nth-child(7n+6){--k:#11ff99}.tli:nth-child(7n){--k:#5ee7ff}
@@ -530,6 +542,16 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
  <h2 class="hu" style="--hd:.2s"><span style="display:inline-block">So I changed it: AI triages, looks up the data and drafts;</span> <span style="display:inline-block">and the one who clicks “Send” is always a person</span></h2>
  <p class="role hu" style="--hd:.28s">Team project · I owned requirements, rule and prompt design, test-set validation and bad-case iteration</p>
  <div class="cta hu" style="--hd:.34s"><a class="p" href="#product">Try the product</a><a href="#results">Jump to results</a></div>
+ <div class="pipe hu" style="--hd:.4s">
+  <p class="say">Triage is only the middle step. The full pipeline gathers inquiries from several channels into one list, triages them, drafts quotes, and leaves sending to sales.</p>
+  <ol>
+   <li style="--k:#5ee7ff"><b>Gather channels</b><span>New inquiries from Alibaba.com, Gmail and WhatsApp go into one “to answer today” list, pushed to DingTalk every day</span></li>
+   <li style="--k:#b794ff"><b>L1–L4 triage</b><span>L1 is filtered, L2 gets a template reply; L3/L4 get a confidence score, and below 0.75 goes to a human</span></li>
+   <li style="--k:#ffb454"><b>L3/L4 quote draft</b><span>AI checks live stock and past deal prices, then writes the draft</span></li>
+   <li style="--k:#11ff99"><b>A person sends</b><span>Sales checks, edits and sends; the record syncs back to Xiaoman CRM</span></li>
+  </ol>
+  <div class="keep"><div><b>Daily connector check:</b> WhatsApp authorization once expired and nobody noticed for two days. I then added a daily health check that alerts the admin in DingTalk when a connector drops.</div><div><b>The list is only a way in:</b> sales didn’t want to switch interfaces, so I changed the list to open the original mailbox, where they reply as before.</div></div>
+ </div>
  <div class="hpan hu" style="--hd:.46s">
   <div class="pn"><div class="ph"><i></i><i></i><i></i><span>route.json · illustrative</span></div><div class="pb code" aria-label="Triage output for one inquiry">
    <div class="cl" style="--i:0">{</div>
@@ -552,10 +574,10 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
  </div>
  <div class="hstats hu" style="--hd:.6s">
   <div><div class="l">Quote error rate</div><div class="n"><s>12%</s> → <b>~5%</b></div></div>
-  <div><div class="l">First response, high-value inquiries</div><div class="n"><s>11–15h</s> → <b>~2h</b></div></div>
-  <div><div class="l">AI draft acceptance · 6 weeks of iteration</div><div class="n"><s>35–40%</s> → <b>79%</b></div></div>
+  <div><div class="l">Average first response</div><div class="n"><s>11h</s> → <b>2.5h</b></div></div>
+  <div><div class="l">Quote draft acceptance · steady state</div><div class="n"><b>79%</b></div></div>
  </div>
- <p class="hint">How these numbers are calculated is explained in the Results section below. The three panels above show one demo inquiry run through the same rules as the product below. They are not screenshots.</p>
+ <p class="hint">Demo data is fictional; the process comes from a real project, anonymized. The numbers above are results from that project, and how they are calculated is explained in the Results section below. The three panels above show one demo inquiry run through the same rules as the product below. They are not screenshots.</p>
 </div></section>
 
 <section id="problem" class="sec"><div class="w two">
@@ -636,9 +658,10 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
  <div class="rvl"><div class="eb">06 · Results</div><h2 class="h">After launch, the numbers moved like this</h2><p class="lede">Next to each number is how it was calculated.</p></div>
  <div class="nums rvl">
   <div class="nm"><div class="lb">Quote error rate</div><div class="big2"><s>12%</s> → <b>~5%</b></div><div class="def">Each week I sample 50 L3/L4 quotes that were sent and check price, model number and lead time, then add errors attributed from customer disputes: error count ÷ total quotes sent. Before launch, the same method was applied retroactively to 3 months. “~5%” is a management metric recalculated on that method, not a precise figure the system outputs automatically.</div></div>
-  <div class="nm"><div class="lb">First response · high-value (L3/L4)</div><div class="big2"><s>11–15 hours</s> → <b>~2 hours</b></div><div class="def">Before launch, reps first had to dig the inquiry out of a large pile, look up data and write the email. After launch, the AI drafts and sales confirms.</div></div>
-  <div class="nm"><div class="lb">First response · simple (L1/L2)</div><div class="big2"><s>4–6 hours</s> → <b>2–5 minutes</b></div><div class="def">After launch, the AI replies directly with a template.</div></div>
-  <div class="nm"><div class="lb">AI draft acceptance rate</div><div class="big2"><s>35–40%</s> → <b>79%</b></div><div class="def">Six weeks of iteration after launch. A draft counts as accepted when sales send it with only light edits (price change &lt; 5%, text change &lt; 20%).</div></div>
+  <div class="nm"><div class="lb">Average first response</div><div class="big2"><s>11 hours</s> → <b>2.5 hours</b></div><div class="def">Calculated from each channel’s timestamps: first reply time minus inquiry arrival time, with no self-reporting by sales. At least 1 month measured both before and after launch.</div></div>
+  <div class="nm"><div class="lb">Alibaba.com inquiries unanswered after 48h</div><div class="big2"><s>3–5 / day</s> → <b>0–1 / day</b></div><div class="def">Taken from Alibaba.com back-office records of inquiries with no reply after 48 hours. Remeasured for 4 consecutive weeks after launch.</div></div>
+  <div class="nm"><div class="lb">Quote draft acceptance rate</div><div class="big2"><b>79%</b></div><div class="def">Steady-state figure. A draft counts as accepted when sales send it with only light edits (price change &lt; 5%, text change &lt; 20%).</div></div>
+  <div class="nm"><div class="lb">List adoption rate</div><div class="big2"><b>68%</b></div><div class="def">Tracked for 4 consecutive weeks at steady state: replies handled through the list ÷ all replies, including those that bypassed it. The target was above 70%, so it fell slightly short, mainly because veteran reps kept their own follow-up habits.</div></div>
   <div class="nm"><div class="lb">Quote-related complaints</div><div class="big2"><s>~10 / month</s> → <b>~6 / month</b></div><div class="def">Average of the 3 months before launch, compared with the average of months 2–3 after launch; month 1 is a ramp-up period and is excluded. Down about 40%.</div></div>
  </div>
 </div></section>
