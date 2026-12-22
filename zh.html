@@ -264,7 +264,7 @@ section{scroll-margin-top:64px}
 .anc a{color:rgba(252,253,255,.7);text-decoration:none;font-size:13.5px;padding:6px 10px;border-radius:8px;white-space:nowrap}
 .anc a:hover{background:var(--info-soft);color:var(--ink)}
 .top .tag{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
-@media (max-width:760px){.top .tag{display:none}}
+@media (max-width:760px){.top .tag>span{display:none}}
 .eb{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted);margin-bottom:16px;display:inline-block;border:1px solid var(--hair2);border-radius:9999px;padding:4px 14px}
 .sec{padding:96px 0;border-top:1px solid rgba(255,255,255,.06);position:relative}
 .sec h2.h{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4.6vw,52px);line-height:1.1;letter-spacing:-.5px;margin-bottom:16px}
@@ -320,11 +320,23 @@ section{scroll-margin-top:64px}
 @media (max-width:700px){.hstats{grid-template-columns:minmax(0,1fr);gap:16px}}
 .hstats>div{padding:0 24px;border-left:1px solid rgba(255,255,255,.06)}
 .hstats>div:first-child{padding-left:0;border-left:0}
+@media (max-width:700px){.hstats>div{padding:0;border-left:0}}
 .hstats .l{font-family:var(--mono);font-size:12px;color:#888e90}
 .hstats .n{font-family:var(--serif);font-size:42px;line-height:1.12;margin-top:4px;font-variant-numeric:tabular-nums}
 .hstats .n s{color:#888e90;text-decoration:none;font-size:30px}
 .hstats .n b{font-weight:400}
 .hero2 .hint{text-align:left;margin-top:12px}
+/* pipeline */
+.pipe{margin-top:38px;text-align:left}
+.pipe .say{font-size:16px;line-height:1.6;color:rgba(252,253,255,.86);text-align:center;max-width:760px;margin:0 auto 18px;text-wrap:balance}
+.pipe ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.pipe li{position:relative;border:1px solid var(--hair2);border-top:2px solid var(--k);border-radius:12px;background:rgba(9,11,20,.74);padding:14px 16px}
+.pipe li+li:before{content:"→";position:absolute;left:-22px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px;line-height:1}
+.pipe li b{display:block;font-weight:500;font-size:15px;color:var(--k)}
+.pipe li span{display:block;font-size:13px;line-height:1.6;color:var(--muted);margin-top:4px}
+.pipe .keep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px;margin:16px 0 0;font-size:13px;line-height:1.65;color:var(--muted)}
+.pipe .keep b{color:var(--ink);font-weight:500}
+@media (max-width:900px){.pipe ol{grid-template-columns:minmax(0,1fr);gap:26px}.pipe li+li:before{content:"↓";left:50%;top:-22px;transform:translateX(-50%)}.pipe .keep{grid-template-columns:minmax(0,1fr)}}
 /* problem */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
 @media (max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:28px}}
@@ -489,7 +501,7 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
 .nm::before{content:"";position:absolute;left:26px;top:0;width:40px;height:3px;border-radius:0 0 3px 3px;background:var(--k);box-shadow:0 0 14px var(--k)}
 .nm .lb{color:color-mix(in srgb,var(--k) 65%,#fff)}
 .nm .big2 b{color:var(--k)}
-.nm:nth-child(1){--k:#11ff99}.nm:nth-child(2){--k:#3b9eff}.nm:nth-child(3){--k:#5ee7ff}.nm:nth-child(4){--k:#b794ff}.nm:nth-child(5){--k:#ffb454}
+.nm:nth-child(1){--k:#11ff99}.nm:nth-child(2){--k:#3b9eff}.nm:nth-child(3){--k:#5ee7ff}.nm:nth-child(4){--k:#b794ff}.nm:nth-child(5){--k:#ffb454}.nm:nth-child(6){--k:#ff8a4c}
 
 /* 07 迭代：每条一种颜色 */
 .tli:nth-child(7n+1){--k:#ff8a4c}.tli:nth-child(7n+2){--k:#3b9eff}.tli:nth-child(7n+3){--k:#ffb454}.tli:nth-child(7n+4){--k:#ff5c78}.tli:nth-child(7n+5){--k:#b794ff}.tli:nth-child(7n+6){--k:#11ff99}.tli:nth-child(7n){--k:#5ee7ff}
@@ -527,6 +539,16 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
  <h2 class="hu" style="--hd:.2s"><span style="display:inline-block">我把它改成了：AI 负责分级、查数据、起草；</span> <span style="display:inline-block">最后点“发送”的，一定是人</span></h2>
  <p class="role hu" style="--hd:.28s">团队项目 · 我负责需求定义、规则与提示词设计、测试集验证和 badcase 迭代</p>
  <div class="cta hu" style="--hd:.34s"><a class="p" href="#product">体验这个产品</a><a href="#results">先看结果</a></div>
+ <div class="pipe hu" style="--hd:.4s">
+  <p class="say">分级只是中间一环。整条流水线是：先把散在几个渠道的询盘汇成一张清单，再分级、起草报价，最后由销售确认发出。</p>
+  <ol>
+   <li style="--k:#5ee7ff"><b>多渠道汇聚</b><span>阿里国际站、Gmail、WhatsApp 的新询盘汇成“今日待回应清单”，每天推送到钉钉</span></li>
+   <li style="--k:#b794ff"><b>L1–L4 分级</b><span>L1 过滤，L2 用模板回；L3/L4 算置信度，低于 0.75 转人工</span></li>
+   <li style="--k:#ffb454"><b>L3/L4 报价草稿</b><span>AI 查实时库存和历史成交价，写好草稿</span></li>
+   <li style="--k:#11ff99"><b>人确认发送</b><span>销售核对、修改后发出，处理记录同步回小满 CRM</span></li>
+  </ol>
+  <div class="keep"><div><b>每天检查连接器：</b>WhatsApp 授权到期，断了两天没人发现。之后我加了每日健康检查，掉线就在钉钉提醒管理员。</div><div><b>清单只做导航入口：</b>销售不愿意换界面，我就改成点开清单后，仍跳回原来的邮箱界面回复。</div></div>
+ </div>
  <div class="hpan hu" style="--hd:.46s">
   <div class="pn"><div class="ph"><i></i><i></i><i></i><span>route.json · 示意</span></div><div class="pb code" aria-label="一条询盘的分级输出">
    <div class="cl" style="--i:0">{</div>
@@ -549,10 +571,10 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
  </div>
  <div class="hstats hu" style="--hd:.6s">
   <div><div class="l">报价出错率</div><div class="n"><s>12%</s> → <b>约 5%</b></div></div>
-  <div><div class="l">高价值询盘首响</div><div class="n"><s>11–15h</s> → <b>约 2h</b></div></div>
-  <div><div class="l">AI 草稿采纳率 · 迭代 6 周</div><div class="n"><s>35–40%</s> → <b>79%</b></div></div>
+  <div><div class="l">平均首响时间</div><div class="n"><s>11h</s> → <b>2.5h</b></div></div>
+  <div><div class="l">报价草稿采用率 · 稳定期</div><div class="n"><b>79%</b></div></div>
  </div>
- <p class="hint">以上数字的口径写在下面“结果”一节。右上方三块是用下面产品里同一套规则算出来的一条演示询盘，不是截图。</p>
+ <p class="hint">演示数据为虚构，流程来自真实项目（已匿名化）。以上数字是真实项目的结果，口径写在下面“结果”一节。上方三块是用下面产品里同一套规则算出来的一条演示询盘，不是截图。</p>
 </div></section>
 
 <section id="problem" class="sec"><div class="w two">
@@ -633,9 +655,10 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
  <div class="rvl"><div class="eb">06 · 结果</div><h2 class="h">上线后，数字这样变</h2><p class="lede">每个数字旁边都写了怎么算的。</p></div>
  <div class="nums rvl">
   <div class="nm"><div class="lb">报价出错率</div><div class="big2"><s>12%</s> → <b>约 5%</b></div><div class="def">每周从已发出的 L3/L4 报价里抽检 50 条，核对价格、型号、交期，再加客户争议归因；错误条数 ÷ 发出报价总数。上线前按同口径回溯 3 个月。“约 5%”是按既定口径复算的管理指标，不是系统自动输出的精确值。</div></div>
-  <div class="nm"><div class="lb">高价值询盘（L3/L4）首响</div><div class="big2"><s>11–15 小时</s> → <b>约 2 小时</b></div><div class="def">上线前要先从大量询盘里翻出来、查数据、写邮件；上线后 AI 起草，销售确认。</div></div>
-  <div class="nm"><div class="lb">简单询盘（L1/L2）首响</div><div class="big2"><s>4–6 小时</s> → <b>2–5 分钟</b></div><div class="def">上线后由 AI 直接用模板回复。</div></div>
-  <div class="nm"><div class="lb">AI 草稿采纳率</div><div class="big2"><s>35–40%</s> → <b>79%</b></div><div class="def">上线后迭代 6 周。采纳指销售在草稿基础上改动不大就发出（价格变动 &lt; 5%，文本改动 &lt; 20%）。</div></div>
+  <div class="nm"><div class="lb">平均首响时间</div><div class="big2"><s>11 小时</s> → <b>2.5 小时</b></div><div class="def">按各渠道的时间戳计算：首次回复时间减去询盘到达时间，不用销售自报。上线前后各统计至少 1 个月。</div></div>
+  <div class="nm"><div class="lb">国际站 48 小时无回复的询盘</div><div class="big2"><s>3–5 条/天</s> → <b>0–1 条/天</b></div><div class="def">取国际站后台“有询盘但 48 小时无回复”的记录。上线后连续复测 4 周。</div></div>
+  <div class="nm"><div class="lb">报价草稿采用率</div><div class="big2"><b>79%</b></div><div class="def">稳定期数值。采用指销售在草稿基础上改动不大就发出（价格变动 &lt; 5%，文本改动 &lt; 20%）。</div></div>
+  <div class="nm"><div class="lb">清单采纳率</div><div class="big2"><b>68%</b></div><div class="def">稳定期连续 4 周埋点实测：通过清单处理的条数 ÷ 总回复条数（含绕过清单直接回复的）。目标是 70% 以上，还差一点，主要是老销售保留了自己的跟进习惯。</div></div>
   <div class="nm"><div class="lb">报价相关客诉</div><div class="big2"><s>约 10 起/月</s> → <b>约 6 起/月</b></div><div class="def">上线前 3 个月平均，对比上线后第 2–3 个月平均，第 1 个月磨合期不算。下降约 40%。</div></div>
  </div>
 </div></section>
