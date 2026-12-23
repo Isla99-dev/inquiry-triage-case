@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>询盘分级路由演示 · Chinese version</title>
+<title>外贸询盘分流与报价审核｜阿里巴巴项目复盘</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400&family=Noto+Serif+SC:wght@400&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -554,6 +554,7 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
 .nm .big2{font-size:34px}.nm .big2 s{font-size:22px}.nm .big2 b{white-space:nowrap}.nm .big2 s{white-space:nowrap}.pq{background:rgba(9,11,20,.7)}
 .lang{color:var(--ink);text-decoration:none;border:1px solid var(--hair2);border-radius:999px;padding:3px 11px;font-family:var(--sans)}.lang:hover{border-color:rgba(140,170,255,.65)}
 .top .tag{display:flex;align-items:center;gap:10px}
+.hero2 .role{max-width:68ch;margin:16px auto;line-height:1.65}.hero2 h2{max-width:62ch;margin-inline:auto;text-wrap:pretty}.cta a:focus-visible{outline:3px solid #5ee7ff;outline-offset:4px}#pwin{scroll-margin-top:76px}@media(max-width:540px){.hero2 h1{font-size:34px}.cta a{padding:10px 12px}.hero2 .role{font-size:14px}}
 </style>
 </head>
 <body>
@@ -563,16 +564,16 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
 
 <section id="top" class="hero2"><div class="glow o"></div><div class="glow b"></div><div class="w">
  <div class="eb hu">案例 · AI 询盘分级路由</div>
- <h1 class="hu" style="--hd:.1s">老板说：让 AI 自动发报价<br><span>我说：不能这样做</span></h1>
- <h2 class="hu" style="--hd:.2s"><span style="display:inline-block">我把它改成了：AI 负责分级、查数据、起草；</span> <span style="display:inline-block">最后点“发送”的，一定是人</span></h2>
- <p class="role hu" style="--hd:.28s">团队项目 · 我负责需求定义、规则与提示词设计、测试集验证和 badcase 迭代</p>
- <div class="cta hu" style="--hd:.34s"><a class="p" href="#product">体验这个产品</a><a href="#results">先看结果</a></div>
+ <h1 class="hu" style="--hd:.1s">AI 起草报价，<br><span>销售决定怎么报。</span></h1>
+ <h2 class="hu" style="--hd:.2s">客户希望自动回复所有询盘。我跟岗观察了这支 6 人外贸团队，把目录咨询交给模板自动回复，每份报价都由销售审核后发送。</h2>
+ <p class="role hu" style="--hd:.28s">阿里巴巴 · 团队项目<br>我负责梳理需求，与销售负责人设计分级规则，编写提示词，并用标注样本验证修正效果。</p>
+ <div class="cta hu" style="--hd:.34s"><a class="p" href="#product" data-act="startList">体验销售流程</a><a href="#product" data-act="startOEM">看 OEM 误判复盘</a><a href="#results">查看成效</a></div><p class="role">交互演示使用虚构数据和示意规则，不会向外发送消息。</p>
  <div class="pipe hu" style="--hd:.4s">
-  <p class="say">分级只是中间一环。整条流水线是：先把散在几个渠道的询盘汇成一张清单，再分级、起草报价，最后由销售确认发出。</p>
+  <p class="say">五个来源，一张待回应清单</p>
   <ol>
    <li style="--k:#5ee7ff"><b>多渠道汇聚</b><span>阿里国际站、Gmail、WhatsApp、展会名片和 Excel 里的询盘，汇成“今日待回应清单”，每天早 8 点推送到钉钉</span></li>
-   <li style="--k:#b794ff"><b>L1–L4 分级</b><span>L1 过滤，L2 用模板回；L3/L4 算置信度，低于 0.75 转人工</span></li>
-   <li style="--k:#ffb454"><b>L3/L4 报价草稿</b><span>AI 查实时库存和历史成交价，写好草稿</span></li>
+   <li style="--k:#b794ff"><b>询盘分级</b><span>L1 过滤不回复，L2 自动回复模板，L3 和 L4 计算置信度。</span></li>
+   <li style="--k:#ffb454"><b>起草或转人工</b><span>低于 0.75 转人工，不起草。达到阈值后核对库存与历史成交价，再生成草稿。</span></li>
    <li style="--k:#11ff99"><b>人确认发送</b><span>销售核对、修改后发出，处理记录同步回小满 CRM</span></li>
   </ol>
   <div class="keep"><div><b>每天检查连接器：</b>WhatsApp 授权到期，断了两天没人发现。之后我加了每日健康检查，掉线就在钉钉提醒管理员。</div><div><b>清单只做导航入口：</b>销售不愿意换界面，我就改成点开清单后，仍跳回原来的邮箱界面回复。</div></div>
@@ -598,55 +599,55 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
   </div></div>
  </div>
  <div class="hstats hu" style="--hd:.6s">
-  <div><div class="l">报价出错率</div><div class="n"><s>12%</s> → <b>约 5%</b></div></div>
+  <div><div class="l">国际站 48 小时未回复 · 每天</div><div class="n"><s>3–5</s> → <b>0–1</b></div></div>
   <div><div class="l">L3/L4 首响 · 需人工回复的询盘</div><div class="n"><s>11h</s> → <b>2.5h</b></div></div>
   <div><div class="l">报价草稿采用率 · 稳定期</div><div class="n"><b>79%</b></div></div>
  </div>
- <p class="hint">演示数据为虚构，流程来自真实项目（已匿名化）。以上数字是真实项目的结果，口径写在下面“结果”一节。上方三块是用下面产品里同一套规则算出来的一条演示询盘，不是截图。</p>
+ <p class="hint">成效数据来自真实项目，依据记录和回忆整理。交互演示使用虚构询盘，无法复现这些统计结果。</p>
 </div></section>
 
 <section id="problem" class="sec"><div class="w two">
  <div class="rvl"><div class="eb">01 · 问题</div>
-  <h2 class="h">200 条询盘里，真正能成交的，只有大约 30 条</h2>
+  <h2 class="h">每天约 200 条询盘，约 30 条需要销售跟进</h2>
   <ul class="obs">
    <li><b>01</b><span>销售烦的不是“回得慢”，而是高价值询盘被淹没：要手动翻 200 条才能捞出来。</span></li>
-   <li><b>02</b><span>报价出错率约 12%：销售手上没有实时库存和历史成交价，经常凭感觉报。</span></li>
+   <li><b>02</b><span>销售无法快速核对实时库存与历史成交价，容易报错价格。</span></li>
    <li><b>03</b><span>业务员担心 AI 乱报价，“最后锅还是我们背”。</span></li>
   </ul>
   <blockquote class="pq">“老板想用 AI 省人力，但我们怕 AI 乱报价把客户得罪了，最后锅还是我们背。”<cite>业务员私下对我说。我是在他们团队里跟岗，看完处理询盘的全过程，才发现这些。</cite></blockquote></div>
- <div class="rvl"><div class="sq" id="sq" role="img" aria-label="200 条询盘里约 30 条是高价值询盘"></div><p class="hint">每个方块是一条询盘，深色是真正能成交的 L3/L4，约占 15%。位置是示意。</p></div>
+ <div class="rvl"><div class="sq" id="sq" role="img" aria-label="200 条询盘里约 30 条是高价值询盘"></div><p class="hint">每格代表一条询盘，高亮部分为 L3 和 L4，约占 15%。</p></div>
 </div></section>
 
 <section id="decision" class="sec dark"><div class="w">
- <div class="rvl"><div class="eb">02 · 决策</div><h2 class="h">我没有照老板说的做</h2>
+ <div class="rvl"><div class="eb">02 · 决策</div><h2 class="h">哪些回复必须由销售决定？</h2>
  <p class="lede">老板的需求是：每天约 200 条询盘回不过来，让 AI 自动回复所有询盘，直接发报价，不让人插手。</p></div>
  <div class="dgrid rvl">
   <div class="dcard no"><h3>原需求</h3><div class="flow"><span class="fb">询盘</span><span class="ar">→</span><span class="fb">AI</span><span class="ar">→</span><span class="fb">自动发出报价</span></div></div>
   <div class="dcard yes"><h3>重新定义后的方案</h3>
-   <div class="flow"><span class="fb">询盘</span><span class="ar">→</span><span class="fb ac">AI 分级</span><span class="ar">→</span><span class="fb">L1/L2：AI 直接回</span></div>
+   <div class="flow"><span class="fb">询盘</span><span class="ar">→</span><span class="fb ac">AI 分级</span><span class="ar">→</span><span class="fb">L1 · 过滤不回复</span><span class="fb">L2 · 自动回复模板</span></div>
    <div class="flow"><span class="fb ac">L3/L4</span><span class="ar">→</span><span class="fb">查实时库存与成交价</span><span class="ar">→</span><span class="fb wn">置信度 &lt; 0.75 转人工</span></div>
    <div class="flow"><span class="fb">置信度 ≥ 0.75</span><span class="ar">→</span><span class="fb ac">AI 起草</span><span class="ar">→</span><span class="fb ok">销售确认并发送</span></div></div>
  </div>
- <div class="rvl"><p class="quote2">12% 的错误率交给 AI 只会被放大。<span>一次客诉的损失，可能超过一年的人工成本。</span></p>
+ <div class="rvl"><p class="quote2">索取目录可以用模板回复。<span>报出价格之前，销售需要确认库存、型号和交期。</span></p>
  <div class="gchips"><span>置信度低于 0.75 强制转人工</span><span>禁用 “original OEM” 等敏感词</span><span>所有报价必须查实时库存</span></div>
- <p class="small">0.75 的来源：拿过去 6 个月的成交数据回测，低于 0.75 错误率从约 8% 升到 15% 以上，所以定为转人工的边界。另一个理由：没接实时数据的 AI 一定会乱报价，业务员也会因抵触而消极使用，项目等于白做。</p></div>
+ <p class="small">回测过去 6 个月的成交数据时，我发现低于 0.75 的错误率从约 8% 升至 15% 以上。这个阈值决定是否起草，最终报价仍由销售审核。</p></div>
 </div></section>
 
 <section id="rules" class="sec"><div class="w">
  <div class="rvl"><div class="eb">03 · 分级规则</div><h2 class="h">四个等级，靠信号来判断</h2>
- <p class="lede">分级由我和客户的销售负责人一起定，上线后根据 badcase 持续改。下面的词表是示意。</p></div>
+ <p class="lede">分级由我和客户的销售负责人一起定，上线后根据 误判案例 持续改。下面的词表是示意。</p></div>
  <div class="card rvl"><div class="tw"><table class="t"><tr><th>等级</th><th>是什么</th><th>怎么判断</th><th>怎么处理</th></tr>
   <tr><td><span class="badge L1">L1</span></td><td>垃圾 / 无效：广告、钓鱼、纯 spam</td><td>命中黑名单词（crypto、investment、lottery 等），或全篇没有商品词</td><td>直接过滤，不进入后续流程</td></tr>
   <tr><td><span class="badge L2">L2</span></td><td>简单咨询：要目录、问公司、要样品</td><td>有商品大类词，但缺型号和数量；OEM 只是资格词、只要目录的也算</td><td>AI 用模板直接回</td></tr>
-  <tr><td><span class="badge L3">L3</span></td><td>明确报价：有型号、数量、目的地</td><td>命中型号、数量、目的地字段；复购客户的型号可由客户记忆补全</td><td>AI 起草，销售确认后发</td></tr>
-  <tr><td><span class="badge L4">L4</span></td><td>复杂 / 高风险：大单、贴牌定制、多 SKU、比价</td><td>命中升级关键词任一，或数量超阈值</td><td>AI 起草，销售把关后发</td></tr></table></div></div>
+  <tr><td><span class="badge L3">L3</span></td><td>明确报价：有型号、数量、目的地</td><td>命中型号、数量、目的地字段；复购客户的型号可由客户记忆补全</td><td>低于 0.75 转人工，不起草。其余生成草稿，由销售审核后发送。</td></tr>
+  <tr><td><span class="badge L4">L4</span></td><td>复杂 / 高风险：大单、贴牌定制、多 SKU、比价</td><td>命中升级关键词任一，或数量超阈值</td><td>低于 0.75 转人工，不起草。其余生成草稿，由销售审核后发送。</td></tr></table></div></div>
  <div class="sig rvl">
   <div class="a"><h4>硬升级信号</h4><div class="sb">命中任一，至少 L3</div><code>OEM</code><code>part number</code><code>SKU</code><code>pcs</code><code>MOQ</code><code>FOB</code><code>CIF</code></div>
   <div class="b"><h4>强升级信号</h4><div class="sb">命中任一，直接 L4</div><code>our logo</code><code>OEM service</code><code>10000+ 大单</code><code>竞品名</code><code>better price</code></div>
   <div class="c"><h4>软信号</h4><div class="sb">不升级，只调评分</div><code>we are a … company</code><code>repeat order</code><code>urgent / ASAP</code></div>
   <div class="d"><h4>降级信号</h4><div class="sb">客套话、只要资料</div><code>thanks</code><code>regards</code><code>take care</code><code>how r u</code><code>catalog</code><code>brochure</code></div>
  </div>
- <p class="hint rvl" style="max-width:80ch;margin:0 0 22px">上线后补的三条规则，都来自 badcase：① OEM 单独出现只算资格词，要和型号、数量、报价这类意图词一起出现才升 L3；只有 OEM 加 catalog，降回 L2。② 客户说“和上次一样”这类话，先查客户记忆字段，认出复购客户，直接拉上次成交的型号和价格。③ 多个 SKU 加贴牌一起出现，升 L4，按 SKU 拆单报价。</p>
+ <p class="hint rvl" style="max-width:80ch;margin:0 0 22px">上线后补的三条规则，都来自 误判案例：① OEM 单独出现只算资格词，要和型号、数量、报价这类意图词一起出现才升 L3；只有 OEM 加 catalog，降回 L2。② 客户说“和上次一样”这类话，先查客户记忆字段，认出复购客户，直接拉上次成交的型号和价格。③ 多个 SKU 加贴牌一起出现，升 L4，按 SKU 拆单报价。</p>
  <div class="rvl"><h3 style="font-size:16px;margin:0 0 12px">几条典型的询盘：判错的，和判对的</h3>
  <div class="bc">
   <div class="card"><div class="res"><span class="badge L2">AI 判成 L2</span><span style="color:var(--muted)">→</span><span class="badge L3">应该是 L3</span></div><p class="msg">bro send me best price for 3000 pcs xxx for xx, FOB xx. best price please. Inshallah</p><p style="margin:0;font-size:14px">客户给了数量、贸易术语，还连续两次要最低价，是在砍价。团队后来发现 Inshallah 不是拒绝，而是一种礼貌表达，所以改成判 L3。</p></div>
@@ -659,9 +660,9 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
 
 <section id="product" class="sec"><div class="w">
  <div class="rvl"><div class="eb">04 · 产品</div><h2 class="h">做出来是这样的</h2>
- <p class="lede">下面可以点：先看每天早上的待回应清单，再到工作台看每条询盘怎么分级，像我一样调规则，最后看一条被判错的询盘是怎么修好的。</p></div>
+ <p class="lede">从清单打开询盘，查看草稿或转人工原因，再调整规则观察结果。误判复盘用虚构样本还原四个真实问题。</p></div>
  <div class="win rvl" id="pwin"><div class="wbar"><div class="dots3"><i></i><i></i><i></i></div>
-  <div class="nav" role="group" aria-label="产品页面"><button data-act="tab" data-v="list" aria-pressed="true">今日待回应清单</button><button data-act="tab" data-v="wb" aria-pressed="false">销售工作台</button><button data-act="tab" data-v="rules" aria-pressed="false">规则配置</button><button data-act="tab" data-v="story" aria-pressed="false">被判错的询盘</button></div>
+  <div class="nav" role="group" aria-label="产品页面"><button data-act="tab" data-v="list" aria-pressed="true">今日待回应清单</button><button data-act="tab" data-v="wb" aria-pressed="false">销售工作台</button><button data-act="tab" data-v="rules" aria-pressed="false">规则配置</button><button data-act="tab" data-v="story" aria-pressed="false">误判复盘</button></div>
   <span class="wt">演示 · 虚构数据 · 规则与权重为示意</span></div>
   <div id="view"></div></div>
 </div></section>
@@ -674,16 +675,16 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
   <div class="card"><div class="no2">02</div><h2>每周抽检</h2><p style="margin:0;font-size:14.5px">每周从已发出的 L3/L4 报价里抽 50 条，逐条核对价格、型号、交期。只要有一项错，就算一条错误。</p></div>
   <div class="card"><div class="no2">03</div><h2>客诉归因</h2><p style="margin:0;font-size:14.5px">客户回复里的“价格不对”“型号不符”“交期说错了”“要求取消或改单”，全部归因到对应的报价单上。</p></div>
  </div>
- <div class="card rvl loop"><h2>报价出错率怎么算</h2><div class="flow"><span class="fb">内部抽检发现的错误</span><span class="ar">+</span><span class="fb">客户争议归因的错误</span><span class="ar">÷</span><span class="fb ac">同期发出的报价总数</span></div>
+ <div class="card rvl loop"><h2>报价质量如何核查</h2><p>每周抽检 50 份报价，另从客诉中追查漏掉的问题。两类记录可能重复，无法直接相加推算全部报价的错误率。</p>
  <h2 style="margin-top:18px">收到反馈之后</h2><div class="flow"><span class="fb">查日志和测试集，确认是不是普遍问题</span><span class="ar">→</span><span class="fb">改 prompt / 规则 / 模板 / 数据</span><span class="ar">→</span><span class="fb">回测，确认没引入新问题</span><span class="ar">→</span><span class="fb ok">灰度放量</span></div>
  <p class="hint">需要改代码或排期的，走需求评审。</p></div>
 </div></section>
 
 <section id="results" class="sec"><div class="w">
- <div class="rvl"><div class="eb">06 · 结果</div><h2 class="h">上线后，数字这样变</h2><p class="lede">每个数字旁边都写了怎么算的。</p></div>
+ <div class="rvl"><div class="eb">06 · 结果</div><h2 class="h">上线后发生了什么变化</h2><p class="lede">数据按项目记录与回忆整理，各项统计周期见下方说明。</p></div>
  <div class="nums rvl">
-  <div class="nm"><div class="lb">报价出错率</div><div class="big2"><s>12%</s> → <b>约 5%</b></div><div class="def">每周从已发出的 L3/L4 报价里抽检 50 条，核对价格、型号、交期，再加客户争议归因；错误条数 ÷ 发出报价总数。上线前按同口径回溯 3 个月。“约 5%”是按既定口径复算的管理指标，不是系统自动输出的精确值。</div></div>
-  <div class="nm"><div class="lb">L3/L4 首响（需人工回复的询盘）</div><div class="big2"><s>11 小时</s> → <b>2.5 小时</b></div><div class="def">上线前，销售要自己翻找、查数据、写邮件；上线后，AI 出草稿，销售确认发出。按各渠道时间戳计算（首次回复时间减去到达时间），前后各统计 1 个月。L1/L2 由 AI 自动处理，2–5 分钟，单独统计，不计入这个数字。</div></div>
+  <div class="nm"><div class="lb">每周质量抽检</div><div class="big2"><b>50</b></div><div class="def">每周核查 50 份已发送的 L3 和 L4 报价，逐项确认价格、型号与交期。</div></div>
+  <div class="nm"><div class="lb">L3/L4 首响（需人工回复的询盘）</div><div class="big2"><s>11 小时</s> → <b>2.5 小时</b></div><div class="def">上线前，销售要自己翻找、查数据、写邮件；上线后，AI 出草稿，销售确认发出。按各渠道时间戳计算（首次回复时间减去到达时间），前后各统计 1 个月。不计入已过滤的垃圾询盘及自动模板回复。</div></div>
   <div class="nm"><div class="lb">国际站 48 小时无回复的询盘</div><div class="big2"><s>3–5 条/天</s> → <b>0–1 条/天</b></div><div class="def">取国际站后台“有询盘但 48 小时无回复”的记录。上线后连续复测 4 周。</div></div>
   <div class="nm"><div class="lb">报价草稿采用率</div><div class="big2"><b>79%</b></div><div class="def">稳定期数值。采用指销售在草稿基础上改动不大就发出（价格变动 &lt; 5%，文本改动 &lt; 20%）。</div></div>
   <div class="nm"><div class="lb">清单采纳率</div><div class="big2"><b>68%</b></div><div class="def">稳定期连续 4 周埋点实测：通过清单处理的条数 ÷ 总回复条数（含绕过清单直接回复的）。目标是 70% 以上，还差一点，主要是老销售保留了自己的跟进习惯。</div></div>
@@ -700,13 +701,13 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
 <section id="scope" class="sec"><div class="w">
  <div class="rvl"><div class="eb">08 · 角色与边界</div><h2 class="h">团队项目：我做的，和别人做的</h2></div>
  <div class="sc2 rvl">
-  <div class="card"><h2>我负责</h2><ul><li>跟岗观察，把需求理清、写成需求文档</li><li>设计分级规则和提示词</li><li>用金标集和测试集做验证、回测</li><li>挖 badcase，推动迭代</li></ul></div>
+  <div class="card"><h2>我负责</h2><ul><li>跟岗观察，把需求理清、写成需求文档</li><li>设计分级规则和提示词</li><li>用金标集和测试集做验证、回测</li><li>挖 误判案例，推动迭代</li></ul></div>
   <div class="card"><h2>其他同事负责</h2><ul><li>客户 IT：建表、录数据、开权限</li><li>数据同事：字段映射</li><li>客户成功：上线后的运营</li><li>客户销售：标注询盘等级</li></ul></div>
  </div>
  <div class="card rvl"><h2>没解决的</h2><ul class="bgl"><li>客诉没法降到零：还有约 20% 的询盘由 AI 转人工，人工也会出错；物流、质量等非报价原因的客诉，AI 管不了。</li><li>我没有改客户生产系统的权限，我做的是把业务需求翻译成 AI 能执行、也能验证的规则，并推动它在一线真正被用起来。</li></ul></div>
 </div></section>
 
-<footer class="f"><div class="w">演示版：页面里的数据均为虚构，规则与权重为示意，不是真实系统的截图，也不含任何客户信息。“问题 / 决策 / 分级 / 验证 / 结果 / 迭代 / 角色”几节讲的是真实项目的经过，已匿名化，数字为我根据记录和记忆整理。</div></footer>
+<footer class="f"><div class="w">阿里巴巴团队项目，已匿名化。演示使用虚构客户数据和示意权重，项目成效依据记录与回忆整理。</div></footer>
 
 <script>
 
@@ -863,12 +864,12 @@ function timeline(){
    ["“AI 写的邮件太长太正式，老客户看着生分。”","给老客户切简版语气，写进角色描述。","设计规则、写入角色描述、用金标集验证采纳率有没有涨","客户销售负责人：讨论哪些算老客户"],
    ["“阶梯价的档位不对，我们实际不是这样分的。”","发现是主数据缺失，改 prompt 解决不了，需要补一张阶梯价表。","发现问题、定义需要这张表、写清字段口径、验证 Agent 调出的价格对不对","客户 IT：建表、录数据、开只读权限"],
    ["“交期直接抄系统标准值，旺季不准。”","加旺季规则：交期自动加 7 天兜底，草稿里注明“旺季估算，以 PI 确认为准”。","设计规则逻辑、写入 prompt、回测准确率",""],
-   ["“客户发 send me best price，被判成 L2 直接模板回复了，其实是想砍价。”","加关键词规则：best price、discount、提到竞品的，升到 L3。","抓 badcase、加关键词规则、跑测试集确认准确率回升","销售：标注询盘等级"],
+   ["“客户发 send me best price，被判成 L2 直接模板回复了，其实是想砍价。”","加关键词规则：best price、discount、提到竞品的，升到 L3。","抓 误判案例、加关键词规则、跑测试集确认准确率回升","销售：标注询盘等级"],
    ["“客户发 ‘Hi, same as last time, 2000 pcs. Send PI.’，AI 只看字段，判成 L2 回了模板。人工看是 L3，因为认识这个客户，还要拉上次的成交价。”","要认出复购客户，Agent 必须有客户记忆字段。补上之后，识别到“和上次一样”就取上次成交的型号和价格，直接判 L3 起草。","对比 AI 和人工的判断，找出差在哪；定义要补哪些客户记忆字段；加规则，跑测试集回归",""],
-   ["“客户要三个 SKU 还要在包装上贴牌，被判成普通 L3，只报了一个 SKU。”","多 SKU 加贴牌，升到 L4，按 SKU 拆单报价，由销售把关后发。","抓 badcase、改分级规则、调整草稿格式、回归验证",""],
-   ["“客户问 ‘Do you supply OEM parts…? Just starting my business, can you send catalog first?’，因为有 OEM 被判成 L3，其实只是要目录。”","OEM 是资格词，不是意图词。要和型号、数量、报价这类意图词一起出现才升级；只有 OEM 加 catalog，降回 L2，发目录模板。","抓 badcase、区分资格词和意图词、改规则，跑测试集确认没有把真正的 OEM 询价也降下来",""]
+   ["“客户要三个 SKU 还要在包装上贴牌，被判成普通 L3，只报了一个 SKU。”","多 SKU 加贴牌，升到 L4，按 SKU 拆单报价，由销售把关后发。","抓 误判案例、改分级规则、调整草稿格式、回归验证",""],
+   ["“客户问 ‘Do you supply OEM parts…? Just starting my business, can you send catalog first?’，因为有 OEM 被判成 L3，其实只是要目录。”","OEM 是资格词，不是意图词。要和型号、数量、报价这类意图词一起出现才升级；只有 OEM 加 catalog，降回 L2，发目录模板。","抓 误判案例、区分资格词和意图词、改规则，跑测试集确认没有把真正的 OEM 询价也降下来",""]
   ];
-  document.getElementById("tl").innerHTML='<div class="tl">'+it.map(function(r){return '<div class="tli"><div class="q">'+r[0]+'</div><p class="ac2"><span class="arw">→</span> '+r[1]+'</p><div class="who"><span class="tg me">我：'+r[2]+'</span>'+(r[3]?'<span class="tg ot">'+r[3]+'</span>':'')+'</div></div>'}).join("")+'</div><p class="hint">后三条都能在产品里“被判错的询盘”那一页逐条看；第 4 条相关的砍价询盘，见同一页的 Inshallah 例子。</p>';
+  document.getElementById("tl").innerHTML='<div class="tl">'+it.map(function(r){return '<div class="tli"><div class="q">'+r[0]+'</div><p class="ac2"><span class="arw">→</span> '+r[1]+'</p><div class="who"><span class="tg me">我：'+r[2]+'</span>'+(r[3]?'<span class="tg ot">'+r[3]+'</span>':'')+'</div></div>'}).join("")+'</div><p class="hint">后三条都能在产品里“误判复盘”那一页逐条看；第 4 条相关的砍价询盘，见同一页的 Inshallah 例子。</p>';
 }
 function reveal(){
   var els=document.querySelectorAll(".rvl"),i;
@@ -917,7 +918,7 @@ function renderDetail(anim){
   }
   var f=S.flag[c.id];
   h+='<div class="card rv" style="--d:'+(D+.3)+'s"><h2>觉得 AI 判错了？</h2>'+(f?'<div class="flagged-note">已标记：你认为应该是 L'+f+'，当前规则下是 L'+a.level+'。去“规则配置”页调规则，看这条能不能被改对，同时不影响别的询盘。</div><div class="acts"><button class="btn ghost sm" data-act="unflag">撤销标记</button><button class="btn sm" data-act="tab" data-v="rules">去规则配置</button></div>':
-  '<div class="flagbox">我认为应该是 <select id="flsel" aria-label="期望等级"><option value="1">L1 垃圾</option><option value="2">L2 简单咨询</option><option value="3" selected>L3 明确报价</option><option value="4">L4 复杂</option></select><button class="btn ghost sm" data-act="flag">标记为 badcase</button></div><p class="hint">标记后会进入规则配置页的 badcase 清单，调规则时用它们做回归检查。</p>')+'</div></div>';
+  '<div class="flagbox">我认为应该是 <select id="flsel" aria-label="期望等级"><option value="1">L1 垃圾</option><option value="2">L2 简单咨询</option><option value="3" selected>L3 明确报价</option><option value="4">L4 复杂</option></select><button class="btn ghost sm" data-act="flag">标记为 误判案例</button></div><p class="hint">标记后会进入规则配置页的 误判案例 清单，调规则时用它们做回归检查。</p>')+'</div></div>';
   document.getElementById("detail").innerHTML=h;
 }
 
@@ -948,7 +949,7 @@ function renderRulesOut(){
   var fl=Object.keys(S.flag).map(function(id){var x=rows.filter(function(r){return String(r.c.id)===id})[0];if(!x)return "";var ok=x.n.a.level===S.flag[id];
     return '<tr><td>'+id+'</td><td>'+esc(x.c.tag)+'</td><td>L'+S.flag[id]+'</td><td>L'+x.n.a.level+'</td><td style="color:var(--'+(ok?'good':'bad')+')">'+(ok?'已改对':'仍判错')+'</td></tr>'}).join("");
   document.getElementById("rout").innerHTML=
-  '<div class="card"><h2>你标记的 badcase</h2>'+(fl?'<div class="tw"><table class="t"><tr><th>#</th><th>类型</th><th>期望</th><th>当前</th><th>状态</th></tr>'+fl+'</table></div>':'<p class="hint" style="margin:0">还没有标记。在工作台里选一条询盘，点“标记为 badcase”。</p>')+'</div>'+
+  '<div class="card"><h2>你标记的 误判案例</h2>'+(fl?'<div class="tw"><table class="t"><tr><th>#</th><th>类型</th><th>期望</th><th>当前</th><th>状态</th></tr>'+fl+'</table></div>':'<p class="hint" style="margin:0">还没有标记。在工作台里选一条询盘，点“标记为 误判案例”。</p>')+'</div>'+
   '<div class="card"><h2>回归检查：和默认规则相比 <span class="rt'+(changed?' human':'')+'">'+changed+' 条有变化</span></h2><div class="tw"><table class="t"><tr><th>#</th><th>类型</th><th>默认规则</th><th>当前规则</th><th></th></tr>'+tb+'</table></div><p class="hint">改规则最怕“修好一条，弄坏几条”，所以每次调整后都要看别的询盘有没有被连带影响。</p></div>'+
   '<div class="card"><h2>当前规则下的分流（基于上面 '+tot+' 条示例计算）</h2><div class="bars">'+bars+'</div><p class="hint">销售需要亲自处理 '+(cnt.draft+cnt.human)+' / '+tot+' 条。这只是示例数据算出来的，不代表真实业务的比例。</p></div>';
 }
@@ -1087,6 +1088,7 @@ function render(){
 document.addEventListener("click",function(e){
   var t=e.target.closest?e.target.closest("[data-act]"):null;if(!t)return;
   var a=t.getAttribute("data-act"),v=t.getAttribute("data-v");
+  if(a==="startOEM"||a==="startList"){e.preventDefault();S.tab=a==="startOEM"?"story":"list";S.story=0;L.open=null;if(S.tab==="story")S.sid=STORIES.findIndex(function(x){return x.id===10});render();toWin();return}
   if(a==="tab"){S.tab=v;if(v==="wb")S.anim=true;if(v==="list")L.open=null;if(v==="story")S.story=0;render();toWin()}
   else if(a==="pick"){S.cur=parseInt(v,10);S.anim=true;renderWB()}
   else if(a==="filter"){S.filter=v;renderWB()}
