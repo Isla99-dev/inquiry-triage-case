@@ -104,58 +104,123 @@ html[lang=en] body{font-family:"Noto Sans","Noto Sans SC",sans-serif}.dh,.doc b{
 @media(max-width:560px){.tl{grid-template-columns:1.5fr 1fr .8fr;font-size:10px;letter-spacing:-.02em;white-space:nowrap}#xl{font-size:10px!important;grid-template-columns:18px 1.5fr 1fr 1.1fr!important}#xl span{padding:7px 4px!important;white-space:nowrap}}
 .ln{box-shadow:0 0 0 1px rgba(255,255,255,.35),-14px 0 18px 6px rgba(13,50,130,.9),16px 0 0 2px rgb(16,54,134)}@media(min-width:901px){.ln{box-shadow:0 0 0 1px rgba(255,255,255,.35)}}
 @media(max-width:560px){html[lang=en] .doc b{font-size:13px!important;overflow-wrap:normal}}
+/* Quick path through the case */
+.hero{height:auto;min-height:max(660px,calc(100svh - 58px))}
+.hero .lede{max-width:45em;text-wrap:pretty}
+.shortcuts{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.shortcuts a{color:#fff;font-weight:600;font-size:16px;text-underline-offset:5px;text-decoration-color:#abc9ff}
+.shortcuts a:first-child{background:var(--y);color:var(--deep);border-radius:28px;padding:9px 21px;text-decoration:none}
+.shortcuts a:hover{color:var(--y)}.shortcuts a:first-child:hover{background:#ffea99;color:var(--deep)}
+.scope{color:#485d80;font-size:13px;line-height:1.5;margin-bottom:14px}
+.refline{display:grid;width:100%;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;text-align:left;border:0;background:#edf2fb;color:#16233f;padding:10px 12px;margin:6px 0;border-radius:5px;font-size:14px;font-weight:700}
+.refline[aria-pressed=true]{background:#ffeb9e;box-shadow:inset 3px 0 #db9b00}
+.refline:hover{box-shadow:inset 3px 0 #0f3b94}
+.refline strong{font-size:20px;line-height:1.2;letter-spacing:-.02em}
+.refline small,.noWin{grid-column:1/-1;font-size:13px;font-weight:400}
+#demo .refline~.lead{font-size:14px;margin-top:12px}
+#demo .ans{overflow-wrap:anywhere}#demo .ans button:focus-visible{outline-color:#2559cf}
+#demo .askbar{margin-top:20px}.limits{font-size:14px;color:#dbe9ff;margin:12px 0 0}
+#demo .lede{max-width:46em}#srcp[hidden]{display:none}
+#demo #srcp{position:sticky;top:88px;align-self:start}
+.returnSlip{display:none}
+.cleanLab{margin-top:22px;border-block:1px solid var(--hair2);padding:15px 0}
+.cleanLab summary{font-weight:700;color:var(--y);cursor:pointer}
+.cleanLab .rulec,.cleanLab .qa{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.cleanLab label,.cleanLab .card{display:flex;gap:12px;background:rgba(5,29,86,.61);padding:18px 22px;border-radius:12px}
+.cleanLab label{cursor:pointer;align-items:center}.cleanLab input{width:20px;height:20px;accent-color:var(--y);flex:none}
+.cleanLab label span span,.cleanLab .m{display:block;font-size:13px;color:#c6dafc}
+.cleanLab .card{display:block}.cleanLab .verd{font-size:22px;font-weight:700;margin:18px 0}.verd.y{color:var(--good)}.verd.n{color:var(--y)}
+.cleanLab h3{font-size:16px}.cleanLab .raw{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}.raw.bad{color:var(--y)}.raw.x>span:first-child{text-decoration:line-through;color:var(--muted)}.raw.x .st{color:var(--good)}.raw .st{font-size:13px;flex:none}
+/* Use an engineering drawing when WebGL is unavailable. */
+.blueprint,.nutSheet,.flatRole{display:none}
+.no3d #hs{display:grid;place-items:center;min-height:185px}
+.no3d #hs canvas,.no3d .hot,.no3d .motionRole{display:none}
+.no3d .blueprint{display:block;width:min(94%,1060px);height:auto;max-height:32vh}
+.no3d .flatRole{display:inline}.no3d .p2{margin-top:34px}
+.no3d #ns{display:grid;place-items:center;height:auto;margin:0}
+.no3d .nutSheet{display:grid;width:100%;grid-template-columns:repeat(10,1fr);gap:clamp(4px,1vw,14px)}
+.nutSheet i{aspect-ratio:1;background:#94b3e3;clip-path:polygon(25% 7%,75% 7%,100% 50%,75% 93%,25% 93%,0 50%);mask:radial-gradient(circle,transparent 30%,#000 32%);transition:background .35s}
+.nutSheet .hit{background:var(--y)}
+.no3d #ns canvas{display:none}.no3d #demo .ans{padding-top:34px}
+@media(min-width:901px){.no3d #test .lg{grid-template-columns:1.25fr 1fr;gap:55px}}
+@media(max-width:900px){#demo #srcp{position:static}.returnSlip{display:inline-block;color:#fff;border:none;background:none;padding:18px 0;text-decoration:underline;text-underline-offset:4px}.cleanLab .rulec,.cleanLab .qa{grid-template-columns:1fr}.no3d #hs{height:auto;margin-block:16px;min-height:0}.hero{min-height:0}}
+@media(max-width:560px){.shortcuts a{font-size:14px}.shortcuts{gap:10px 16px}.hero .lede{font-size:16px}#demo .ans{margin-inline:3px}.refline strong{font-size:18px}.refline{padding:10px}.hb .n b,html[lang=en] .hb .n b{font-size:clamp(17px,5.5vw,24px)}.hb{gap:14px 8px}.cleanLab .card{padding:15px}.no3d .i3{gap:24px}}
+.no3d .qg{min-height:0}.no3d .print .ans{animation:none}
+.no3d #hs .blueprint{overflow:visible}
+@media(max-width:360px){.hero h1{font-size:35px}html[lang=en] .hero h1{font-size:29px}#demo .ans{padding-inline:12px}.hb .n span{font-size:12px}.refline{font-size:13px}}
 </style>
 </head>
 <body>
 <div id="bg"></div><div id="dk"></div><svg id="road" aria-hidden="true"><path class="b"/><path class="f"/><g id="roll"><path d="M-7-13h14l8 13-8 13H-7l-8-13z" style="fill:#ffd23f;stroke:#0a2560;stroke-width:2"/><circle r="5.500" fill="#0a2560"/></g></svg>
 <header class="top"><b>Quote History</b><a href="#problem">Problem</a><a href="#split">Who does what</a><a href="#bugs">Pitfalls</a><a href="#demo">Try it</a><a href="#test">Test</a><a href="#result">Results</a><a href="#role">My role</a><span class="ln" role="group" aria-label="Language / 语言"><b aria-current="true">EN</b><a href="zh.html" lang="zh-CN" hreflang="zh-CN">中文</a></span></header>
 <main>
-<section class="hero" id="top"><div class="w"><h1><span class="nb">“What did we quote</span> <span class="nb">for this last time?”</span></h1><p class="lede">I turned about 2,000 old files from a fastener exporter into an assistant that answers questions about past quotes. A real project, anonymized.</p></div>
-<div class="stage" id="hs"><canvas role="img" aria-label="A metal bolt. Its full length stands for the old 30 minutes, the gold tip for today’s 2 minutes"></canvas><button class="hot" data-h="0" aria-label="Head: how you ask"></button><button class="hot" data-h="1" aria-label="Thread: how it searches"></button><button class="hot" data-h="2" aria-label="Tip: how fast it is"></button></div>
-<div class="w hb"><p class="say" id="say" aria-live="polite"></p><div class="n num9"><b>30→2 min</b><span>to look up a quote</span></div><div class="n num9"><b>40→78%</b><span>retrieval hit rate</span></div><div class="n num9"><b>&lt;5%</b><span>hallucination bar, met</span></div></div></section>
+<section class="hero" id="top"><div class="w"><h1><span class="nb">“What did we quote</span> <span class="nb">for this last time?”</span></h1><p class="lede">I designed an AI assistant that lets sales reps trace past quotes to their source across about 2,000 documents. New reps at a fastener exporter cut lookup time from 30 minutes to 2.</p>
+<nav class="shortcuts"><a href="#demo">Try a lookup ↓</a><a href="#role">What I did ↓</a></nav></div>
+<div class="stage" id="hs">
+<svg class="blueprint" viewBox="0 0 1020 260" role="img" aria-label="The gold tip is two minutes of the original thirty">
+<defs><pattern id="threads" width="18" height="96" patternUnits="userSpaceOnUse" y="80"><path d="M0 0L18 96M5 0L23 96M-13 0L5 96" stroke="#fff" fill="none" opacity=".8"/></pattern></defs>
+<g stroke="#e1f3ff" stroke-width="2" fill="#1748a3"><path d="M176 81H942L960 97V159L942 175H176Z"/><path d="M60 60L78 43H157L176 60V196L157 213H78L60 196Z" fill="#3378ce"/><path d="M60 89Q118 68 176 89V167Q118 188 60 167Z" fill="#215cae"/><path d="M176 69H192V187H176Z"/><path d="M440 81H900V175H440Z" fill="url(#threads)"/>
+<path d="M900 81H942L960 97V159L942 175H900Z" fill="#ffd23f" stroke="#ffe990"/><path d="M907 81L925 175M925 81L943 175M943 86L957 161" stroke="#bd7f13"/>
+<path d="M26 128H994M440 67V190" stroke-dasharray="19 5 3 5" opacity=".55"/>
+<path d="M60 213V249M960 176V249M60 234H427M593 234H960M60 234l15 -6v12zM960 234l-15 -6v12z" fill="#fff"/>
+<path d="M900 70V32H960V70M930 32H766" fill="none" stroke="#ffd23f"/></g>
+<g text-anchor="middle" font-size="32" fill="white" font-weight="700"><text x="510" y="245">30 min</text><text x="706" y="43" fill="#ffd23f">2 min</text></g></svg><canvas role="img" aria-label="A metal bolt. Its full length stands for the old 30 minutes, the gold tip for today’s 2 minutes"></canvas><button class="hot" data-h="0" aria-label="Head: how you ask"></button><button class="hot" data-h="1" aria-label="Thread: how it searches"></button><button class="hot" data-h="2" aria-label="Tip: how fast it is"></button></div>
+<div class="w hb"><p class="say" id="say" aria-live="polite"></p><div class="n num9"><b>30→2 min</b><span>to look up a quote</span></div><div class="n num9"><b>40→78%</b><span>retrieval hit rate</span></div><div class="n num9"><b>&lt;5%</b><span>hallucination limit met</span></div></div></section>
 
 <section class="sc" id="problem"><div class="w"><h2 class="rv"><span class="nb">Every answer existed,</span> <span class="nb">in four different places</span></h2><p class="lede rv">Looking up one quote took a new rep about 30 minutes. Pull the yellow note from each file to see why.</p>
 <div class="desk" id="desk">
 <button class="doc nx rv" style="--dy:0px;--r:-2.5deg" aria-expanded="false"><span class="ov"><span class="bk"></span><span class="bk"></span><span class="sh torn"><span class="dh">Past quotes</span><span class="ds">Cloud drive · PDF</span><span class="tl"><span class="th">Model</span><span class="th">Qty</span><span class="th">Price</span><span>FX-M8-A2</span><span>25,000</span><span>0.094</span><span>FX-M10-109</span><span>12,000</span><span>0.187</span><span class="hi">FX-M12-88</span><span class="hi">20,000</span><span class="hi">0.212</span><span>FX-M16-88</span><span>6,000</span><span>0.462</span><span>FX-M12-88</span><span>8,000</span><span>0.236</span></span></span><span class="app bd" style="background:linear-gradient(#ff6a55,#c9281a)">PDF</span></span><span class="un">Opened one at a time, with practice quotes mixed in.</span><span class="pull">Pull the note ↓</span></button>
 <button class="doc rv" style="--dy:46px;--r:1.8deg;--d:.1s" aria-expanded="false"><span class="ov"><span class="bk" style="border-radius:16px"></span><span class="sh" style="background:#ebedf0;border-radius:16px"><span class="dh">Catalogue</span><span class="ds">WeChat chat</span><span style="display:block;text-align:center;color:#8b94a5;margin:16px 0 10px">Yesterday 18:42</span><span style="display:flex;gap:10px;background:#fff;border-radius:8px;padding:13px;align-items:center;box-shadow:0 2px 5px rgba(20,30,60,.12)"><span style="flex:1"><b style="font-size:14px">Catalogue<wbr>.pdf</b><br><span style="color:#8b94a5">50 pages</span></span><span class="app" style="width:34px;height:40px;border-radius:6px;font-size:11px;background:linear-gradient(#ff6a55,#c9281a)">PDF</span></span><span style="display:block;background:#97e66a;border-radius:8px;padding:9px 13px;margin:12px 0 0 auto;width:fit-content">Which page has M12 torque?</span></span><span class="app bd" style="background:linear-gradient(#43d86a,#0c9a3e)"><svg viewBox="0 0 28 28" fill="#fff"><path d="M11 4C5.500 4 1 7.700 1 12.300c0 2.600 1.400 4.800 3.700 6.300l-.9 3 3.500-1.800c1.200.3 2.400.5 3.700.5h.6c-.3-.8-.4-1.600-.4-2.400 0-4.500 4.200-8 9.300-8h.4C20 6.500 15.900 4 11 4z"/><path d="M27 18c0-3.700-3.500-6.600-7.700-6.600S11.600 14.300 11.600 18s3.500 6.600 7.700 6.600c1 0 1.900-.1 2.800-.4l2.700 1.400-.7-2.300c1.800-1.300 2.900-3.100 2.900-5.300z"/></svg></span></span><span class="un">Dig the file out of a chat, then flip through all of it.</span><span class="pull">Pull the note ↓</span></button>
 <button class="doc rv" style="--dy:-6px;--r:-1.4deg;--d:.2s" aria-expanded="false"><span class="ov"><span class="bk" style="border-radius:10px"></span><span class="sh" style="padding:0;border-radius:10px;background:#fff"><span style="display:block;background:linear-gradient(#1f8f58,#157044);color:#fff;padding:14px 18px"><span class="dh" style="color:#fff">quote_FINAL_<wbr>v7.xlsx</span><span class="ds" style="color:#d3f2e1">A veteran rep’s desktop</span></span><span style="display:grid;grid-template-columns:26px repeat(3,1fr);font-size:12px" id="xl"></span></span><span class="app bd" style="background:linear-gradient(#35b877,#0f6b3e);font-size:22px">X</span></span><span class="un">On one person’s computer. Everyone else has to ask.</span><span class="pull">Pull the note ↓</span></button>
-<button class="doc rv" style="--dy:38px;--r:2.4deg;--d:.3s" aria-expanded="false"><span class="ov"><span class="bk"></span><span class="sh torn"><span class="dh">An old email</span><span class="ds">Inbox</span><span style="display:block;border-top:1px solid #d8dde8;margin-top:14px;padding-top:12px;color:#5d6b88">From: Sales<br>To: Customer<br>Subject: Re: M12 bolts</span><span style="display:block;margin-top:14px;font-size:15px;line-height:1.7">Hi, as discussed,<br><span style="background:#ffe88f">we quoted $3.20 last time</span>,<br>this order we can keep the same.</span></span><span class="app bd" style="background:linear-gradient(#ffb03a,#e27400)"><svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="6" width="22" height="16" rx="2.500"/><path d="M4 8l10 8 10-8"/></svg></span></span><span class="un">An informal promise that never made it into a quote.</span><span class="pull">Pull the note ↓</span></button>
+<button class="doc rv" style="--dy:38px;--r:2.4deg;--d:.3s" aria-expanded="false"><span class="ov"><span class="bk"></span><span class="sh torn"><span class="dh">An old email</span><span class="ds">Inbox</span><span style="display:block;border-top:1px solid #d8dde8;margin-top:14px;padding-top:12px;color:#5d6b88">From: Sales<br>To: Customer<br>Subject: Re: M12 bolts</span><span style="display:block;margin-top:14px;font-size:15px;line-height:1.7">Hi, as discussed,<br><span style="background:#ffe88f">we quoted $0.205 last time</span>,<br>this order we can keep the same.</span></span><span class="app bd" style="background:linear-gradient(#ffb03a,#e27400)"><svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="6" width="22" height="16" rx="2.500"/><path d="M4 8l10 8 10-8"/></svg></span></span><span class="un">An informal promise that never made it into a quote.</span><span class="pull">Pull the note ↓</span></button>
 </div><div class="end"><p id="dt" aria-live="polite">Click a file to pull out its note.</p><div class="pips"><i></i><i></i><i></i><i></i><span id="dn">0 / 4</span></div></div></div></section>
 
 <section class="sc" id="split"><div class="w cg"><div><h2 class="rv"><span class="nb">Four drawers,</span> <span class="nb">two for AI</span></h2><p class="lede rv">AI does the finding. People still do the quoting. Click any drawer to open it.</p><div class="dl" id="dl"></div></div><div class="stage" id="cs"><canvas role="img" aria-label="A cabinet with four coloured drawers"></canvas></div></div></section>
 
-<section class="sc" id="bugs"><div class="w"><h2 class="rv"><span class="nb">The files went in.</span> <span class="nb">AI got four things wrong</span></h2><p class="lede rv">Each one looked like something else at first. What would you fix?</p><div class="qg"><div class="stage" id="qs"><canvas aria-hidden="true"></canvas></div><div id="qz"></div></div><p class="hint">Models, customers and prices in the chats are fictional. The four problems and their fixes come from the real project.</p></div></section>
+<section class="sc" id="bugs"><div class="w"><h2 class="rv"><span class="nb">Four ways</span> <span class="nb">the assistant got it wrong</span></h2><p class="lede rv">Each one looked like something else at first. What would you fix?</p><div class="qg"><div class="stage" id="qs"><canvas aria-hidden="true"></canvas></div><div id="qz"></div></div><p class="hint">Models, customers and prices in the chats are fictional. The four problems and their fixes come from the real project.</p>
+<details class="cleanLab"><summary>Try the filters · What changes when you remove test quotes and bounced emails?</summary>
+<div data-view="clean"></div></details></div></section>
 
-<section class="sc" id="demo"><div class="w"><h2 class="rv"><span class="nb">Ask a question,</span> <span class="nb">get a receipt with sources</span></h2><p class="lede rv">Pick a question, then click a yellow source on the receipt to see the original. Switch to manager and watch the cost price.</p><div data-view="ask"></div></div></section>
+<section class="sc" id="demo"><div class="w"><h2 class="rv"><span class="nb">Ask a question,</span> <span class="nb">get a receipt with sources</span></h2><p class="lede rv">Did the customer accept the last quote? Select each price to compare the email with the last order won. Then check who can see costs.</p><p class="limits">Anonymized case · Rule-based demo with fictional data. Try M8, M10, M12 or M16 in Malaysia, Vietnam or Thailand.</p><div data-view="ask"></div></div></section>
 
-<section class="sc" id="test"><div class="w"><h2 class="rv"><span class="nb">The same 50 questions,</span> <span class="nb">split a different way</span></h2><div class="lg"><div class="stage" id="ns"><canvas role="img" aria-label="50 nuts, gold ones are questions that were hits"></canvas></div><div><div class="sw" id="sw" role="group" aria-label="How files are split"><button data-m="page" aria-pressed="true">By page</button><button data-m="ent" aria-pressed="false">By OEM number + model</button></div><div class="pct num9" id="pct">40%</div><p style="font-size:20px">of questions retrieved a passage that really held the answer</p><div class="got" id="got" aria-live="polite"></div></div></div>
-<div class="c3"><div class="gl hv"><h3>How hit rate was measured</h3><p class="fo">Questions with the answer retrieved ÷ 50</p><p>I wrote the questions the way sales reps really ask them. The client’s head of sales confirmed what counts as a hit.</p></div><div class="gl hv"><h3>How hallucination was measured</h3><p class="fo">Questions with a made-up quote ÷ 50</p><p>Same questions as the hit rate. The bar was set first: under 5%, or it doesn’t launch.</p></div><div class="gl hv"><h3>How lookup time was measured</h3><p class="fo">3 new reps × 10 questions</p><p>Timed with a stopwatch, median taken. The same 10 questions were timed again after launch.</p></div></div><p class="hint">Each nut is one question and gold means a hit. Positions are illustrative.</p></div></section>
+<section class="sc" id="test"><div class="w"><h2 class="rv"><span class="nb">Same 50 questions,</span> <span class="nb">different document splits</span></h2><div class="lg"><div class="stage" id="ns"><div class="nutSheet" aria-hidden="true"></div><canvas role="img" aria-label="50 nuts, gold ones are questions that were hits"></canvas></div><div><div class="sw" id="sw" role="group" aria-label="How files are split"><button data-m="page" aria-pressed="true">By page</button><button data-m="ent" aria-pressed="false">By OEM number + model</button></div><div class="pct num9" id="pct">40%</div><p style="font-size:20px">of questions returned a passage containing the answer</p><p id="countHits" aria-live="polite" style="color:var(--y);font-weight:700;margin-top:8px"></p><div class="got" id="got" aria-live="polite"></div></div></div>
+<div class="c3"><div class="gl hv"><h3>How hit rate was measured</h3><p class="fo">Questions with the answer retrieved ÷ 50</p><p>I wrote the questions the way sales reps really ask them. The client’s head of sales confirmed what counts as a hit.</p></div><div class="gl hv"><h3>How hallucination was measured</h3><p class="fo">Questions with a made-up quote ÷ 50</p><p>Same questions as the hit rate. We set the launch threshold in advance at under 5%.</p></div><div class="gl hv"><h3>How lookup time was measured</h3><p class="fo">3 new reps × 10 questions</p><p>Timed with a stopwatch, median taken. The same 10 questions were timed again after launch.</p></div></div><p class="hint">Each nut is one question and gold means a hit. Positions are illustrative.</p></div></section>
 
-<section class="sc" id="result"><div class="w"><h2 class="rv">The measured results</h2><div class="i3"><div class="gl hv"><div class="stage" data-g="0"><canvas role="img" aria-label="Stopwatch"></canvas></div><h3>Time for a new rep to look up a quote</h3><b class="num9"><s>30 →</s> 2 min</b><p>From asking to having a usable answer</p></div><div class="gl hv"><div class="stage" data-g="1"><canvas role="img" aria-label="Dial gauge"></canvas></div><h3>Retrieval hit rate</h3><b class="num9"><s>40 →</s> 78%</b><p>Same 50 questions, run before and after the splitting change</p></div><div class="gl hv"><div class="stage" data-g="2"><canvas role="img" aria-label="Go/no-go gauge"></canvas></div><h3>Hallucination rate</h3><b class="num9">Met</b><p>The bar was under 5%, and it launched only after passing</p></div></div>
+<section class="sc" id="result"><div class="w"><h2 class="rv">The measured results</h2><div class="i3"><div class="gl hv"><div class="stage" data-g="0"><canvas role="img" aria-label="Stopwatch"></canvas></div><h3>Time for a new rep to look up a quote</h3><b class="num9"><s>30 →</s> 2 min</b><p>From asking to having a usable answer</p></div><div class="gl hv"><div class="stage" data-g="1"><canvas role="img" aria-label="Dial gauge"></canvas></div><h3>Retrieval hit rate</h3><b class="num9"><s>40 →</s> 78%</b><p>Same 50 questions, run before and after the splitting change</p></div><div class="gl hv"><div class="stage" data-g="2"><canvas role="img" aria-label="Go/no-go gauge"></canvas></div><h3>Hallucination rate</h3><b class="num9">Passed</b><p>Launch required fewer than 5% of answers to contain an invented quote.</p></div></div>
 <div class="ok gl hv"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="25" fill="#ffd23f"/><path d="M15 27l8 8 15-17" fill="none" stroke="#0a2560" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Signed off by the client’s head of sales</div></div></section>
 
-<section class="sc" id="role"><div class="w"><h2 class="rv"><span class="nb">Seven parts,</span> <span class="nb">tightened by both sides</span></h2><p class="lede rv">Gold parts are mine, silver parts are the client’s. Scroll to see them come together.</p></div><div class="stage" id="as"><canvas role="img" aria-label="Seven parts assembling along a bolt"></canvas></div>
+<section class="sc" id="role"><div class="w"><h2 class="rv"><span class="nb">Seven parts,</span> <span class="nb">tightened by both sides</span></h2><p class="lede rv"><span class="motionRole">Gold shows my work. Silver shows the client’s contribution. Scroll to see them come together.</span><span class="flatRole">I handled data preparation, retrieval and testing. The client defined the access rules and signed off on the results.</span></p></div><div class="stage" id="as"><canvas role="img" aria-label="Seven parts assembling along a bolt"></canvas></div>
 <div class="w"><div class="p2"><div><h3>What I did</h3><ul class="mine"><li class="hv" data-p="0"><i>1</i>Chunking strategy</li><li class="hv" data-p="1"><i>2</i>Python cleaning script</li><li class="hv" data-p="2"><i>3</i>Knowledge base and permissions</li><li class="hv" data-p="3"><i>4</i>Agent prompt</li><li class="hv" data-p="4"><i>5</i>Test set and evaluation</li></ul></div><div class="cl"><h3>What the client did</h3><ul><li class="hv" data-p="5"><i>6</i>IT and operations: exported files, confirmed sensitive fields, helped with filter rules</li><li class="hv" data-p="6"><i>7</i>Head of sales: confirmed what counts as a hit, signed off acceptance</li></ul></div></div>
-<div class="todo"><h3>Two bolts still loose</h3><div><div class="gl hv"><b>About one in five questions still miss</b>So sales has to check the original before quoting a customer.</div><div class="gl hv"><b>New quotes are saved by hand</b>If one isn’t saved, the assistant can’t find it.</div></div></div></div></section></main>
+<div class="todo"><h3>Two limits to keep in mind</h3><div><div class="gl hv"><b>11 of 50 questions still came up empty</b>Reps verify each quote against its source and check the archive if the assistant finds no evidence.</div><div class="gl hv"><b>New quotes are saved by hand</b>If one isn’t saved, the assistant can’t find it.</div></div></div></div></section></main>
 <footer><div class="w">Customers, models, prices and files in the demo are fictional, and the query and scoring rules are illustrative. Nothing here is a screenshot of the real system. The rest describes a real project, anonymized.</div></footer>
 
 <script src="three.min.js"></script>
 <script>
 var T={
- qs:["What did we quote for FX-M12-88 in Malaysia over the past 6 months?","Which models have we quoted in Vietnam?","What is the cost price of the M12 bolt?"],
+ unsupported:"These filters are outside the demo. Try one model or market, optionally over the past six months. For costs, use just a model and “cost”.",
+ latest:"Latest quote",
+ recent:"Latest match",
+ lastWon:"Last won quote",
+ noWin:"No won orders in these results.",
+ allMarkets:"All markets",
+ allModels:"All models",
+ allDates:"All dates",
+ back:"↑ Back to receipt",
+ hitSuffix:" questions with a hit",
+ qs:["What did we quote for M12 in Malaysia in the last 6 months?","Which models have we quoted in Vietnam?","What is the unit cost of M12?"],
  cust:"Customer",nat:{my:"Malaysia",vn:"Vietnam",th:"Thailand"},st:{won:"won",lost:"not won",open:"in progress"},
  page:function(n){return "page "+n},row:function(n){return "row "+n},xls:"quote_FINAL_v7.xlsx",mail:"Email",
  cost:"Cost",costNo:"Cost: no access",source:"Source: ",asked:"Q: ",
  noModel:function(m){return "The sample library has no records for "+m+". Try FX-M8-A2, FX-M10-109, FX-M12-88 or FX-M16-88."},
  vague:"Please include a model or a country, for example “What did we quote for FX-M16-88 in Thailand?”",
- costWhich:"Please name a model, for example “cost price of FX-M12-88”.",denied:"The cost field is set to “always deny” for new sales reps. Only managers can see it, so please check with your manager.",
+ costWhich:"Please name a model, for example “cost price of FX-M12-88”.",denied:"New reps can’t see costs. Switch to Manager to inspect the sample cost sheet.",
  costIs:function(m,p){return "The cost price of "+m+" is <b>"+p+"</b>."},costSheet:"Cost sheet (sample)",
  none:"No matching quotes in the sample library.",
- sum:function(n,r,w){return "Found <b>"+n+" quote"+(n>1?"s":"")+"</b>"+(r?", unit price <b>"+r+"</b>":"")+". "+w+" of them won."},
+ sum:function(n,r,w){return "Found <b>"+n+" quote"+(n>1?"s":"")+"</b>"+(r?", unit price <b>"+r+"</b>":"")+". Won: "+w+"."},
  check:"Open the original file and check it before quoting a customer.",srcEmpty:"Click a source to see the original file here.",fake:"Fictional sample",
  pl:{from:"From",to:"To",date:"Date",cust:"Customer",term:"Terms",st:"Status"},we:"Sales",mailSub:"Re: M12 bolts, next order",mailA:"Hi, thanks for coming back to us.",
  mailB:function(m,q,p){return "For "+m+", "+q+", we can do "+p+" per pc."},quote:"Quotation",
- askLabel:"Type your question",ask:"Ask",who:"Signed in as",rNew:"New sales rep",rBoss:"Manager",srcT:"Original file",
+ askLabel:"Type your question",ask:"Ask",who:"Demo role",rNew:"New sales rep",rBoss:"Manager",srcT:"Original file",
  askHint:"The demo date is set to 2026-10-15, so “past 6 months” starts on 2026-04-15. This is a small sample library queried by rules, with no language model attached. Customers, models and prices are all fictional.",
  cAsk:"Question",cMode:"Split by",mPage:"Page",mEnt:"OEM number + model",
  cqs:[{q:"Torque for the M12 bolt",t:["M12","torque"]},{q:"OEM number for M10",t:["M10","OEM"]},{q:"What material is M8?",t:["M8","material"]}],
@@ -201,15 +266,46 @@ function qty(n){return n.toLocaleString("en-US")+" pcs"}
 function cust(c){return c==="TEST"?"TEST":T.cust+" "+c}
 function cite(r){return r.k==="pdf"?r.id+".pdf · "+T.page(r.pg):r.k==="xls"?T.xls+" · "+T.row(r.pg):T.mail+" · "+r.d}
 function range(rs){var p=rs.map(function(r){return r.p}),a=Math.min.apply(0,p),b=Math.max.apply(0,p);return a===b?usd(a):usd(a)+"–"+b.toFixed(b<1?3:2)}
+// The sample only answers known question patterns. Never drop an unknown filter.
 function parse(q){
- var o={},m=q.match(/FX-[A-Z0-9]+-[A-Z0-9]+/i),z=q.match(/(?:^|[^A-Z0-9])(M\d+)(?![0-9])/i);
- if(m){o.asked=m[0].toUpperCase();o.m=MODELS[o.asked]?o.asked:null}
- else if(z){o.asked=z[1].toUpperCase();o.m=Object.keys(MODELS).filter(function(k){return MODELS[k].s===o.asked})[0]||null}
- if(/马来|malaysia/i.test(q))o.n="my";else if(/越南|vietnam/i.test(q))o.n="vn";else if(/泰国|thailand/i.test(q))o.n="th";
- if(/半年|(6|六)\s*个月|(6|six)[\s-]*months?|half[\s-]*(a[\s-]*)?year/i.test(q))o.since=SINCE;
- o.cost=/成本|\bcosts?\b/i.test(q);
- return o}
-function find(o){return RECS.filter(function(r){return (!o.m||r.m===o.m)&&(!o.n||r.n===o.n)&&(!o.since||r.d>=o.since)}).sort(function(a,b){return a.d<b.d?1:-1})}
+ var o={},s=q.normalize("NFKC").replace(/[‐‑–—]/g,"-").toUpperCase();
+ function one(k,v){if(o[k] && o[k]!==v)o.unsupported=true;o[k]=v;return " "}
+ s=s.replace(/\b(?:FX-)?M\d+(?:-[A-Z0-9]+)*\b/g,function(code){
+  return one("asked",code)
+ });
+ if(o.asked)o.m=Object.keys(MODELS).find(function(k){return [k,k.slice(3),MODELS[k].s].includes(o.asked)})||null;
+ s=s.replace(/马来西亚|马来|\bMALAYSIA\b/g,function(){return one("n","my")})
+    .replace(/越南|\bVIETNAM\b/g,function(){return one("n","vn")})
+    .replace(/泰国|\bTHAILAND\b/g,function(){return one("n","th")})
+    .replace(/(?:过去|最近|近)?(?:半年|(?:6|六)\s*个月)|\b(?:(?:PAST|LAST)\s+)?(?:(?:6|SIX)[\s-]*MONTHS?|HALF[\s-]*(?:A[\s-]*)?YEAR)\b/g,function(){return one("since",SINCE)})
+    .replace(/成本价?|\bCOSTS?\b/g,function(){return one("cost",true)})
+    .replace(/未成交|\bLOST\b/g,function(){return one("status","lost")})
+    .replace(/(?:已)?成交|\bWON\b/g,function(){return one("status","won")})
+    .replace(/跟进中|\bOPEN\b/g,function(){return one("status","open")});
+ s=s.replace(/上一次|上次|上回|最近一次|最近|最后一次|最新|之前|历史|报价|价格|单价|多少|查询|哪些|什么|型号|螺栓|市场|请问|请查|帮我|看看|记录|报|过|的|在|有|是|查|价|钱|了|吗|呢|给|我们|这个|每件|每颗|按|和/g," ")
+    .replace(/\b(?:WHAT|WHICH|WHEN|HOW|MUCH|MANY|DID|DO|DOES|WE|I|YOU|OUR|US|THE|A|AN|IN|TO|OF|FOR|ON|OVER|DURING|IS|ARE|HAS|HAVE|WAS|WERE|BEEN|HAD|GET|GIVE|TELL|FIND|SHOW|ME|CHECK|PLEASE|CAN|PULL|UP|LOOK|TIME|LAST|LATEST|MOST|RECENT|PREVIOUS|HISTORICAL|HISTORY|QUOTES?|QUOTED|QUOTATIONS?|PRICES?|PRICING|UNIT|PER|PIECE|MODELS?|BOLTS?|MARKET|THIS|THAT|S)\b/g," ")
+    .replace(/[\s?.,!'’"“”。，、？：:]/g,"");
+ if(s||(o.cost&&(o.status||o.n||o.since)))o.unsupported=true;
+ return o
+}
+function find(o){
+ if(o.unsupported||o.cost||(o.asked&&!o.m)||(!o.m&&!o.n))return [];
+ return RECS.filter(function(r){return (!o.m||r.m===o.m)&&(!o.n||r.n===o.n)&&(!o.status||r.s===o.status)&&(!o.since||r.d>=o.since)&&r.d<=TODAY}).sort(function(a,b){return b.d.localeCompare(a.d)})
+}
+function scope(o){
+ return [o.m||T.allModels,o.n?T.nat[o.n]:T.allMarkets,o.status?T.st[o.status]:"",o.since?o.since+" – "+TODAY:T.allDates].filter(Boolean).join(" · ")
+}
+function summary(rs,o){
+ var r=rs[0],won=rs.filter(function(x){return x.s==="won"}),h="";
+ function line(label,x){
+  return '<button type="button" class="refline" data-act="src" data-v="'+x.id+'" aria-pressed="'+(S.src===x.id)+'"><span>'+label+' ↗</span><strong>'+usd(x.p)+'</strong><small>'+x.d+' · '+qty(x.q)+' · '+T.st[x.s]+'</small></button>'
+ }
+ if(o.m){
+  h=line(o.status?T.recent:T.latest,r);
+  if(!o.status&&r.s!=="won")h+=won.length?line(T.lastWon,won[0]):'<p class="noWin">'+T.noWin+'</p>';
+ }
+ return h+'<p class="lead">'+T.sum(rs.length,o.m&&rs.length>1?range(rs):null,won.length)+'</p>'
+}
 function btn(act,v,label,on){return '<button class="chipb" data-act="'+act+'" data-v="'+esc(v)+'" aria-pressed="'+on+'">'+esc(label)+'</button>'}
 
 /* ---------- 问报价 ---------- */
@@ -219,15 +315,15 @@ function recRow(r){
  '<div class="f"><button class="cite" data-act="src" data-v="'+r.id+'" aria-pressed="'+(S.src===r.id)+'">'+T.source+cite(r)+'</button></div></div>'}
 function answer(){
  var o=parse(S.q),h='<p class="uq">'+T.asked+esc(S.q)+'</p>';
+ if(o.unsupported)return h+'<p class="lead">'+T.unsupported+'</p>';
  if((o.asked&&!o.m)||(!o.asked&&!o.n))return h+'<p class="lead">'+(o.asked?T.noModel(esc(o.asked)):T.vague)+'</p>';
  if(o.cost){
   if(!o.m)return h+'<p class="lead">'+T.costWhich+'</p>';
   if(S.role==="new")return h+'<div class="deny">'+T.denied+'</div>';
   return h+'<p class="lead">'+T.costIs(o.m,usd(MODELS[o.m].cost))+'</p><button class="cite" data-act="src" data-v="cost:'+o.m+'" aria-pressed="'+(S.src==="cost:"+o.m)+'">'+T.source+T.costSheet+'</button>'}
- var rs=find(o);
+ var rs=find(o);h+='<p class="scope">'+scope(o)+'</p>';
  if(!rs.length)return h+'<p class="lead">'+T.none+'</p>';
- var won=rs.filter(function(r){return r.s==="won"}).length,same=rs.every(function(r){return r.m===rs[0].m});
- return h+'<p class="lead">'+T.sum(rs.length,same?range(rs):null,won)+'</p>'+rs.map(recRow).join("")+'<p class="verify">'+T.check+'</p>'}
+ return h+summary(rs,o)+rs.map(recRow).join("")+'<p class="verify">'+T.check+'</p>'}
 function paper(){
  var id=S.src;if(!id)return '<p class="hint" style="margin:0">'+T.srcEmpty+'</p>';
  if(id.indexOf("cost:")===0){var m=id.slice(5);
@@ -237,10 +333,10 @@ function paper(){
  if(r.k==="mail")return '<div class="paper"><h3>'+T.mailSub+'</h3><div class="s">'+T.fake+'</div><dl><dt>'+L.from+'</dt><dd>'+T.we+'</dd><dt>'+L.to+'</dt><dd>'+cust(r.c)+'</dd><dt>'+L.date+'</dt><dd>'+r.d+'</dd></dl><p>'+T.mailA+'</p><div class="hl">'+T.mailB(r.m,qty(r.q),usd(r.p))+'</div></div>';
  return '<div class="paper"><h3>'+(r.k==="xls"?T.xls:T.quote+' '+r.id)+'</h3><div class="s">'+T.fake+'</div><dl><dt>'+L.cust+'</dt><dd>'+cust(r.c)+' ('+T.nat[r.n]+')</dd><dt>'+L.date+'</dt><dd>'+r.d+'</dd><dt>'+L.term+'</dt><dd>FOB</dd><dt>'+L.st+'</dt><dd>'+T.st[r.s]+'</dd></dl>'+row+'<div class="pg"><span>'+(r.k==="xls"?T.xls:r.id+'.pdf')+'</span><span>'+(r.k==="xls"?T.row(r.pg):T.page(r.pg))+'</span></div></div>'}
 function vAsk(){
- return '<form class="askbar" id="askf"><label class="sr" for="askq">'+T.askLabel+'</label><input id="askq" value="'+esc(S.q)+'" autocomplete="off"><button class="btn" id="askgo">'+T.ask+'</button></form>'+
+ return '<form class="askbar" id="askf"><label class="sr" for="askq">'+T.askLabel+'</label><input id="askq" maxlength="150" value="'+esc(S.q)+'" autocomplete="off"><button class="btn" id="askgo">'+T.ask+'</button></form>'+
  '<div class="chips">'+T.qs.map(function(q){return btn("q",q,q,q===S.q)}).join("")+'</div>'+
  '<div class="rolebar"><span>'+T.who+'</span><div class="chips">'+btn("role","new",T.rNew,S.role==="new")+btn("role","boss",T.rBoss,S.role==="boss")+'</div></div>'+
- '<div class="qa'+(S.print?' print':'')+'"><div class="card ans" aria-live="polite">'+answer()+'</div><div class="card" id="srcp"><div class="shead"><span>'+T.srcT+'</span></div>'+paper()+'</div></div>'+
+ '<div class="qa'+(S.print?' print':'')+'"><div class="card ans" aria-live="polite">'+answer()+'</div><div class="card" id="srcp" aria-live="polite" tabindex="-1"'+(S.src?'':' hidden')+'><div class="shead"><span>'+T.srcT+'</span></div>'+paper()+'<button type="button" class="returnSlip" data-act="back" data-v="receipt">'+T.back+'</button></div></div>'+
  '<p class="hint">'+T.askHint+'</p>'}
 
 /* ---------- 切分方式：真的按词命中和片段长度打分 ---------- */
@@ -261,24 +357,31 @@ function vClean(){
  var kept=all.filter(function(r){return !out(r)}),pr=kept.filter(function(r){return r.p}),bo=kept.some(function(r){return r.noise==="bounce"}),te=kept.some(function(r){return r.noise==="test"});
  return '<div class="rulec"><label><input type="checkbox" id="r-test" data-ck="test"'+(S.test?" checked":"")+'><span>'+T.r1+'<span>'+T.r1s+'</span></span></label><label><input type="checkbox" id="r-bounce" data-ck="bounce"'+(S.bounce?" checked":"")+'><span>'+T.r2+'<span>'+T.r2s+'</span></span></label></div>'+
  '<div class="qa"><div class="card" aria-live="polite"><p class="uq">'+T.asked+T.clQ+'</p><p class="verd '+(te||bo?"n":"y")+'">'+T.clSum(pr.length,range(pr))+(bo?' '+T.clRej:'')+'</p><p style="margin:0;font-size:14px;color:var(--muted)">'+(te&&bo?T.clBoth:te?T.clTest:bo?T.clBounce:T.clOk)+'</p></div>'+
- '<div class="card"><h2>'+T.clRaw+'</h2>'+all.map(function(r){var x=out(r);return '<div class="raw'+(x?" x":r.noise?" bad":"")+'"><span>'+(r.noise==="bounce"?"Undelivered Mail Returned to Sender":cust(r.c)+' · '+usd(r.p))+'<span class="m">'+r.d+' · '+(r.noise==="bounce"?T.mail:cite(r))+'</span></span><span class="st">'+(x?T.sx:r.noise==="test"?T.sTest:r.noise?T.sBounce:T.sok)+'</span></div>'}).join("")+'</div></div>'}
+ '<div class="card"><h3>'+T.clRaw+'</h3>'+all.map(function(r){var x=out(r);return '<div class="raw'+(x?" x":r.noise?" bad":"")+'"><span>'+(r.noise==="bounce"?"Undelivered Mail Returned to Sender":cust(r.c)+' · '+usd(r.p))+'<span class="m">'+r.d+' · '+(r.noise==="bounce"?T.mail:cite(r))+'</span></span><span class="st">'+(x?T.sx:r.noise==="test"?T.sTest:r.noise?T.sBounce:T.sok)+'</span></div>'}).join("")+'</div></div>'}
 
 function render(){
  var a=document.activeElement,k=a&&(a.id?"#"+a.id:a.getAttribute("data-act")?'[data-act="'+a.getAttribute("data-act")+'"][data-v="'+a.getAttribute("data-v").replace(/["\\]/g,"\\$&")+'"]':null);
  var tv=document.getElementById("view");if(tv)tv.setAttribute("data-view",S.tab);
- document.querySelectorAll("[data-view]").forEach(function(el){var v=el.getAttribute("data-view");el.innerHTML=v==="ask"?vAsk():v==="chunk"?vChunk():vClean()});
+ document.querySelectorAll('[data-view="ask"]').forEach(function(el){var v=el.getAttribute("data-view");el.innerHTML=v==="ask"?vAsk():v==="chunk"?vChunk():vClean()});
  document.querySelectorAll('[data-act="tab"]').forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-v")===S.tab)});
  if(k){var n=document.querySelector(k);if(n)n.focus({preventScroll:true})}}
-function setQ(q){S.q=q;var o=parse(q),r=o.cost?[]:((o.m||(!o.asked&&o.n))?find(o):[]);S.src=r.length?r[0].id:null}
+function setQ(q){
+ S.q=q;
+ var o=parse(q),r=find(o);
+ S.src=o.cost&&o.m&&!o.unsupported&&S.role==="boss"?"cost:"+o.m:r.length?r[0].id:null
+}
 document.addEventListener("click",function(e){
  var b=e.target.closest("[data-act]");if(!b)return;var a=b.getAttribute("data-act"),v=b.getAttribute("data-v");
- if(a==="tab")S.tab=v;else if(a==="q")setQ(v);else if(a==="role")S.role=v;else if(a==="src")S.src=v;else if(a==="cq")S.cq=+v;else if(a==="mode")S.mode=v;
+ if(a==="tab")S.tab=v;else if(a==="q")setQ(v);else if(a==="role"){S.role=v;if(parse(S.q).cost)setQ(S.q)}
+ else if(a==="back"){var ref=document.querySelector('.ans [data-act="src"][aria-pressed="true"]');if(ref){ref.focus({preventScroll:true});ref.scrollIntoView({block:"center"})}return}
+ else if(a==="src")S.src=v;else if(a==="cq")S.cq=+v;else if(a==="mode")S.mode=v;
  S.print=a==="q";render();S.print=false;
- if(a==="src"&&innerWidth<=900)document.getElementById("srcp").scrollIntoView({block:"start"})});
-document.addEventListener("change",function(e){var c=e.target.getAttribute("data-ck");if(c){S[c]=e.target.checked;render()}});
+ if(a==="src"&&innerWidth<=900){var panel=document.getElementById("srcp");panel.focus({preventScroll:true});panel.scrollIntoView({block:"start"})}});
+document.addEventListener("change",function(e){var c=e.target.getAttribute("data-ck");if(c){S[c]=e.target.checked;document.querySelector('[data-view="clean"]').innerHTML=vClean();document.getElementById("r-"+c).focus({preventScroll:true})}});
 document.addEventListener("submit",function(e){if(e.target.id!=="askf")return;e.preventDefault();var v=document.getElementById("askq").value.trim();if(v){setQ(v);S.print=true;render();S.print=false}});
 
 setQ(T.qs[0]);render();
+document.querySelector('[data-view="clean"]').innerHTML=vClean();
 /* ---------- 3D 舞台：一个渲染器，画到多个画布上 ---------- */
 var RM=matchMedia("(prefers-reduced-motion:reduce)").matches,MOB=matchMedia("(max-width:900px)").matches;
 var ST={},stages=[],R3=null,ENV=null,mouse={x:0,y:0};
@@ -427,7 +530,9 @@ var zz=["0 0","100% 0"];for(var zi=0;zi<=36;zi++)zz.push((100-zi/36*100).toFixed
 var view=document.querySelector("[data-view=ask]");function dress(){var q=view.querySelector(".qa");if(!q||ps.parentNode===q)return;var a=q.querySelector(".ans"),s=document.createElement("div");s.className="slip";q.insertBefore(ps,a);q.insertBefore(s,a);s.appendChild(a);all(".chipb,.btn,.paper",view).forEach(function(b){b.classList.add("hv")});if(ST.prn){ST.prn.wake=4;if(q.classList.contains("print"))ST.prn.sk=1.5}}
 new MutationObserver(dress).observe(view,{childList:true});dress();
 /* 检验 */
-var tm;function lab(m,an){var to=m==="page"?40:78,q=T.cqs[0],top=rank(m,q)[0].c,v=parseInt($("pct").textContent,10);nHit=to/2;all("#sw button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.m===m))});cancelAnimationFrame(tm);if(!an||RM)$("pct").textContent=to+"%";else{var t0=performance.now();tm=requestAnimationFrame(function step(){var k=Math.min(1,(performance.now()-t0)/1100);$("pct").textContent=Math.round(v+(to-v)*k)+"%";if(k<1)tm=requestAnimationFrame(step)})}$("got").innerHTML='Example: for “'+q.q+'”, the top result is<br><b>'+top.h+'</b>'+(m==="page"?". It has the keywords but no answer.":", with the 84 N·m torque right inside.");if(ST.nuts)ST.nuts.wake=3}
+var tm;function lab(m,an){var to=m==="page"?40:78,q=T.cqs[0],top=rank(m,q)[0].c,v=parseInt($("pct").textContent,10);nHit=to/2;
+ document.querySelector(".nutSheet").innerHTML=Array.from({length:50},function(_,i){return '<i class="'+(isHit(i,nHit)?"hit":"")+'"></i>'}).join("");
+ $("countHits").textContent=nHit+" / 50"+T.hitSuffix;all("#sw button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.m===m))});cancelAnimationFrame(tm);if(!an||RM)$("pct").textContent=to+"%";else{var t0=performance.now();tm=requestAnimationFrame(function step(){var k=Math.min(1,(performance.now()-t0)/1100);$("pct").textContent=Math.round(v+(to-v)*k)+"%";if(k<1)tm=requestAnimationFrame(step)})}$("got").innerHTML='Example: for “'+q.q+'”, the top result is<br><b>'+top.h+'</b>'+(m==="page"?". It has the keywords but no answer.":", with the 84 N·m torque right inside.");if(ST.nuts)ST.nuts.wake=3}
 $("sw").onclick=function(e){var b=e.target.closest("button");if(b)lab(b.dataset.m,true)};lab("page");
 all("[data-p]").forEach(function(l){l.onmouseenter=function(){pHov=+l.dataset.p;if(ST.asm)ST.asm.wake=3};l.onmouseleave=function(){pHov=-1;if(ST.asm)ST.asm.wake=3}});
 /* 悬停：倾斜 + 高光跟随 */
@@ -436,12 +541,12 @@ document.addEventListener("pointermove",function(e){if(e.pointerType==="touch"||
 var road=$("road"),rp=all("path",road),len=0,secs=all("main>section");
 function layRoad(){var H=document.querySelector("main").offsetHeight+document.querySelector(".top").offsetHeight,W=document.documentElement.clientWidth,m=W<900?9:Math.max(22,(W-1140)/4),top=document.querySelector(".top").offsetHeight;road.setAttribute("height",H);road.style.height=H+"px";var d="",pr;secs.forEach(function(s,i){if(!i)return;var y=s.offsetTop,x=i%2?W-m:m,g=W<900?44:76;if(i===1){d="M"+x+" "+(y-120)}else d+=" L"+pr+" "+(y-g)+" C"+pr+" "+(y+10)+" "+x+" "+(y-10)+" "+x+" "+(y+g);pr=x});var z=$("as");d+=" L"+pr+" "+(secs[secs.length-1].offsetTop+z.offsetTop+z.offsetHeight*.5);rp[0].setAttribute("d",d);rp[1].setAttribute("d",d);len=rp[1].getTotalLength();rp[1].style.strokeDasharray=len;onS()}
 function onS(){var vh=innerHeight,t=scrollY+vh*.62,a=0,b=len;for(var i=0;i<16;i++){var c=(a+b)/2;rp[1].getPointAtLength(c).y<t?a=c:b=c}rp[1].style.strokeDashoffset=len-a;var p=rp[1].getPointAtLength(a);$("roll").setAttribute("transform","translate("+p.x+" "+p.y+") rotate("+(a*1.1)+")");$("bg").style.setProperty("--gy",(-(scrollY*.12)%140)+"px");
- var f=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<vh*.45)f=i});$("dk").style.opacity=[0,.12,.3,.5,.18,.42,.55,.25][f];$("dk").style.transition="opacity 1.2s";all(".top a").forEach(function(x,i){x.classList.toggle("on",i===f-1)})}
+ var f=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<vh*.45)f=i});$("dk").style.opacity=[0,.12,.3,.5,.18,.42,.55,.25][f];$("dk").style.transition="opacity 1.2s";all(".top a").forEach(function(x,i){x.classList.toggle("on",i===f-1&&x.getAttribute("href").startsWith("#"))})}
 addEventListener("scroll",onS,{passive:true});new ResizeObserver(layRoad).observe(document.querySelector("main"));addEventListener("resize",layRoad);
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});all(".rv").forEach(function(e){io.observe(e)});
 /* 字体就绪后再画贴图 */
 var F=[900,700,600,500].map(function(w){return document.fonts.load(w+' 40px "Noto Sans SC"',"Fastener catalogue")}).concat(document.fonts.load('600 40px "Saira Condensed"'),document.fonts.load('700 40px "Saira Condensed"'));
-Promise.race([Promise.all(F),new Promise(function(r){setTimeout(r,3000)})]).catch(function(){}).then(function(){if(!window.THREE||!init3())return;mats();mkHero();mkCab();mkQuiz();mkPrn(ps);mkNuts();mkInst();mkAsm();layRoad();requestAnimationFrame(frame)});
+Promise.race([Promise.all(F),new Promise(function(r){setTimeout(r,3000)})]).catch(function(){}).then(function(){if(!window.THREE||!init3()){document.documentElement.classList.add("no3d");layRoad();return}mats();mkHero();mkCab();mkQuiz();mkPrn(ps);mkNuts();mkInst();mkAsm();layRoad();requestAnimationFrame(frame)});
 /* 切换语言时停在同一节 */
 document.querySelector(".ln a").addEventListener("click",function(){var c=document.querySelector(".top a.on");this.href=this.getAttribute("href").split("#")[0]+(c?c.getAttribute("href"):"")});
 </script>
