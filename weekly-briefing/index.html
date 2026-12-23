@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Monday Breakfast · AI weekly briefing for export operations</title>
+<title>The Owner’s Monday Breakfast: an AI briefing case study</title>
 <meta name="description" content="Case study: an AI business briefing delivered to the owner every Monday at 7 a.m. All demo data is fictional.">
 <meta name="claude:search" content="Interactive case study of a scheduled AI business briefing, told through a breakfast tray, a newspaper and a split-flap board. Tap dishes for data, move the churn alert line, assign follow-ups and check figures. Demo data is fictional.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -177,8 +177,8 @@ html{scroll-behavior:auto}html.sm{scroll-behavior:smooth}
 @media(max-width:600px){.lgs{grid-template-columns:minmax(0,1fr);gap:20px}.deco{width:70px;top:-74px}.sc{padding-bottom:128px}.next{max-width:calc(100vw - 60px)}.eq{font-size:16px}.eq span{font-size:18px;padding-left:14px}.go .do{font-size:16px;padding:10px 18px}.next{padding-left:20px;font-size:17px;gap:10px}.next i{width:38px;height:38px}.rib{border-radius:22px;padding:10px 16px;font-size:16px}.edge{height:54px}#key{padding-top:20px}.lg .a1{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html.sm{scroll-behavior:auto}}
 /* Two reading paths share the live case. */
-.paper h1{font-size:clamp(32px,3.05vw,40px)}
-.paper .lead{line-height:1.5}.paper .by{line-height:1.55}
+
+.paper .by{line-height:1.55}
 .fastpaths{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:17px}
 .fastpaths a,.briefCard a,.briefLinks a,.board .say a{font:700 14px/1.5 system-ui,sans-serif;text-underline-offset:4px;text-decoration:underline}
 .fastpaths a{color:var(--coal)}.fastpaths .prime,.briefLinks a{display:inline-block;background:var(--coal);color:var(--yel);border-radius:24px;text-decoration:none;padding:10px 14px}
@@ -203,17 +203,17 @@ html[lang^=zh] #serve .t,html[lang^=zh] #assign .t,html[lang^=zh] #taste .t,html
 #audit .auditGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-block:1px dashed #b8b5a8;padding:9px 0;font-size:13px}
 #audit .auditGrid strong{display:block;font:700 18px/1.4 system-ui;font-variant-numeric:tabular-nums}#audit p{color:#395767;margin:8px 0 0;font:14px/1.5 system-ui;overflow-wrap:anywhere}
 @media(max-width:900px){#key .briefList{grid-template-columns:1fr}.briefCard{padding:20px}.briefCard h3{margin:9px 0}.briefCard p{margin-bottom:10px}#serve .t,#assign .t,#taste .t,#rule .t{max-width:none}}
-@media(max-width:560px){.fastpaths{gap:8px 14px}.fastpaths a{font-size:13px}.fastpaths .prime{padding:9px 12px}.paper h1{font-size:32px}.dish .a{font-size:clamp(14px,4.3vw,21px)}#audit{padding:12px}#audit .auditGrid{gap:5px;font-size:12px}#audit .auditGrid strong{font-size:15px}#rule .sw button{font-size:14px;padding:9px 12px}.res b{font-size:16px}#rule #rs{font-size:18px}}
+@media(max-width:560px){.fastpaths{gap:8px 14px}.fastpaths a{font-size:13px}.fastpaths .prime{padding:9px 12px}.dish .a{font-size:clamp(14px,4.3vw,21px)}#audit{padding:12px}#audit .auditGrid{gap:5px;font-size:12px}#audit .auditGrid strong{font-size:15px}#rule .sw button{font-size:14px;padding:9px 12px}.res b{font-size:16px}#rule #rs{font-size:18px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="w"><b>Monday Breakfast</b><nav aria-label="Sections"><a href="#key">Overview</a><a href="#day">Before &amp; now</a><a href="#kitchen">Workflow</a><a href="#rule">Alerts</a><a href="#serve">3 pages to 3 lines</a><a href="#taste">Checks</a><a href="#bill">Results</a><a href="#role">Roles</a></nav><a class="lang" href="zh.html">中文</a></div></header>
 
 <div class="hero check" id="top"><div class="w">
-<p class="rib"><span><b>AI case study</b> &nbsp; Weekly business briefing</span><span><b>07:00</b> &nbsp; Every Monday</span></p>
+<p class="rib"><span><b>Breakfast</b> <u>=</u> the Monday business briefing</span><span><b>Three dishes</b> <u>=</u> three things the owner must know</span></p>
 <article class="paper"><div class="mast"><b>The Monday Post</b><span>Mondays, 7:00 a.m.</span></div>
-<h1>Before the first coffee, the business was already reviewed.</h1>
-<p class="lead">A consumer electronics exporter used to wait until noon for a spreadsheet. Now an AI briefing arrives in DingTalk at 7 a.m. with three things to check.</p>
+<h1>The owner’s Monday breakfast is an AI briefing</h1>
+<p class="lead">Every Monday at 7 a.m., AI sums up last week’s business in three points and sends them to the owner’s DingTalk. It used to be a hand-built sheet that arrived at noon.</p>
 <ul class="res"><li>Weekly reporting time<b>3 h → 20 min</b></li><li>Error across 20 spot checks<b>≤ 2%</b></li><li>Customer alerts<b>Fewer false alarms</b></li></ul>
 <p class="by"><b>My role</b>　I built the briefing workflow and proposed alerts based on each customer’s buying cycle. The owner chooses who to contact.</p><div class="fastpaths"><a class="prime" href="#key">60-second overview ↓</a><a href="#day">Full experience ↘</a></div></article>
 <div><div class="tray" id="tray">
