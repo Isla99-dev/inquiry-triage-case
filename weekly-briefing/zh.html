@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>周一早餐 · 外贸企业的 AI 经营简报</title>
+<title>老板的周一早餐：AI 经营简报案例</title>
 <meta name="description" content="案例研究：每周一早 7 点自动送到老板钉钉的 AI 经营简报。演示数据均为虚构。">
 <meta name="claude:search" content="AI 定时经营简报的案例研究页，用早餐、早报和翻牌信息牌来讲。可以点早餐看数据、拖动流失预警线、派单、核对数字。演示数据为虚构。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -177,8 +177,8 @@ html{scroll-behavior:auto}html.sm{scroll-behavior:smooth}
 @media(max-width:600px){.lgs{grid-template-columns:minmax(0,1fr);gap:20px}.deco{width:70px;top:-74px}.sc{padding-bottom:128px}.next{max-width:calc(100vw - 60px)}.eq{font-size:16px}.eq span{font-size:18px;padding-left:14px}.go .do{font-size:16px;padding:10px 18px}.next{padding-left:20px;font-size:17px;gap:10px}.next i{width:38px;height:38px}.rib{border-radius:22px;padding:10px 16px;font-size:16px}.edge{height:54px}#key{padding-top:20px}.lg .a1{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html.sm{scroll-behavior:auto}}
 /* Two reading paths share the live case. */
-.paper h1{font-size:clamp(32px,3.05vw,40px)}
-.paper .lead{line-height:1.5}.paper .by{line-height:1.55}
+
+.paper .by{line-height:1.55}
 .fastpaths{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:17px}
 .fastpaths a,.briefCard a,.briefLinks a,.board .say a{font:700 14px/1.5 system-ui,sans-serif;text-underline-offset:4px;text-decoration:underline}
 .fastpaths a{color:var(--coal)}.fastpaths .prime,.briefLinks a{display:inline-block;background:var(--coal);color:var(--yel);border-radius:24px;text-decoration:none;padding:10px 14px}
@@ -203,17 +203,17 @@ html[lang^=zh] #serve .t,html[lang^=zh] #assign .t,html[lang^=zh] #taste .t,html
 #audit .auditGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-block:1px dashed #b8b5a8;padding:9px 0;font-size:13px}
 #audit .auditGrid strong{display:block;font:700 18px/1.4 system-ui;font-variant-numeric:tabular-nums}#audit p{color:#395767;margin:8px 0 0;font:14px/1.5 system-ui;overflow-wrap:anywhere}
 @media(max-width:900px){#key .briefList{grid-template-columns:1fr}.briefCard{padding:20px}.briefCard h3{margin:9px 0}.briefCard p{margin-bottom:10px}#serve .t,#assign .t,#taste .t,#rule .t{max-width:none}}
-@media(max-width:560px){.fastpaths{gap:8px 14px}.fastpaths a{font-size:13px}.fastpaths .prime{padding:9px 12px}.paper h1{font-size:32px}.dish .a{font-size:clamp(14px,4.3vw,21px)}#audit{padding:12px}#audit .auditGrid{gap:5px;font-size:12px}#audit .auditGrid strong{font-size:15px}#rule .sw button{font-size:14px;padding:9px 12px}.res b{font-size:16px}#rule #rs{font-size:18px}}
+@media(max-width:560px){.fastpaths{gap:8px 14px}.fastpaths a{font-size:13px}.fastpaths .prime{padding:9px 12px}.dish .a{font-size:clamp(14px,4.3vw,21px)}#audit{padding:12px}#audit .auditGrid{gap:5px;font-size:12px}#audit .auditGrid strong{font-size:15px}#rule .sw button{font-size:14px;padding:9px 12px}.res b{font-size:16px}#rule #rs{font-size:18px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="w"><b>周一早餐</b><nav aria-label="页面导航"><a href="#key">速览</a><a href="#day">以前和现在</a><a href="#kitchen">工作流程</a><a href="#rule">客户预警</a><a href="#serve">三页变三行</a><a href="#taste">核对</a><a href="#bill">结果</a><a href="#role">分工</a></nav><a class="lang" href="index.html">English</a></div></header>
 
 <div class="hero check" id="top"><div class="w">
-<p class="rib"><span><b>AI 应用案例</b>　每周经营简报</span><span><b>周一</b>　早上 7 点</span></p>
+<p class="rib"><span><b>早餐</b> <u>=</u> 每周一早上的经营简报</span><span><b>三道菜</b> <u>=</u> 老板最该知道的三件事</span></p>
 <article class="paper"><div class="mast"><b>周一早报</b><span>每周一 · 早 7:00</span></div>
-<h1>第一杯咖啡还没喝，<br>上周的生意已在眼前。</h1>
-<p class="lead">一家 3C 配件出口公司的老板，过去要等到中午才能看到周报。现在每周一早 7 点，打开钉钉就能看到 AI 整理的三件事。</p>
+<h1>老板的周一早餐，<br>是一份 AI 简报</h1>
+<p class="lead">每周一早 7 点，AI 把上周的生意整理成三件事，推到老板的钉钉。以前靠运营手工做表，老板中午才看到。</p>
 <ul class="res"><li>运营每周花的时间<b>3 小时 → 20 分钟</b></li><li>抽查 20 个数字，误差<b>2% 以内</b></li><li>客户流失预警<b>误报明显减少</b></li></ul>
 <p class="by"><b>我的工作</b>　我主导搭建了简报 Agent，提出按客户各自的采购周期预警。哪些客户值得跟进，由老板决定。</p><div class="fastpaths"><a class="prime" href="#key">60 秒速览 ↓</a><a href="#day">完整体验 ↘</a></div></article>
 <div><div class="tray" id="tray">
