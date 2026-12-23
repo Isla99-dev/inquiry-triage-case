@@ -283,7 +283,7 @@ function parse(q){
     .replace(/(?:已)?成交|\bWON\b/g,function(){return one("status","won")})
     .replace(/跟进中|\bOPEN\b/g,function(){return one("status","open")});
  s=s.replace(/上一次|上次|上回|最近一次|最近|最后一次|最新|之前|历史|报价|价格|单价|多少|查询|哪些|什么|型号|螺栓|市场|请问|请查|帮我|看看|记录|报|过|的|在|有|是|查|价|钱|了|吗|呢|给|我们|这个|每件|每颗|按|和/g," ")
-    .replace(/\b(?:WHAT|WHICH|WHEN|HOW|MUCH|MANY|DID|DO|DOES|WE|I|YOU|OUR|US|THE|A|AN|IN|TO|OF|FOR|ON|OVER|DURING|IS|ARE|HAS|HAVE|WAS|WERE|BEEN|HAD|GET|GIVE|TELL|FIND|SHOW|ME|CHECK|PLEASE|CAN|PULL|UP|LOOK|TIME|LAST|LATEST|MOST|RECENT|PREVIOUS|HISTORICAL|HISTORY|QUOTES?|QUOTED|QUOTATIONS?|PRICES?|PRICING|UNIT|PER|PIECE|MODELS?|BOLTS?|MARKET|THIS|THAT|S)\b/g," ")
+    .replace(/\b(?:WHAT|WHICH|WHEN|HOW|MUCH|MANY|DID|DO|DOES|WE|I|YOU|OUR|THE|A|AN|IN|TO|OF|FOR|ON|OVER|DURING|IS|ARE|HAS|HAVE|WAS|WERE|BEEN|HAD|GET|GIVE|TELL|FIND|SHOW|ME|CHECK|PLEASE|CAN|PULL|UP|LOOK|TIME|LAST|LATEST|MOST|RECENT|PREVIOUS|HISTORICAL|HISTORY|QUOTES?|QUOTED|QUOTATIONS?|PRICES?|PRICING|UNIT|PER|PIECE|MODELS?|BOLTS?|MARKET|THIS|THAT|S)\b/g," ")
     .replace(/[\s?.,!'’"“”。，、？：:]/g,"");
  if(s||(o.cost&&(o.status||o.n||o.since)))o.unsupported=true;
  return o
