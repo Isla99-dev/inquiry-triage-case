@@ -558,30 +558,97 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
 @media (max-width:760px){.lg{display:none}}
 .ev{font-family:var(--mono);font-size:11.5px;color:var(--muted)}@media (max-width:760px){.ev{display:none}}
 .hero2 .role{max-width:68ch;margin:16px auto;line-height:1.65}.hero2 h2{max-width:62ch;margin-inline:auto;text-wrap:pretty}.cta a:focus-visible{outline:3px solid #5ee7ff;outline-offset:4px}#pwin{scroll-margin-top:76px}@media(max-width:540px){.hero2 h1{font-size:34px}.cta a{padding:10px 12px}.hero2 .role{font-size:14px}}
+/* Editorial overview, scoped to the case study */
+html{scroll-padding-top:0}
+#top{padding:0;text-align:left}
+#top .intro{display:grid;grid-template-columns:1.27fr 1fr;gap:6%;align-items:center;padding:clamp(34px,5vw,74px) 0 36px}
+#top .intro[hidden],[hidden]{display:none!important}
+#top .intro>*{min-width:0}
+#top h1{font-size:clamp(44px,4.85vw,68px);line-height:1.04;letter-spacing:-.028em;text-wrap:balance}
+#top h1 span{color:#c0c9e3}
+:lang(zh) #top h1{font-size:clamp(35px,4vw,52px);line-height:1.32}
+.byline,.stamp,.rail b,.download small{font:500 12px/1.55 var(--mono);letter-spacing:.05em;color:#93e6ec}
+.byline{display:block;margin-bottom:20px}
+#top .intro p{margin:18px 0 0;color:#c8cfe3;line-height:1.65;font-size:16px;max-width:55ch}
+#top .intro .claim{font:14px/1.65 var(--sans);color:#bbc3da;margin:15px 0 0}
+.intro .claim strong{color:white;font-weight:500}
+#top .cta{justify-content:flex-start;gap:9px;margin-top:24px}
+#top .cta a{padding:10px 15px}
+.glass{border-radius:19px;padding:clamp(18px,2.5vw,32px);background:linear-gradient(137deg,#171e37ec,#090e21ed);border:1px solid #ffffff26;box-shadow:0 20px 50px #03051b47;position:relative;overflow:hidden}
+.glass:before{content:'';width:110px;height:2px;position:absolute;top:0;background:linear-gradient(90deg,#75edf1,#b6a1ff)}
+.glass .datum{font:400 clamp(35px,4vw,55px)/1.13 var(--serif);margin:10px 0 22px;letter-spacing:-.025em}
+.glass .datum em{font-style:normal;color:#8ef9cf}
+#top .glass p{font-size:14px;color:#b7c2de}
+.glass blockquote{margin:18px 0;font:400 clamp(22px,2.25vw,31px)/1.3 var(--serif);color:#fff}
+.barhead,.footline,.docs-row,.mini-nav{display:flex;justify-content:space-between;gap:14px;align-items:center}
+.barhead{font-size:14px;margin:14px 0 6px}.barhead b{font-weight:500}
+.barbg{border-radius:4px;background:#f4fbff13;height:8px;overflow:hidden}
+.barbg i{display:block;height:100%;border-radius:4px;background:#949bc2}.barbg .now{width:22.7273%;background:linear-gradient(90deg,#5ee7ff,#8ef9cf)}
+.glass .judge{border-top:1px solid #ffffff24;display:grid;grid-template-columns:28px 1fr;gap:12px;padding:18px 0 4px;margin-top:14px;line-height:1.5}
+.judge small{color:#abb8d7;font-size:14px;display:block;margin-top:4px}
+.judge b,.glass a,.footline a,.mini-nav a,.resource a{color:#99ebe9}
+.glass a,.footline a,.mini-nav a,.resource a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#93e6ec66}
+.glass a{display:inline-block;margin-top:14px;font-size:14px}
+#top .footline{border-top:1px solid #ffffff1f;padding:18px 0 24px;font-size:13px;color:#afbad4;flex-wrap:wrap}
+.mini-nav{gap:20px;flex-wrap:wrap}
+#map{padding:58px 0;background:linear-gradient(135deg,#0d1024,#060811);scroll-margin-top:53px}
+#map h2.h{margin-bottom:18px}
+.rail{display:grid;list-style:none;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;margin:28px 0;gap:26px}
+.rail li{min-width:0;position:relative;border-top:2px solid var(--tone);padding:15px 0 0}
+.rail li+li:before{content:'→';position:absolute;left:-22px;top:12px;color:#b3b8d2}
+.rail b{color:var(--tone)}.rail h3{font-size:18px;margin-top:6px}
+.rail p,.rail small{font-size:14px;line-height:1.6;color:#c1c9df;display:block;margin:8px 0}
+.rail small{color:var(--tone);font-size:13px}
+.pathway{border:1px solid #ffffff24;border-radius:14px;padding:0 22px;background:#0b1021}
+.pathway summary{cursor:pointer;padding:16px 0;color:#e6edf9;font-weight:500}
+.pathway .hpan{margin:16px 0 25px}
+#map .keep{margin:0 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:28px;font-size:14px;color:#c4cce2}
+#map .keep b{color:white}
+#resources{padding:54px 0 68px;background:#090c1a}
+.download{display:block;text-align:left;flex:1;max-width:100%;border-radius:14px;padding:20px;background:linear-gradient(135deg,#161d35,#101526);border:1px solid #ffffff28;cursor:pointer;color:#fff}
+.download:hover{border-color:#82e9ff}.download b{display:block;font-size:18px;font-weight:500;margin:6px 0}
+.download span{font-size:14px;color:#c5cce2}
+#resources .docs-row{align-items:stretch}
+.top .w{justify-content:space-between}.anc{margin:auto}
+.top .tag{margin-left:0}header.top .lang{font-size:13px}
+.sec{padding-block:68px}#results .nums{grid-template-columns:repeat(3,minmax(0,1fr))}
+a:focus-visible{outline:2px solid #5ee7ff;outline-offset:4px}
+@media(max-width:960px){#top .intro{gap:26px;grid-template-columns:1fr 1fr}.rail{grid-template-columns:1fr 1fr}.rail li:nth-child(3):before{display:none}.top .anc{margin:0;gap:0}.top .w{gap:12px}#results .nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#top .intro,.rail,#map .keep,#results .nums{grid-template-columns:minmax(0,1fr)}.w{padding:0 19px}#top h1{font-size:clamp(34px,10vw,50px)}:lang(zh) #top h1{font-size:clamp(26px,7.6vw,39px)}.rail li+li:before,.rail li:nth-child(3):before{display:block;content:'↓';left:auto;right:0;top:-28px}.rail{gap:30px}.top .anc{display:none}.docs-row{flex-direction:column}.sec,#map{padding-block:42px}.glass .datum{font-size:40px}.glass .stamp{letter-spacing:.03em}.mini-nav{gap:14px}.byline{font-size:11px}.pathway{padding:0 14px}#top .intro{padding:30px 0 24px}#top .intro p{font-size:15px}#top .cta a{font-size:13px;padding:10px 12px}.top .w{gap:4px}.brand{font-size:14px}.hero2 .intro .claim{font-size:13.5px}.rail p{margin-block:6px}}
+#map .pathway .cl,#map .pathway .rs,#map .pathway .ag{opacity:1;transform:none;animation:none}
+#map .pathway .agt i{animation:none;transform:none}
+#test-table{margin-block:14px}
+#map .pathway .pn{min-width:0}
+#map .pathway .pb{overflow-wrap:anywhere}
+.hero2 .intro .judge b{font-weight:500}
+#top .intro h1{max-width:18ch}
+html[lang^="zh"] #top .intro h1{max-width:none}
+#top .intro a,#top .footline a{min-height:32px}
+@media (max-width:760px){#top .intro .glass{max-width:100%}.docs-row .download{width:100%}.rail li{padding-right:8px}.mini-nav{justify-content:flex-start}#top .cta a{min-height:44px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="w"><a class="brand" href="#top">Inquiry Triage Desk<small>English version</small></a>
-<nav class="anc"><a href="#problem">Problem</a><a href="#decision">Decision</a><a href="#rules">Triage</a><a href="#product">Product</a><a href="#verify">Validation</a><a href="#results">Results</a><a href="#iterate">Iteration</a><a href="#scope">Role</a></nav>
-<span class="tag"><a class="lang" href="zh.html">中文版<span class="lg"> · Chinese version</span></a></span></div></header>
+<nav class="anc"><a href="#map">Workflow</a><a href="#product">Demo</a><a href="#results">Results</a><a href="#verify">Validation</a><a href="#scope">Role</a><a href="#resources">Downloads</a></nav><span class="tag"><a class="lang" href="zh.html">中文</a></span></div></header>
 
 <section id="top" class="hero2"><div class="glow o"></div><div class="glow b"></div><div class="w">
- <div class="eb hu">Case study · AI inquiry triage</div>
- <h1 class="hu" style="--hd:.1s">AI drafts the quote.<br><span>Sales decides what to send.</span></h1>
- <h2 class="hu" style="--hd:.2s">The client wanted to automate every reply. After shadowing six export sales reps, I redesigned the workflow so routine requests could be answered automatically while every quote stayed with sales.</h2>
- <p class="role hu" style="--hd:.28s">Alibaba · Team project<br>I defined requirements, designed routing rules with the sales lead, wrote prompts and tested fixes on labeled inquiries.</p>
- <div class="cta hu" style="--hd:.34s"><a class="p" href="#product" data-act="startList">Try the sales workflow</a><a href="#product" data-act="startOEM">Explore an OEM misclassification</a><a href="#results">See results</a></div><p class="role">Interactive reconstruction with fictional data and illustrative rules. No live messages are sent.</p>
- <div class="pipe hu" style="--hd:.4s">
-  <p class="say">From five sources to one daily queue</p>
-  <ol>
-   <li style="--k:#5ee7ff"><b>Collect inquiries</b><span>Inquiries from Alibaba.com, Gmail, WhatsApp, trade-show cards and Excel go into one “to answer today” list, pushed to DingTalk at 8 a.m.</span></li>
-   <li style="--k:#b794ff"><b>Triage</b><span>Filter L1 spam. Send a template for L2 requests. Score L3 and L4 inquiries.</span></li>
-   <li style="--k:#ffb454"><b>Draft or escalate</b><span>Below 0.75, skip the draft. Otherwise, check stock and past prices before drafting.</span></li>
-   <li style="--k:#11ff99"><b>Review and send</b><span>Sales checks, edits and sends; the record syncs back to Xiaoman CRM</span></li>
-  </ol>
-  <div class="keep"><div><b>Daily connector check:</b> WhatsApp authorization once expired and nobody noticed for two days. I then added a daily health check that alerts the admin in DingTalk when a connector drops.</div><div><b>The list is only a way in:</b> sales didn’t want to switch interfaces, so I changed the list to open the original mailbox, where they reply as before.</div></div>
- </div>
- <div class="hpan hu" style="--hd:.46s">
+ <div class="intro" data-view="impact">
+  <div><span class="byline">Alibaba &nbsp; / &nbsp; Solutions Consultant &nbsp; · &nbsp; B2B exports</span><h1>Faster replies.<br><span>Sales sets the price.</span></h1><p>Six export sales reps were checking five sources for urgent requests. I designed a single queue that flags quote requests and sends reps back to their usual inbox to reply.</p>
+  <p class="claim"><strong>My role &nbsp;·&nbsp; </strong>I mapped the workflow, defined routing rules with the sales lead, wrote prompts and tested fixes on labeled inquiries.</p>
+  <div class="cta"><a class="p" href="#product" data-act="startList">Try the sales queue ↓</a><a href="#product" data-act="startOEM">See a routing mistake</a></div></div>
+  <aside class="glass"><div class="stamp">Mean time to first reply</div><div class="datum">11 h → <em>2.5 h</em></div>
+ <div class="barhead">Before<b>11 h</b></div><div class="barbg"><i></i></div>
+ <div class="barhead">After<b>2.5 h</b></div><div class="barbg"><i class="now"></i></div>
+ <p>Inquiries requiring a sales rep · L3 / L4<br>Estimates from project records and recollection. One month before and after rollout, excluding spam and template replies.</p><a href="#results">How I measured it ↓</a></aside></div><div class="intro" data-view="decision" hidden>
+  <div><span class="byline">Alibaba &nbsp; / &nbsp; Solutions Consultant &nbsp; · &nbsp; B2B exports</span><h1>Should AI send<br><span>the quote?</span></h1><p>The client wanted automatic replies to every inquiry. Sales reps worried about promising a price or delivery date they couldn’t honor. I drew the line at quoting.</p>
+  <p class="claim"><strong>My role &nbsp;·&nbsp; </strong>I designed when to use a template, draft a quote or ask a rep to take over. Average first reply time for L3/L4 fell from 11 to 2.5 hours.</p>
+  <div class="cta"><a class="p" href="#product" data-act="startRisk">Review this order ↓</a><a href="#product" data-act="startList">Open the queue</a></div></div>
+  <aside class="glass"><div class="stamp">One order · 12,000 units</div><blockquote>“Can you beat this price and add our logo?”</blockquote><div class="judge"><b>01</b><div>Flag for review<small>A large order with custom branding needs a sales decision.</small></div></div><div class="judge"><b>02</b><div>Skip the draft<small>The demo scores this request at 0.69 under the default rules, below the 0.75 cutoff. A rep writes the reply.</small></div></div></aside></div><div class="intro" data-view="case" hidden>
+  <div><span class="byline">Alibaba &nbsp; / &nbsp; Solutions Consultant &nbsp; · &nbsp; B2B exports</span><h1>A buyer asked for a catalog.<br><span>AI heard a quote request.</span></h1><p>One keyword was sending routine requests to the sales team. I traced the error to the way our rules interpreted “OEM” and tested a change against other buyer messages.</p>
+  <p class="claim"><strong>My role &nbsp;·&nbsp; </strong>I designed and evaluated routing rules for six export sales reps. Across the wider project, mean L3/L4 reply time fell from 11 to 2.5 hours.</p>
+  <div class="cta"><a class="p" href="#product" data-act="startOEM">Replay the fix ↓</a><a href="#product" data-act="startList">Open the queue</a></div></div>
+  <aside class="glass"><div class="stamp">An inquiry from a new buyer</div><blockquote>“Do you supply OEM parts for connectors? Just starting my business, can you send catalog first?”</blockquote><div class="judge"><b>01</b><div>Earlier rule · L3<small>The word “OEM” triggered a handoff to sales.</small></div></div><div class="judge"><b>02</b><div>Revised rule · L2<small>The buyer wants a catalog. A standard reply covers it without naming a price.</small></div></div></aside></div><div class="footline"><span>Anonymized team project · Fictional data · Simulated sending</span><div class="mini-nav"><a id="walkthrough" hidden>Watch the walkthrough</a><a href="#scope">My contribution</a><a href="#resources">Project documents ↓</a></div></div></div></section>
+<section id="map" class="sec"><div class="w"><h2 class="h">How one inquiry moves through the team</h2><ol class="rail"><li style="--tone:#83dff6"><b>01 / Gather</b><h3>Five sources, one queue</h3><p>Alibaba.com, Gmail, WhatsApp, trade-show cards and spreadsheets feed the 8 a.m. DingTalk list.</p><small>Data team · Field mapping</small></li><li style="--tone:#caabff"><b>02 / Route</b><h3>Identify buyer intent</h3><p>Filter spam (L1). Answer routine questions with a template (L2). Pass quote requests to the next check (L3/L4).</p><small>Sales lead and me · Rules</small></li><li style="--tone:#ffcd8c"><b>03 / Check</b><h3>Draft or hand off</h3><p>Check stock and past pricing. Below 0.75, skip drafting. Otherwise prepare a quote for review.</p><small>I wrote prompts and tested the rules. Client IT managed data access.</small></li><li style="--tone:#8ef9cf"><b>04 / Review</b><h3>Keep pricing with sales</h3><p>A rep checks the terms and sends the quote. The workflow logs the follow-up in Xiaoman CRM.</p><small>Sales · Sign-off and feedback</small></li></ol><details class="pathway"><summary>Trace a 12,000-unit order and see two rollout problems</summary><div class="hpan" style="--hd:.46s">
   <div class="pn"><div class="ph"><i></i><i></i><i></i><span>route.json · illustrative</span></div><div class="pb code" aria-label="Triage output for one inquiry">
    <div class="cl" style="--i:0">{</div>
    <div class="cl" style="--i:1">  <span class="k">"text"</span>: "<span class="o">our logo</span>, <span class="y">12000 pcs</span>…",</div>
@@ -601,14 +668,7 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
    <div class="ag" style="--d:2.4s"><div class="r"><span>Route to human</span><em style="color:#fcfdff">human_only</em></div><div class="agt"><i style="left:82%;width:18%;background:#c08532;--d:2.4s"></i></div></div>
   </div></div>
  </div>
- <div class="hstats hu" style="--hd:.6s">
-  <div><div class="l">Unanswered after 48h · Alibaba.com / day</div><div class="n"><s>3–5</s> → <b>0–1</b></div></div>
-  <div><div class="l">L3/L4 first response · needs a human</div><div class="n"><s>11h</s> → <b>2.5h</b></div></div>
-  <div><div class="l">Quote draft acceptance · steady state</div><div class="n"><b>79%</b></div></div>
- </div>
- <p class="hint">Reported outcomes come from the original project, reconstructed from records and recollection. The demo uses fictional inquiries and does not measure these outcomes.</p>
-</div></section>
-
+   <div class="keep"><div><b>Daily connector check:</b> WhatsApp authorization once expired and nobody noticed for two days. I then added a daily health check that alerts the admin in DingTalk when a connector drops.</div><div><b>Keep the original inbox.</b> Reps didn’t want to switch interfaces, so I changed the list to open the original mailbox, where they reply as before.</div></div></details></div></section>
 <section id="problem" class="sec"><div class="w two">
  <div class="rvl"><div class="eb">01 · Problem</div>
   <h2 class="h">About 30 of 200 daily inquiries needed a sales rep</h2>
@@ -631,9 +691,9 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
    <div class="flow"><span class="fb ac">L3/L4</span><span class="ar">→</span><span class="fb">Check live stock and deal prices</span><span class="ar">→</span><span class="fb wn">Confidence &lt; 0.75: route to human</span></div>
    <div class="flow"><span class="fb">Confidence ≥ 0.75</span><span class="ar">→</span><span class="fb ac">AI drafts</span><span class="ar">→</span><span class="fb ok">Sales confirms and sends</span></div></div>
  </div>
- <div class="rvl"><p class="quote2">A catalog request can be answered with a standard reply. <span>A price commits the business.</span></p>
+ <div class="rvl"><p class="quote2">A template can answer a catalog request. <span>A quote needs someone to check the price, model and delivery date.</span></p>
  <div class="gchips"><span>Confidence below 0.75 always goes to a human</span><span>Sensitive phrases like “original OEM” are banned</span><span>Every quote must check live stock</span></div>
- <p class="small">I backtested six months of deals. Below 0.75, the observed error rate rose from about 8% to over 15%. We used that threshold to decide whether to draft a quote. A salesperson still reviewed every quote.</p></div>
+<p class="small">In this reconstruction, 0.75 is the default drafting threshold. The score combines historical price stability, product data completeness and order details. It is a routing rule, not a probability that a price is correct.</p></div>
 </div></section>
 
 <section id="rules" class="sec"><div class="w">
@@ -645,9 +705,9 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
   <tr><td><span class="badge L3">L3</span></td><td>Clear quote request: model number, quantity, destination</td><td>Hits the model, quantity and destination fields; a repeat customer’s model number can be filled in from customer memory</td><td>Below 0.75, route to sales without a draft. Otherwise, draft for sales approval.</td></tr>
   <tr><td><span class="badge L4">L4</span></td><td>Complex / high-risk: large orders, private label or customization, multiple SKUs, price comparison</td><td>Hits any escalation keyword, or quantity exceeds the threshold</td><td>Below 0.75, route to sales without a draft. Otherwise, draft for sales approval.</td></tr></table></div></div>
  <div class="sig rvl">
-  <div class="a"><h4>Hard escalation signals</h4><div class="sb">Any hit: at least L3</div><code>OEM</code><code>part number</code><code>SKU</code><code>pcs</code><code>MOQ</code><code>FOB</code><code>CIF</code></div>
+  <div class="a"><h4>Hard escalation signals</h4><div class="sb">Check buying intent before escalating</div><code>OEM</code><code>part number</code><code>SKU</code><code>pcs</code><code>MOQ</code><code>FOB</code><code>CIF</code></div>
   <div class="b"><h4>Strong escalation signals</h4><div class="sb">Any hit: straight to L4</div><code>our logo</code><code>OEM service</code><code>10000+ large order</code><code>competitor name</code><code>better price</code></div>
-  <div class="c"><h4>Soft signals</h4><div class="sb">No escalation, only adjusts the score</div><code>we are a … company</code><code>repeat order</code><code>urgent / ASAP</code></div>
+  <div class="c"><h4>Soft signals</h4><div class="sb">May affect priority or score</div><code>we are a … company</code><code>repeat order</code><code>urgent / ASAP</code></div>
   <div class="d"><h4>De-escalation signals</h4><div class="sb">Pleasantries, only wants materials</div><code>thanks</code><code>regards</code><code>take care</code><code>how r u</code><code>catalog</code><code>brochure</code></div>
  </div>
  <p class="hint rvl" style="max-width:80ch;margin:0 0 22px">Three rules were added after launch, all from misclassifications. ① OEM on its own is only a qualifier: it escalates to L3 only when it appears together with intent words such as a model number, quantity or price request, and OEM plus a catalog request alone drops back to L2. ② When a customer says something like “same as last time”, check the customer memory field first, recognize the repeat customer and pull the model and price from the last deal. ③ Multiple SKUs together with private labeling escalate to L4, and the quote is split by SKU.</p>
@@ -684,16 +744,12 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
 </div></section>
 
 <section id="results" class="sec"><div class="w">
- <div class="rvl"><div class="eb">06 · Results</div><h2 class="h">What changed after rollout</h2><p class="lede">Figures are based on project records and recollection. Each comparison uses the period shown below.</p></div>
- <div class="nums rvl">
-  <div class="nm"><div class="lb">Weekly quality review</div><div class="big2"><b>50</b></div><div class="def">Sent L3/L4 quotes reviewed each week for price, model and lead time. This is the sample size.</div></div>
-  <div class="nm"><div class="lb">L3/L4 first response (needs a human reply)</div><div class="big2"><s>11 hours</s> → <b>2.5 hours</b></div><div class="def">Before launch, sales had to dig out the inquiry, look up data and write the email. After launch, AI drafts and sales confirms and sends. Based on each channel’s timestamps (first reply time minus arrival time), 1 month before and 1 month after. Filtered spam and automated template replies are excluded.</div></div>
-  <div class="nm"><div class="lb">Alibaba.com inquiries unanswered after 48h</div><div class="big2"><s>3–5 / day</s> → <b>0–1 / day</b></div><div class="def">Taken from Alibaba.com back-office records of inquiries with no reply after 48 hours. Remeasured for 4 consecutive weeks after launch.</div></div>
-  <div class="nm"><div class="lb">Quote draft acceptance rate</div><div class="big2"><b>79%</b></div><div class="def">Steady-state figure. A draft counts as accepted when sales send it with only light edits (price change &lt; 5%, text change &lt; 20%).</div></div>
-  <div class="nm"><div class="lb">List adoption rate</div><div class="big2"><b>68%</b></div><div class="def">Tracked for 4 consecutive weeks at steady state: replies handled through the list ÷ all replies, including those that bypassed it. The target was above 70%, so it fell slightly short, mainly because veteran reps kept their own follow-up habits.</div></div>
-  <div class="nm"><div class="lb">Quote-related complaints</div><div class="big2"><s>~10 / month</s> → <b>~6 / month</b></div><div class="def">Average of the 3 months before launch, compared with the average of months 2–3 after launch; month 1 is a ramp-up period and is excluded. Down about 40%.</div></div>
- </div>
-</div></section>
+<div class="rvl"><div class="eb">06 · Results</div><h2 class="h">What changed after rollout</h2><p class="lede">These figures are estimates from project notes and recollection. The demo below tests how the rules behave on fictional messages.</p></div>
+ <div class="nums rvl"><div class="nm"><div class="lb">Average first reply · L3/L4</div><div class="big2"><s>11 h</s> → <b>2.5 h</b></div><div class="def">Average time from arrival to first reply, using channel timestamps for a month on either side of rollout. Filtered and template-only messages are excluded.</div></div><div class="nm"><div class="lb">Unanswered after 48 h</div><div class="big2"><s>3–5</s> → <b>0–1</b></div><div class="def">Daily count on Alibaba.com only. The team checked the post-launch count for four consecutive weeks.</div></div><div class="nm"><div class="lb">Weekly quality checks</div><div class="big2"><b>50</b></div><div class="def">Sent L3/L4 quotes checked each week for model, price and lead time. This is a sample size. Complaint reports were reviewed separately.</div></div></div>
+<div class="pathway" style="padding-block:20px;margin-top:24px"><h3>Try the regression check</h3>
+ <p>Run the default rules against ten fictional messages. The check compares both level and action with the expected values. Changes you make in Rule settings stay intact.</p>
+ <button type="button" class="btn" id="rerun">Run 10 checks</button>
+ <output id="test-status" aria-live="polite" style="display:block;margin-top:12px"></output><div id="test-table" class="tw"></div></div></div></section>
 
 <section id="iterate" class="sec"><div class="w">
  <div class="rvl"><div class="eb">07 · Iteration</div><h2 class="h">After launch, every piece of feedback maps to an action</h2>
@@ -702,14 +758,15 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
 </div></section>
 
 <section id="scope" class="sec"><div class="w">
- <div class="rvl"><div class="eb">08 · Role and boundaries</div><h2 class="h">A team project: what I did, and what others did</h2></div>
+ <div class="rvl"><div class="eb">08 · Role and boundaries</div><h2 class="h">Where my work fit into the team</h2></div>
  <div class="sc2 rvl">
-  <div class="card"><h2>What I owned</h2><ul><li>Shadowed the team, clarified the needs and wrote the requirements doc</li><li>Designed the triage rules and prompts</li><li>Validated and backtested with the golden set and test set</li><li>Dug up misclassifications and drove iteration</li></ul></div>
+  <div class="card"><h2>What I owned</h2><ul><li>Shadowed the team, clarified the needs and wrote the requirements doc</li><li>Designed the triage rules and prompts</li><li>Validated and backtested with the golden set and test set</li><li>Investigated misclassified inquiries and tested rule changes</li></ul></div>
   <div class="card"><h2>What teammates owned</h2><ul><li>Client IT: building tables, entering data, granting access</li><li>Data colleagues: field mapping</li><li>Customer success: post-launch operations</li><li>Client sales: labeling inquiry levels</li></ul></div>
  </div>
- <div class="card rvl"><h2>Still unresolved</h2><ul class="bgl"><li>Complaints can’t be brought down to zero: about 20% of inquiries are still routed from AI to humans, and humans make mistakes too. Complaints with non-quote causes, such as logistics or quality, are out of the AI’s reach.</li><li>I had no permission to change the client’s production systems. What I did was translate business needs into rules that an AI can execute and that can be verified, and push for them to actually be used on the front line.</li></ul></div>
+<div class="card rvl"><h2>Limits of the project</h2><ul><li>I could define and test the workflow. Changes to production data and access permissions required client IT.</li><li>Faster replies do not establish higher conversion or revenue. Shipping delays and quality disputes also remain outside this workflow.</li></ul></div>
 </div></section>
 
+<section id="resources" class="sec"><div class="w"><div class="eb">09 · Downloads</div><h2 class="h">Project documents</h2><p class="lede">Reconstructed for this portfolio. Open either file offline and print to PDF.</p><div class="docs-row"><button class="download" type="button" data-doc="0"><small>01 &nbsp; / &nbsp; HTML ↓</small><b>Product requirements</b><span>Users, workflow, acceptance criteria and responsibilities.</span></button><button class="download" type="button" data-doc="1"><small>02 &nbsp; / &nbsp; HTML ↓</small><b>Evaluation report</b><span>Ten scenarios, the threshold check and limits of the evidence.</span></button></div></div></section>
 <footer class="f"><div class="w">An anonymized team project at Alibaba. The interactive demo recreates the workflow with fictional customer data and illustrative scoring weights. Project outcomes are estimates based on records and recollection.</div></footer>
 
 <script>
@@ -1014,8 +1071,8 @@ var LEXTRA=[
  {id:"s2",src:"xls",sender:"Tom Becker",co:"Becker Kabel GmbH",cc:"Germany",time:"Logged by hand",text:"To follow up: asked price for LX-D38-6P, quantity not confirmed yet."}
 ];
 var LT={
- ctx:"You are the salesperson. It is 8 a.m. and this list has just arrived in DingTalk. You used to scan five windows one by one; now you start from one list. AI only gathers, triages and drafts. You send the quotes.",
- title:"Today’s to-answer list",push:"Pushed to DingTalk at 8 a.m. every day",health:"Connector health check",allok:"All connected",bad:"1 disconnected",on:"OK",off:"Authorization expired",
+ ctx:"You are the salesperson. It is 8 a.m. and this list has just arrived in DingTalk. You used to scan five windows one by one; now you start from one list. Routine requests can receive templates. You review and send every quote.",
+ title:"Today’s sales queue",push:"Pushed to DingTalk at 8 a.m. every day",health:"Connector health check",allok:"All connected",bad:"1 disconnected",on:"OK",off:"Authorization expired",
  sim:"Simulate WhatsApp authorization expiring",fix:"Reauthorize and reconnect",
  dingT:"DingTalk alert @admin",dingB:"WhatsApp Business authorization has expired. New messages are not reaching the list. Please reauthorize soon.",
  why:"Why it exists: WhatsApp authorization once expired and nobody noticed for two days. I then added a daily check that alerts the admin when a connector drops. Reauthorizing is done by the platform team with client IT.",
@@ -1024,7 +1081,7 @@ var LT={
  open:"Open in %",auto:"AI handled % L1/L2 messages, nothing for you to do (open to see)",
  rule:"L4 and low-confidence inquiries are judged by a person. Tick an item when it is handled and the record syncs back to Xiaoman CRM.",
  crm:"Xiaoman CRM · follow-up log",crm0:"No records yet. Tick an item in the list and it will appear here.",handled:"Handled",sent:"Quote sent by sales",manual:"Answered by a person",
- octx:"The list is only a way in. At first we wanted sales to reply in a new interface, and they didn’t want to give up the mailbox they knew. They accepted it once each item opened the original interface.",
+ octx:"The queue opens each message in its original channel so reps can reply from the inbox they already use.",
  back:"Back to the list",see:"See why AI chose this level",mock:"Original interface (illustration, not a screenshot)",reply:"Reply",replyMail:"Reply from Gmail",
  drafted:"AI drafted this quote. Edit it as you like.",blank:"AI did not draft a quote here. You write the reply.",ph:"Write your reply here",
  send:"Confirm and send",sendm:"Send my reply",demo:" (demo)",next:"Go back and tick the item, and it will sync to Xiaoman CRM."
@@ -1091,6 +1148,9 @@ function render(){
 document.addEventListener("click",function(e){
   var t=e.target.closest?e.target.closest("[data-act]"):null;if(!t)return;
   var a=t.getAttribute("data-act"),v=t.getAttribute("data-v");
+  if(a==="startRisk"){
+    e.preventDefault(); S.tab="wb";S.cur=7;S.anim=true;S.filter="all";render();toWin();return;
+  }
   if(a==="startOEM"||a==="startList"){e.preventDefault();S.tab=a==="startOEM"?"story":"list";S.story=0;L.open=null;if(S.tab==="story")S.sid=STORIES.findIndex(function(x){return x.id===10});render();toWin();return}
   if(a==="tab"){S.tab=v;if(v==="wb")S.anim=true;if(v==="list")L.open=null;if(v==="story")S.story=0;render();toWin()}
   else if(a==="pick"){S.cur=parseInt(v,10);S.anim=true;renderWB()}
@@ -1105,7 +1165,7 @@ document.addEventListener("click",function(e){
   else if(a==="sprev"){S.story--;renderStory()}
   else if(a==="sagain"){S.story=0;renderStory();toWin()}
   else if(a==="sid"){S.sid=parseInt(v,10);S.story=0;renderStory()}
-  else if(a==="gowb5"){S.cur=STORIES[S.sid].id;S.anim=true;S.tab="wb";render();toWin()}
+  else if(a==="gowb5"){S.filter="all";S.cur=STORIES[S.sid].id;S.anim=true;S.tab="wb";render();toWin()}
 });
 document.addEventListener("input",function(e){
   var id=e.target.getAttribute&&e.target.getAttribute("data-in");if(!id)return;
@@ -1180,6 +1240,57 @@ squares();timeline();heroFill();reveal();
   },{passive:true});
 })();
 
+
+</script>
+<script>
+(function(){
+  "use strict";
+  const zh = document.documentElement.lang.startsWith("zh");
+  const views = ["impact", "decision", "case"];
+  const choose = view => {
+    if (!views.includes(view)) view = "impact";
+    document.querySelectorAll("[data-view]").forEach(item => item.hidden = item.dataset.view !== view);
+    const other = document.querySelector(".lang");
+    other.href = other.getAttribute("href").split("?")[0] + "?view=" + view;
+  };
+  choose(new URLSearchParams(location.search).get("view"));
+  // Insert the approved video URL here when a captioned walkthrough is ready.
+  const walkthroughURL = "";
+  if (walkthroughURL) {
+    const link = document.getElementById("walkthrough");
+    link.href = walkthroughURL;
+    link.hidden = false;
+  }
+  const reports = ["<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Product requirements · Inquiry Triage</title><style>\n  body{margin:0 auto;background:#080b18;color:#e9edff;max-width:760px;padding:5vw;font:16px/1.6 system-ui,sans-serif}h1{font:normal 38px Georgia,serif;margin:20px 0}h2{font-size:18px;margin:22px 0 4px;color:#8be5e9}p{margin:0 0 8px}li{margin-bottom:4px}header,footer{border-top:1px solid #808da8;padding-top:14px;font:13px/1.5 monospace;color:#b1c4df}footer{margin-top:24px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:5px;border-bottom:1px solid #8495ad60}@page{size:A4;margin:17mm}@media print{body{padding:0;background:white;font:10pt/1.4 system-ui;color:#122041}header,footer,h2{color:#184e61}h2{font-size:12pt;margin:12px 0 4px}h1{font-size:22pt;margin:10px 0}table{font-size:9pt}td,th{padding:3px}}</style>\n  <header>INQUIRY TRIAGE &nbsp; / &nbsp; 01 &nbsp; · &nbsp; Portfolio reconstruction</header><h1>Product requirements</h1><h2>Who needs this?</h2><p>Six export sales reps check five sources each morning. The owner wants every buyer answered quickly. Reps need reliable inventory and price information before committing to a quote.</p><h2>What I designed</h2><p>A single DingTalk queue links back to each original inbox. Sort by request type and urgency. Reserve templates for routine questions. The salesperson always reviews the price and sends the quote.</p><h2>Acceptance criteria</h2><ul><li>Filter spam without replying. For a catalog-only request, issue a template with no price.</li><li>For L3/L4, skip drafting below 0.75. At or above that threshold, produce a reviewable draft. Never send a quote automatically.</li><li>Show an alert when WhatsApp authorization expires. Keep the other channels available.</li><li>After a rep marks the inquiry complete, show its follow-up entry in the CRM log.</li></ul><h2>Ownership</h2><p>I mapped the process, co-designed routing with the sales lead, wrote prompts and checked failures. Client IT owned data access. Data colleagues mapped fields. Sales labeled examples and customer success supported rollout.</p><h2>How to assess the rollout</h2><p>Track time to first reply for L3/L4, Alibaba.com inquiries unanswered after 48 hours, and errors found in weekly samples. Changes in response time alone cannot establish sales lift.</p>\n  <footer>Anonymized Alibaba team project · Illustrative rules and fictional examples · Prepared for this portfolio.</footer></html>", "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Evaluation report · Inquiry Triage</title><style>\n  body{margin:0 auto;background:#080b18;color:#e9edff;max-width:760px;padding:5vw;font:16px/1.6 system-ui,sans-serif}h1{font:normal 38px Georgia,serif;margin:20px 0}h2{font-size:18px;margin:22px 0 4px;color:#8be5e9}p{margin:0 0 8px}li{margin-bottom:4px}header,footer{border-top:1px solid #808da8;padding-top:14px;font:13px/1.5 monospace;color:#b1c4df}footer{margin-top:24px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:5px;border-bottom:1px solid #8495ad60}@page{size:A4;margin:17mm}@media print{body{padding:0;background:white;font:10pt/1.4 system-ui;color:#122041}header,footer,h2{color:#184e61}h2{font-size:12pt;margin:12px 0 4px}h1{font-size:22pt;margin:10px 0}table{font-size:9pt}td,th{padding:3px}}</style>\n  <header>INQUIRY TRIAGE &nbsp; / &nbsp; 02 &nbsp; · &nbsp; Portfolio reconstruction</header><h1>Evaluation report</h1><h2>Method</h2><p>Run the default rules on the ten built-in examples in each language. Compare the level and action with the table below. Both versions matched all ten expected pairs. This checks implementation consistency on a fixed set, not model accuracy on unseen inquiries.</p><table><thead><tr><th>Inquiry</th><th>Level</th><th>Expected action</th></tr></thead><tbody><tr><td>01 · Spam</td><td>L1</td><td>Filter</td></tr><tr><td>02 · Greeting only</td><td>L1</td><td>Filter</td></tr><tr><td>03 · Catalog</td><td>L2</td><td>Template</td></tr><tr><td>04 · Standard quote</td><td>L3</td><td>Review draft</td></tr><tr><td>05 · Price negotiation</td><td>L3</td><td>Review draft</td></tr><tr><td>06 · Missing quantity</td><td>L3</td><td>Manual reply</td></tr><tr><td>07 · Large custom order</td><td>L4</td><td>Manual reply</td></tr><tr><td>08 · Repeat order</td><td>L3</td><td>Review draft</td></tr><tr><td>09 · Multiple SKUs</td><td>L4</td><td>Review draft</td></tr><tr><td>10 · OEM catalog</td><td>L2</td><td>Template</td></tr></tbody></table><h2>Boundary check</h2><p>With a controlled L3/L4 score of 0.74, skip the draft. At exactly 0.75, allow a draft for review. Neither route sends a quote.</p><h2>What to test next</h2><p>Use a separate, labeled sample of previously unseen requests. Include both catalog-only and genuine OEM quote requests. Track missed quotes separately from unnecessary handoffs.</p><h2>Business measures</h2><p>The reported 11 h to 2.5 h change is a before-and-after observation on L3/L4. Source logs are unavailable here. Review customer complaints separately from the 50 quotes sampled weekly to avoid double counting.</p>\n  <footer>Anonymized Alibaba team project · Illustrative rules and fictional examples · Prepared for this portfolio.</footer></html>"];
+  document.querySelectorAll("[data-doc]").forEach(button => {
+    button.addEventListener("click", () => {
+      const idx = Number(button.dataset.doc);
+      const a = document.createElement("a");
+      a.download = "Inquiry-Triage-" + ["Requirements","Evaluation"][idx] + (zh ? "-ZH" : "-EN") + ".html";
+      a.href = URL.createObjectURL(new Blob([reports[idx]], {type:"text/html;charset=utf-8"}));
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    });
+  });
+  const expected = [[1, "filter"], [1, "filter"], [2, "auto"], [3, "draft"], [3, "draft"], [3, "human"], [4, "human"], [3, "draft"], [4, "draft"], [2, "auto"]];
+  const action = {"filter": "Filter", "auto": "Template", "draft": "Review draft", "human": "Manual reply"};
+  const names = ["Spam", "Greeting only", "Catalog", "Standard quote", "Price negotiation", "Missing quantity", "Large custom order", "Repeat order", "Multiple SKUs", "OEM catalog"];
+  document.getElementById("rerun").addEventListener("click", function(){
+    let passed = 0;
+    const rows = expected.map(([level,route],i)=>{
+      const item = CASES0.find(c=>c.id===i+1);
+      const result = run(item,DEF);
+      const ok = result.a.level === level && result.route === route;
+      if(ok) passed++;
+      return "<tr><td>"+names[i]+"</td><td>L"+level+" · "+action[route]+"</td><td>L"+result.a.level+" · "+action[result.route]+"</td><td>"+(ok?(zh?"通过":"Pass"):(zh?"需检查":"Check"))+"</td></tr>";
+    });
+    const heads=zh?["询盘","预期","实际","结果"]:["Example","Expected","Actual","Result"];
+    document.getElementById("test-status").textContent=passed+" / "+expected.length+(zh?" 与预期一致。此结果只适用于内置样例。":" matched the expected routes on this fixed set.");
+    document.getElementById("test-table").innerHTML='<table class="t"><thead><tr><th>'+heads.join("</th><th>")+"</th></tr></thead><tbody>"+rows.join("")+"</tbody></table>";
+  });
+})();
 
 </script>
 </body>
