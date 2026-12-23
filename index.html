@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inquiry Triage Demo · English version</title>
+<title>AI inquiry triage for export sales | Alibaba case study</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -557,6 +557,7 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
 .tg{border-radius:12px}
 @media (max-width:760px){.lg{display:none}}
 .ev{font-family:var(--mono);font-size:11.5px;color:var(--muted)}@media (max-width:760px){.ev{display:none}}
+.hero2 .role{max-width:68ch;margin:16px auto;line-height:1.65}.hero2 h2{max-width:62ch;margin-inline:auto;text-wrap:pretty}.cta a:focus-visible{outline:3px solid #5ee7ff;outline-offset:4px}#pwin{scroll-margin-top:76px}@media(max-width:540px){.hero2 h1{font-size:34px}.cta a{padding:10px 12px}.hero2 .role{font-size:14px}}
 </style>
 </head>
 <body>
@@ -566,17 +567,17 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
 
 <section id="top" class="hero2"><div class="glow o"></div><div class="glow b"></div><div class="w">
  <div class="eb hu">Case study · AI inquiry triage</div>
- <h1 class="hu" style="--hd:.1s">The client’s boss said: let AI send quotes automatically<br><span>I said: we can’t do that</span></h1>
- <h2 class="hu" style="--hd:.2s"><span style="display:inline-block">So I changed it: AI triages, looks up the data and drafts;</span> <span style="display:inline-block">and the one who clicks “Send” is always a person</span></h2>
- <p class="role hu" style="--hd:.28s">Team project · I owned requirements, rule and prompt design, test-set validation and bad-case iteration</p>
- <div class="cta hu" style="--hd:.34s"><a class="p" href="#product">Try the product</a><a href="#results">Jump to results</a></div>
+ <h1 class="hu" style="--hd:.1s">AI drafts the quote.<br><span>Sales decides what to send.</span></h1>
+ <h2 class="hu" style="--hd:.2s">The client wanted to automate every reply. After shadowing six export sales reps, I redesigned the workflow so routine requests could be answered automatically while every quote stayed with sales.</h2>
+ <p class="role hu" style="--hd:.28s">Alibaba · Team project<br>I defined requirements, designed routing rules with the sales lead, wrote prompts and tested fixes on labeled inquiries.</p>
+ <div class="cta hu" style="--hd:.34s"><a class="p" href="#product" data-act="startList">Try the sales workflow</a><a href="#product" data-act="startOEM">Explore an OEM misclassification</a><a href="#results">See results</a></div><p class="role">Interactive reconstruction with fictional data and illustrative rules. No live messages are sent.</p>
  <div class="pipe hu" style="--hd:.4s">
-  <p class="say">Triage is only the middle step. The full pipeline gathers inquiries from several channels into one list, triages them, drafts quotes, and leaves sending to sales.</p>
+  <p class="say">From five sources to one daily queue</p>
   <ol>
-   <li style="--k:#5ee7ff"><b>Gather channels</b><span>Inquiries from Alibaba.com, Gmail, WhatsApp, trade-show cards and Excel go into one “to answer today” list, pushed to DingTalk at 8 a.m.</span></li>
-   <li style="--k:#b794ff"><b>L1–L4 triage</b><span>L1 is filtered, L2 gets a template reply; L3/L4 get a confidence score, and below 0.75 goes to a human</span></li>
-   <li style="--k:#ffb454"><b>L3/L4 quote draft</b><span>AI checks live stock and past deal prices, then writes the draft</span></li>
-   <li style="--k:#11ff99"><b>A person sends</b><span>Sales checks, edits and sends; the record syncs back to Xiaoman CRM</span></li>
+   <li style="--k:#5ee7ff"><b>Collect inquiries</b><span>Inquiries from Alibaba.com, Gmail, WhatsApp, trade-show cards and Excel go into one “to answer today” list, pushed to DingTalk at 8 a.m.</span></li>
+   <li style="--k:#b794ff"><b>Triage</b><span>Filter L1 spam. Send a template for L2 requests. Score L3 and L4 inquiries.</span></li>
+   <li style="--k:#ffb454"><b>Draft or escalate</b><span>Below 0.75, skip the draft. Otherwise, check stock and past prices before drafting.</span></li>
+   <li style="--k:#11ff99"><b>Review and send</b><span>Sales checks, edits and sends; the record syncs back to Xiaoman CRM</span></li>
   </ol>
   <div class="keep"><div><b>Daily connector check:</b> WhatsApp authorization once expired and nobody noticed for two days. I then added a daily health check that alerts the admin in DingTalk when a connector drops.</div><div><b>The list is only a way in:</b> sales didn’t want to switch interfaces, so I changed the list to open the original mailbox, where they reply as before.</div></div>
  </div>
@@ -601,55 +602,55 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
   </div></div>
  </div>
  <div class="hstats hu" style="--hd:.6s">
-  <div><div class="l">Quote error rate</div><div class="n"><s>12%</s> → <b>~5%</b></div></div>
+  <div><div class="l">Unanswered after 48h · Alibaba.com / day</div><div class="n"><s>3–5</s> → <b>0–1</b></div></div>
   <div><div class="l">L3/L4 first response · needs a human</div><div class="n"><s>11h</s> → <b>2.5h</b></div></div>
   <div><div class="l">Quote draft acceptance · steady state</div><div class="n"><b>79%</b></div></div>
  </div>
- <p class="hint">Demo data is fictional; the process comes from a real project, anonymized. The numbers above are results from that project, and how they are calculated is explained in the Results section below. The three panels above show one demo inquiry run through the same rules as the product below. They are not screenshots.</p>
+ <p class="hint">Reported outcomes come from the original project, reconstructed from records and recollection. The demo uses fictional inquiries and does not measure these outcomes.</p>
 </div></section>
 
 <section id="problem" class="sec"><div class="w two">
  <div class="rvl"><div class="eb">01 · Problem</div>
-  <h2 class="h">Out of 200 inquiries, only about 30 can actually close</h2>
+  <h2 class="h">About 30 of 200 daily inquiries needed a sales rep</h2>
   <ul class="obs">
    <li><b>01</b><span>What frustrates sales isn’t replying slowly. It’s that high-value inquiries get buried: finding them means digging through all 200 by hand.</span></li>
-   <li><b>02</b><span>The quote error rate was around 12%: reps had no live stock or past deal prices at hand, so they often quoted by gut feel.</span></li>
+   <li><b>02</b><span>Reps lacked quick access to current inventory and past prices, increasing the risk of quoting the wrong price.</span></li>
    <li><b>03</b><span>Reps worried that AI would quote wildly, and that “we’d be the ones left holding the bag.”</span></li>
   </ul>
   <blockquote class="pq">“The boss wants to use AI to save headcount, but we’re afraid it will quote wrong, upset a customer, and we’ll be left holding the bag.”<cite>A sales rep told me this privately. I was shadowing their team and watched the whole inquiry process end to end, which is how I found all this out.</cite></blockquote></div>
- <div class="rvl"><div class="sq" id="sq" role="img" aria-label="About 30 of 200 inquiries are high-value"></div><p class="hint">Each square is one inquiry. The bright ones are the L3/L4 inquiries that can actually close, about 15%. Positions are illustrative.</p></div>
+ <div class="rvl"><div class="sq" id="sq" role="img" aria-label="About 30 of 200 inquiries are high-value"></div><p class="hint">Each square represents an inquiry. Highlighted squares show L3 and L4 inquiries (about 15% of the total).</p></div>
 </div></section>
 
 <section id="decision" class="sec dark"><div class="w">
- <div class="rvl"><div class="eb">02 · Decision</div><h2 class="h">I didn’t do what the client’s boss asked</h2>
+ <div class="rvl"><div class="eb">02 · Decision</div><h2 class="h">Which replies need a human decision?</h2>
  <p class="lede">The request: about 200 inquiries a day, too many to answer. Let AI reply to all of them and send quotes directly, with no human involved.</p></div>
  <div class="dgrid rvl">
   <div class="dcard no"><h3>Original request</h3><div class="flow"><span class="fb">Inquiry</span><span class="ar">→</span><span class="fb">AI</span><span class="ar">→</span><span class="fb">Quote sent automatically</span></div></div>
   <div class="dcard yes"><h3>Redesigned approach</h3>
-   <div class="flow"><span class="fb">Inquiry</span><span class="ar">→</span><span class="fb ac">AI triage</span><span class="ar">→</span><span class="fb">L1/L2: AI replies directly</span></div>
+   <div class="flow"><span class="fb">Inquiry</span><span class="ar">→</span><span class="fb ac">AI triage</span><span class="ar">→</span><span class="fb">L1 · Filter spam</span><span class="fb">L2 · Auto-reply with a template</span></div>
    <div class="flow"><span class="fb ac">L3/L4</span><span class="ar">→</span><span class="fb">Check live stock and deal prices</span><span class="ar">→</span><span class="fb wn">Confidence &lt; 0.75: route to human</span></div>
    <div class="flow"><span class="fb">Confidence ≥ 0.75</span><span class="ar">→</span><span class="fb ac">AI drafts</span><span class="ar">→</span><span class="fb ok">Sales confirms and sends</span></div></div>
  </div>
- <div class="rvl"><p class="quote2">A 12% error rate handed to AI only gets amplified. <span>One customer complaint can cost more than a year of labor.</span></p>
+ <div class="rvl"><p class="quote2">A catalog request can be answered with a standard reply. <span>A price commits the business.</span></p>
  <div class="gchips"><span>Confidence below 0.75 always goes to a human</span><span>Sensitive phrases like “original OEM” are banned</span><span>Every quote must check live stock</span></div>
- <p class="small">Where 0.75 comes from: I backtested the past 6 months of deals, and below 0.75 the error rate rose from about 8% to over 15%, so that became the line for handing off to a human. There is another reason: an AI that isn’t connected to live data will quote wrong, and reps will resist and under-use it, which makes the whole project pointless.</p></div>
+ <p class="small">I backtested six months of deals. Below 0.75, the observed error rate rose from about 8% to over 15%. We used that threshold to decide whether to draft a quote. A salesperson still reviewed every quote.</p></div>
 </div></section>
 
 <section id="rules" class="sec"><div class="w">
  <div class="rvl"><div class="eb">03 · Triage rules</div><h2 class="h">Four levels, decided by signals</h2>
- <p class="lede">I defined the levels together with the client’s head of sales, and kept refining them from bad cases after launch. The word lists below are illustrative.</p></div>
+ <p class="lede">I defined the levels together with the client’s head of sales, and kept refining them from misclassifications after launch. The word lists below are illustrative.</p></div>
  <div class="card rvl"><div class="tw"><table class="t"><tr><th>Level</th><th>What it is</th><th>How to tell</th><th>What happens</th></tr>
   <tr><td><span class="badge L1">L1</span></td><td>Junk / invalid: ads, phishing, pure spam</td><td>Hits a blacklist word (crypto, investment, lottery, etc.), or the whole message has no product terms</td><td>Filtered out; never enters the rest of the flow</td></tr>
   <tr><td><span class="badge L2">L2</span></td><td>Simple inquiry: asks for a catalog, about the company, or for samples</td><td>Has a product category term but no model number or quantity; OEM used only as a qualifier, or a catalog-only request, also counts</td><td>AI replies with a template</td></tr>
-  <tr><td><span class="badge L3">L3</span></td><td>Clear quote request: model number, quantity, destination</td><td>Hits the model, quantity and destination fields; a repeat customer’s model number can be filled in from customer memory</td><td>AI drafts, sales confirms and sends</td></tr>
-  <tr><td><span class="badge L4">L4</span></td><td>Complex / high-risk: large orders, private label or customization, multiple SKUs, price comparison</td><td>Hits any escalation keyword, or quantity exceeds the threshold</td><td>AI drafts, sales reviews before sending</td></tr></table></div></div>
+  <tr><td><span class="badge L3">L3</span></td><td>Clear quote request: model number, quantity, destination</td><td>Hits the model, quantity and destination fields; a repeat customer’s model number can be filled in from customer memory</td><td>Below 0.75, route to sales without a draft. Otherwise, draft for sales approval.</td></tr>
+  <tr><td><span class="badge L4">L4</span></td><td>Complex / high-risk: large orders, private label or customization, multiple SKUs, price comparison</td><td>Hits any escalation keyword, or quantity exceeds the threshold</td><td>Below 0.75, route to sales without a draft. Otherwise, draft for sales approval.</td></tr></table></div></div>
  <div class="sig rvl">
   <div class="a"><h4>Hard escalation signals</h4><div class="sb">Any hit: at least L3</div><code>OEM</code><code>part number</code><code>SKU</code><code>pcs</code><code>MOQ</code><code>FOB</code><code>CIF</code></div>
   <div class="b"><h4>Strong escalation signals</h4><div class="sb">Any hit: straight to L4</div><code>our logo</code><code>OEM service</code><code>10000+ large order</code><code>competitor name</code><code>better price</code></div>
   <div class="c"><h4>Soft signals</h4><div class="sb">No escalation, only adjusts the score</div><code>we are a … company</code><code>repeat order</code><code>urgent / ASAP</code></div>
   <div class="d"><h4>De-escalation signals</h4><div class="sb">Pleasantries, only wants materials</div><code>thanks</code><code>regards</code><code>take care</code><code>how r u</code><code>catalog</code><code>brochure</code></div>
  </div>
- <p class="hint rvl" style="max-width:80ch;margin:0 0 22px">Three rules were added after launch, all from bad cases. ① OEM on its own is only a qualifier: it escalates to L3 only when it appears together with intent words such as a model number, quantity or price request, and OEM plus a catalog request alone drops back to L2. ② When a customer says something like “same as last time”, check the customer memory field first, recognize the repeat customer and pull the model and price from the last deal. ③ Multiple SKUs together with private labeling escalate to L4, and the quote is split by SKU.</p>
+ <p class="hint rvl" style="max-width:80ch;margin:0 0 22px">Three rules were added after launch, all from misclassifications. ① OEM on its own is only a qualifier: it escalates to L3 only when it appears together with intent words such as a model number, quantity or price request, and OEM plus a catalog request alone drops back to L2. ② When a customer says something like “same as last time”, check the customer memory field first, recognize the repeat customer and pull the model and price from the last deal. ③ Multiple SKUs together with private labeling escalate to L4, and the quote is split by SKU.</p>
  <div class="rvl"><h3 style="font-size:16px;margin:0 0 12px">A few typical inquiries: the ones it got wrong, and the one it got right</h3>
  <div class="bc">
   <div class="card"><div class="res"><span class="badge L2">AI said L2</span><span style="color:var(--muted)">→</span><span class="badge L3">Should be L3</span></div><p class="msg">bro send me best price for 3000 pcs xxx for xx, FOB xx. best price please. Inshallah</p><p style="margin:0;font-size:14px">The customer gave a quantity and a trade term and asked for the lowest price twice in a row. That is haggling. The team later realized that “Inshallah” is not a refusal but a polite expression, so the rule was changed to L3.</p></div>
@@ -662,9 +663,9 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
 
 <section id="product" class="sec"><div class="w">
  <div class="rvl"><div class="eb">04 · Product</div><h2 class="h">Here is what I built</h2>
- <p class="lede">Everything below is clickable: start from the morning list, see how each inquiry is triaged in the workbench, tune the rules like I did, then watch how a misjudged inquiry got fixed.</p></div>
+ <p class="lede">Open a message in the daily queue, review the draft or handoff, then change a rule to see how the decision changes. The error analysis tab walks through four real routing problems using fictional examples.</p></div>
  <div class="win rvl" id="pwin"><div class="wbar"><div class="dots3"><i></i><i></i><i></i></div>
-  <div class="nav" role="group" aria-label="Product pages"><button data-act="tab" data-v="list" aria-pressed="true">Daily list</button><button data-act="tab" data-v="wb" aria-pressed="false">Sales workbench</button><button data-act="tab" data-v="rules" aria-pressed="false">Rule settings</button><button data-act="tab" data-v="story" aria-pressed="false">Misjudged inquiry</button></div>
+  <div class="nav" role="group" aria-label="Product pages"><button data-act="tab" data-v="list" aria-pressed="true">Daily list</button><button data-act="tab" data-v="wb" aria-pressed="false">Sales workbench</button><button data-act="tab" data-v="rules" aria-pressed="false">Rule settings</button><button data-act="tab" data-v="story" aria-pressed="false">Error analysis</button></div>
   <span class="wt">Demo · fictional data · rules and weights are illustrative</span></div>
   <div id="view"></div></div>
 </div></section>
@@ -677,16 +678,16 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
   <div class="card"><div class="no2">02</div><h2>Weekly spot checks</h2><p style="margin:0;font-size:14.5px">Each week I sample 50 L3/L4 quotes that went out and check price, model number and lead time line by line. One wrong item counts as one error.</p></div>
   <div class="card"><div class="no2">03</div><h2>Complaint attribution</h2><p style="margin:0;font-size:14.5px">Customer replies such as “wrong price”, “wrong model”, “wrong lead time” and requests to cancel or change the order are all traced back to the specific quote.</p></div>
  </div>
- <div class="card rvl loop"><h2>How the quote error rate is calculated</h2><div class="flow"><span class="fb">Errors found in internal spot checks</span><span class="ar">+</span><span class="fb">Errors attributed from customer disputes</span><span class="ar">÷</span><span class="fb ac">Total quotes sent in the same period</span></div>
+ <div class="card rvl loop"><h2>How I checked quote quality</h2><p>Spot checks covered 50 quotes a week. Customer complaints provided a separate way to identify missed issues. Combining those counts would not establish an error rate for all quotes.</p>
  <h2 style="margin-top:18px">After feedback comes in</h2><div class="flow"><span class="fb">Check logs and the test set to see if it’s a widespread problem</span><span class="ar">→</span><span class="fb">Change the prompt / rules / templates / data</span><span class="ar">→</span><span class="fb">Backtest to confirm nothing new broke</span><span class="ar">→</span><span class="fb ok">Gradual rollout</span></div>
  <p class="hint">Anything that needs code changes or scheduling goes through requirements review.</p></div>
 </div></section>
 
 <section id="results" class="sec"><div class="w">
- <div class="rvl"><div class="eb">06 · Results</div><h2 class="h">After launch, the numbers moved like this</h2><p class="lede">Next to each number is how it was calculated.</p></div>
+ <div class="rvl"><div class="eb">06 · Results</div><h2 class="h">What changed after rollout</h2><p class="lede">Figures are based on project records and recollection. Each comparison uses the period shown below.</p></div>
  <div class="nums rvl">
-  <div class="nm"><div class="lb">Quote error rate</div><div class="big2"><s>12%</s> → <b>~5%</b></div><div class="def">Each week I sample 50 L3/L4 quotes that were sent and check price, model number and lead time, then add errors attributed from customer disputes: error count ÷ total quotes sent. Before launch, the same method was applied retroactively to 3 months. “~5%” is a management metric recalculated on that method, not a precise figure the system outputs automatically.</div></div>
-  <div class="nm"><div class="lb">L3/L4 first response (needs a human reply)</div><div class="big2"><s>11 hours</s> → <b>2.5 hours</b></div><div class="def">Before launch, sales had to dig out the inquiry, look up data and write the email. After launch, AI drafts and sales confirms and sends. Based on each channel’s timestamps (first reply time minus arrival time), 1 month before and 1 month after. L1/L2 are handled automatically by AI in 2–5 minutes, tracked separately and not included in this number.</div></div>
+  <div class="nm"><div class="lb">Weekly quality review</div><div class="big2"><b>50</b></div><div class="def">Sent L3/L4 quotes reviewed each week for price, model and lead time. This is the sample size.</div></div>
+  <div class="nm"><div class="lb">L3/L4 first response (needs a human reply)</div><div class="big2"><s>11 hours</s> → <b>2.5 hours</b></div><div class="def">Before launch, sales had to dig out the inquiry, look up data and write the email. After launch, AI drafts and sales confirms and sends. Based on each channel’s timestamps (first reply time minus arrival time), 1 month before and 1 month after. Filtered spam and automated template replies are excluded.</div></div>
   <div class="nm"><div class="lb">Alibaba.com inquiries unanswered after 48h</div><div class="big2"><s>3–5 / day</s> → <b>0–1 / day</b></div><div class="def">Taken from Alibaba.com back-office records of inquiries with no reply after 48 hours. Remeasured for 4 consecutive weeks after launch.</div></div>
   <div class="nm"><div class="lb">Quote draft acceptance rate</div><div class="big2"><b>79%</b></div><div class="def">Steady-state figure. A draft counts as accepted when sales send it with only light edits (price change &lt; 5%, text change &lt; 20%).</div></div>
   <div class="nm"><div class="lb">List adoption rate</div><div class="big2"><b>68%</b></div><div class="def">Tracked for 4 consecutive weeks at steady state: replies handled through the list ÷ all replies, including those that bypassed it. The target was above 70%, so it fell slightly short, mainly because veteran reps kept their own follow-up habits.</div></div>
@@ -703,13 +704,13 @@ input[type=range]:active{filter:drop-shadow(0 0 6px rgba(140,170,255,.8))}
 <section id="scope" class="sec"><div class="w">
  <div class="rvl"><div class="eb">08 · Role and boundaries</div><h2 class="h">A team project: what I did, and what others did</h2></div>
  <div class="sc2 rvl">
-  <div class="card"><h2>What I owned</h2><ul><li>Shadowed the team, clarified the needs and wrote the requirements doc</li><li>Designed the triage rules and prompts</li><li>Validated and backtested with the golden set and test set</li><li>Dug up bad cases and drove iteration</li></ul></div>
+  <div class="card"><h2>What I owned</h2><ul><li>Shadowed the team, clarified the needs and wrote the requirements doc</li><li>Designed the triage rules and prompts</li><li>Validated and backtested with the golden set and test set</li><li>Dug up misclassifications and drove iteration</li></ul></div>
   <div class="card"><h2>What teammates owned</h2><ul><li>Client IT: building tables, entering data, granting access</li><li>Data colleagues: field mapping</li><li>Customer success: post-launch operations</li><li>Client sales: labeling inquiry levels</li></ul></div>
  </div>
  <div class="card rvl"><h2>Still unresolved</h2><ul class="bgl"><li>Complaints can’t be brought down to zero: about 20% of inquiries are still routed from AI to humans, and humans make mistakes too. Complaints with non-quote causes, such as logistics or quality, are out of the AI’s reach.</li><li>I had no permission to change the client’s production systems. What I did was translate business needs into rules that an AI can execute and that can be verified, and push for them to actually be used on the front line.</li></ul></div>
 </div></section>
 
-<footer class="f"><div class="w">Demo version: all data on this page is fictional, and the rules and weights are illustrative. It is not a screenshot of a real system and contains no client information. The Problem, Decision, Validation, Results, Iteration and Role sections describe how the real project went, anonymized, with numbers compiled from my records and memory.</div></footer>
+<footer class="f"><div class="w">An anonymized team project at Alibaba. The interactive demo recreates the workflow with fictional customer data and illustrative scoring weights. Project outcomes are estimates based on records and recollection.</div></footer>
 
 <script>
 
@@ -871,7 +872,7 @@ function timeline(){
    ["“A customer wanted three SKUs plus their logo on the packaging. It was judged a plain L3 and only one SKU got quoted.”","Multiple SKUs plus private label escalate to L4, with the quote split by SKU and reviewed by sales before sending.","Caught the bad case, changed the triage rule, adjusted the draft format, and ran regression",""],
    ["“A customer asked ‘Do you supply OEM parts…? Just starting my business, can you send catalog first?’ It was judged L3 because of the word OEM, but they only wanted a catalog.”","OEM is a qualifier, not an intent word. It only escalates when it appears with intent words such as a model number, quantity or price request. OEM plus catalog alone drops back to L2 and gets the catalog template.","Caught the bad case, separated qualifier words from intent words, changed the rule, and reran the test set to confirm real OEM price requests weren’t downgraded too",""]
   ];
-  document.getElementById("tl").innerHTML='<div class="tl">'+it.map(function(r){return '<div class="tli"><div class="q">'+r[0]+'</div><p class="ac2"><span class="arw">→</span> '+r[1]+'</p><div class="who"><span class="tg me">Me: '+r[2]+'</span>'+(r[3]?'<span class="tg ot">'+r[3]+'</span>':'')+'</div></div>'}).join("")+'</div><p class="hint">The last three can be walked through step by step on the “Misjudged inquiry” page in the product. For the haggling inquiry related to the fourth one, see the Inshallah example on the same page.</p>';
+  document.getElementById("tl").innerHTML='<div class="tl">'+it.map(function(r){return '<div class="tli"><div class="q">'+r[0]+'</div><p class="ac2"><span class="arw">→</span> '+r[1]+'</p><div class="who"><span class="tg me">Me: '+r[2]+'</span>'+(r[3]?'<span class="tg ot">'+r[3]+'</span>':'')+'</div></div>'}).join("")+'</div><p class="hint">The last three can be walked through step by step on the “Error analysis” page in the product. For the haggling inquiry related to the fourth one, see the Inshallah example on the same page.</p>';
 }
 function reveal(){
   var els=document.querySelectorAll(".rvl"),i;
@@ -951,7 +952,7 @@ function renderRulesOut(){
   var fl=Object.keys(S.flag).map(function(id){var x=rows.filter(function(r){return String(r.c.id)===id})[0];if(!x)return "";var ok=x.n.a.level===S.flag[id];
     return '<tr><td>'+id+'</td><td>'+esc(x.c.tag)+'</td><td>L'+S.flag[id]+'</td><td>L'+x.n.a.level+'</td><td style="color:var(--'+(ok?'good':'bad')+')">'+(ok?'Fixed':'Still wrong')+'</td></tr>'}).join("");
   document.getElementById("rout").innerHTML=
-  '<div class="card"><h2>Your flagged bad cases</h2>'+(fl?'<div class="tw"><table class="t"><tr><th>#</th><th>Type</th><th>Expected</th><th>Current</th><th>Status</th></tr>'+fl+'</table></div>':'<p class="hint" style="margin:0">Nothing flagged yet. Pick an inquiry in the workbench and click “Flag as bad case”.</p>')+'</div>'+
+  '<div class="card"><h2>Your flagged misclassifications</h2>'+(fl?'<div class="tw"><table class="t"><tr><th>#</th><th>Type</th><th>Expected</th><th>Current</th><th>Status</th></tr>'+fl+'</table></div>':'<p class="hint" style="margin:0">Nothing flagged yet. Pick an inquiry in the workbench and click “Flag as bad case”.</p>')+'</div>'+
   '<div class="card"><h2>Regression check: compared with the default rules <span class="rt'+(changed?' human':'')+'">'+changed+' changed</span></h2><div class="tw"><table class="t"><tr><th>#</th><th>Type</th><th>Default rules</th><th>Current rules</th><th></th></tr>'+tb+'</table></div><p class="hint">The biggest fear when changing rules is “fix one, break a few”, so after every adjustment I check whether other inquiries were affected.</p></div>'+
   '<div class="card"><h2>Routing under the current rules (calculated from the '+tot+' sample inquiries above)</h2><div class="bars">'+bars+'</div><p class="hint">Sales has to handle '+(cnt.draft+cnt.human)+' of '+tot+' personally. This is computed from the sample data only and does not represent real business proportions.</p></div>';
 }
@@ -1090,6 +1091,7 @@ function render(){
 document.addEventListener("click",function(e){
   var t=e.target.closest?e.target.closest("[data-act]"):null;if(!t)return;
   var a=t.getAttribute("data-act"),v=t.getAttribute("data-v");
+  if(a==="startOEM"||a==="startList"){e.preventDefault();S.tab=a==="startOEM"?"story":"list";S.story=0;L.open=null;if(S.tab==="story")S.sid=STORIES.findIndex(function(x){return x.id===10});render();toWin();return}
   if(a==="tab"){S.tab=v;if(v==="wb")S.anim=true;if(v==="list")L.open=null;if(v==="story")S.story=0;render();toWin()}
   else if(a==="pick"){S.cur=parseInt(v,10);S.anim=true;renderWB()}
   else if(a==="filter"){S.filter=v;renderWB()}
