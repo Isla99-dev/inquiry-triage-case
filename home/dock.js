@@ -34,7 +34,7 @@ addEventListener('pointerdown',()=>{keyboard=false});
 cue.onclick=ignite;
 function paint(){
   const i=sel,p=P[i],ok=done.has(i),n=[1,2].map(d=>(i+d)%3).find(j=>!opened.has(j));
-  const h=p.q.replace('约 200 封','约\u00a0200\u00a0封');
+  const h=p.q.replace('，','，<br>').replace('约 200 封','约\u00a0200\u00a0封');
   bill.style.setProperty('--c',p.c);
   bill.classList.toggle('ok',ok);
   const text=ok?`<p>${p.d}</p>${facts(p)}`:
