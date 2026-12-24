@@ -1,12 +1,46 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>关于我的扭蛋机</title><meta name="description" content="一台三维扭蛋机，按一下按钮扭出一枚胶囊，里面是一件关于 Isla 的小事实，共五枚，可以集齐。">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="base.css?v=5"><style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="base.css?v=5"><style>
 body{background:radial-gradient(circle at 50% 42%,#ffd3dc,#f79fb4 75%);color:#4a0f22;--ink:#4a0f22}#c{position:fixed;inset:0;width:100%;height:100%}h1,h2,.coin{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-weight:400}
 header{position:fixed;left:44px;top:34px;width:min(420px,33vw);pointer-events:none}h1{font-size:clamp(34px,4.4vw,64px);line-height:1.15}header p{font-size:16.5px;margin-top:12px}
 .coins{position:fixed;left:44px;bottom:42px;width:380px}.coins p{font-weight:700;margin-bottom:14px}.coins div{display:flex;gap:16px}.coin{width:104px;height:104px;border-radius:50%;font-size:25px;color:#fff;background:radial-gradient(circle at 35% 28%,#fff8,transparent 45%),var(--c);box-shadow:inset 0 0 0 7px #ffffff55,inset 0 0 0 9px #0002,0 8px 0 var(--d),0 18px 22px #7a1c3866;transition:.2s}.coin:hover{translate:0 -6px;rotate:-6deg}.coin:active{translate:0 6px}.coin[disabled]{filter:saturate(.4);translate:0 4px}
 .info{position:fixed;right:44px;top:50%;translate:0 -50%;width:min(350px,38vw);background:#fff;border-radius:34px;padding:28px 30px;box-shadow:0 12px 0 #d9728d,0 30px 50px #8c23434d;transition:.45s cubic-bezier(.2,1.5,.4,1)}.info.off{opacity:0;scale:.6;pointer-events:none}.info h2{font-size:31px;line-height:1.2;color:var(--c)}.info p{margin:8px 0 16px}.info .num{color:#2a0b16}.info .go{background:var(--c);color:#fff;border-radius:40px;padding:12px 22px;margin-top:18px}
 @media(max-width:600px){header{left:18px;top:16px;width:auto;right:18px}header p{font-size:14.5px;margin-top:4px}.coins{left:0;right:0;bottom:16px;width:auto;text-align:center}.coins p{font-size:14px;margin-bottom:8px}.coins div{justify-content:center}.coin{width:74px;height:74px;font-size:20px}.info{left:16px;width:auto;right:16px;top:auto;bottom:138px;translate:none;padding:16px 20px;border-radius:24px}.info h2{font-size:24px}.info p{font-size:14px;margin:2px 0 8px}.info .num{font-size:25px}.info .go{margin-top:10px;padding:9px 18px}}
 #tw{font-family:inherit;font-weight:900;font-size:24px;color:#fff;background:#e8322f;border-radius:60px;padding:16px 44px;box-shadow:0 8px 0 #9c1715,0 20px 30px #7a1c3855;transition:.15s}#tw:hover{translate:0 -3px}#tw:active,#tw[disabled]{translate:0 7px;box-shadow:0 1px 0 #9c1715}#tw[disabled]{background:#c9595a}
-#co{display:flex;gap:9px;list-style:none;padding:0;margin-top:26px}#co li{width:36px;height:36px;border-radius:50%;border:3px dashed #4a0f2255}#co li.on{border:0;background:radial-gradient(circle at 34% 24%,#fff,#fff0 28%),linear-gradient(#fff9 0 46%,var(--c) 46%);animation:p .5s cubic-bezier(.2,1.8,.4,1)}@keyframes p{0%{scale:0}}.info p{margin-bottom:0;font-size:17px}@media(max-width:600px){#tw{font-size:20px;padding:12px 36px}#co{justify-content:center;margin-top:16px}#co li{width:28px;height:28px}header{top:62px!important}.info{bottom:150px!important}}</style></head><body><canvas id="c"></canvas><header><h1>扭一下，<br>掉出一个我</h1><p>五枚胶囊，五件关于 Isla 的真事。</p></header><div class="coins"><button id="tw">扭一下</button><ol id="co" aria-label="已收集"></ol></div><section class="info off" id="inf" aria-live="polite"></section><script src="three.min.js"></script><script src="kit.js?v=5"></script><script>
+#co{display:flex;gap:9px;list-style:none;padding:0;margin-top:26px}#co li{width:36px;height:36px;border-radius:50%;border:3px dashed #4a0f2255}#co li.on{border:0;background:radial-gradient(circle at 34% 24%,#fff,#fff0 28%),linear-gradient(#fff9 0 46%,var(--c) 46%);animation:p .5s cubic-bezier(.2,1.8,.4,1)}@keyframes p{0%{scale:0}}.info p{margin-bottom:0;font-size:17px}@media(max-width:600px){#tw{font-size:20px;padding:12px 36px}#co{justify-content:center;margin-top:16px}#co li{width:28px;height:28px}header{top:62px!important}.info{bottom:150px!important}}
+.simple #c{background:transparent url("stills/machine.webp") center / contain no-repeat;cursor:pointer}
+.info{max-height:calc(100% - 148px);overflow:auto}
+@media(max-width:600px){
+ .info{max-height:calc(100% - 232px);overflow:auto}
+ #tw{min-height:44px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ header{top:18px!important;left:18px;width:30%}
+ h1{font-size:26px}
+ header p{font-size:13px}
+ .coins{bottom:15px;left:18px;width:auto}
+ #co{gap:5px;margin-top:12px}
+ #co li{width:22px;height:22px}
+ #tw{font-size:18px;padding:9px 25px}
+ .info{left:auto;top:56%;right:14px;bottom:auto!important;translate:0 -50%;width:34%;padding:12px 15px;max-height:calc(100% - 104px);border-radius:18px}
+ .info h2{font-size:19px}
+ .info p{font-size:14px}
+}
+</style></head><body><canvas id="c"></canvas><header><h1>扭一下，<br>掉出一个我</h1><p>五枚胶囊，五件关于 Isla 的真事。</p></header><div class="coins"><button id="tw">扭一下</button><ol id="co" aria-label="已收集"></ol></div><section class="info off" id="inf" aria-live="polite"></section><script src="three.min.js"></script><script src="kit.js?v=5"></script><script>
+
+const c=document.getElementById('c'),co=document.getElementById('co'),tw=document.getElementById('tw'),inf=document.getElementById('inf');
+const A=[{k:"会四种语言",d:"中文、英文、日文、韩文。",c:"#e8322f"},{k:"教育学出身",d:"UCL 教育学硕士。本科在南安普顿大学读教育心理学，一等学位毕业。",c:"#6a4be0"},{k:"陪约 30 名学生写过文书",d:"做留学文书大约三年半，把别人的经历写清楚，是我的老本行。",c:"#1b5fd9"},{k:"把 AI Agent 装进外贸团队",d:"在阿里巴巴国际站做解决方案顾问，为海外销售团队部署 AI Agent。",c:"#e0660d"},{k:"边写脚本，边用 AI",d:"用 Python 清洗过客户的旧报价资料，写的时候有 Cursor 帮忙，最后自己改。",c:"#1f9d86"}];
+const got=new Set();const reveal=i=>{const p=A[i];got.add(i);co.innerHTML=A.map((a,j)=>`<li class="${got.has(j)?"on":""}" style="--c:${a.c}"></li>`).join("");inf.style.setProperty("--c",p.c);inf.innerHTML=`<h2>${p.k}</h2><p>${p.d}</p>`+(got.size===5?"<p><b>五枚集齐，现在你比较了解我了。</b></p>":"");inf.classList.remove("off");tw.textContent=got.size===5?"再扭一次":"再扭一个"};
+co.innerHTML=A.map(()=>"<li></li>").join("");
+function simple(){
+  document.body.classList.add('simple');
+  tw.disabled=false;
+  let i=0;
+  c.onclick=tw.onclick=()=>reveal(i++%A.length);
+}
+c.addEventListener('webglcontextlost',simple);
+if(RM||!c.getContext('webgl2',{antialias:true,alpha:true})){
+  simple();
+}else try{
 const S=stage(c,{fov:28,exp:.95});S.sun(-6,12,9,2.4,0xfff1e6,8);S.sc.add(new T.HemisphereLight(0xffffff,0xffb3c4,.5));
 const fl=new T.Mesh(new T.PlaneGeometry(60,40),new T.ShadowMaterial({color:0x7a1c38,opacity:.3}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;S.sc.add(fl);
 const M=new T.Group();S.sc.add(M);const rd=mat("#e8322f",{roughness:.22,clearcoat:1}),cm=mat("#fff4df",{roughness:.35,clearcoat:.5}),ch=mat("#dfe5ec",{metalness:1,roughness:.16}),bk=mat("#1c0f14",{roughness:.8});
@@ -33,7 +67,7 @@ const FO=[()=>{const g=new T.Group();[["你好","#e8322f",-.52,.42,.1],["Hello",
 ()=>{const g=new T.Group();[-.16,.02,.16].forEach((a,i)=>{const p=mesh(rbox(1.15,1.5,.03,.05,.01),mat(["#ffe0a8","#ffd3dc","#fffaf0"][i],{roughness:.8}),a*.9,0,i*.07-.1);p.rotation.z=-a;g.add(p);if(i===2){const l=new T.Mesh(new T.PlaneGeometry(1,1.3),new T.MeshBasicMaterial({transparent:true,map:tex(300,390,x=>{x.fillStyle="#4a0f22";x.fillRect(30,34,130,20);x.fillStyle="#4a0f2266";for(let j=0;j<8;j++)x.fillRect(30,86+j*34,j%3===2?150:238,9)})}));l.position.z=.02;p.add(l)}});const n=new T.Group();n.add(mesh(new T.CylinderGeometry(.075,.075,1.1,24),mat("#1b5fd9",{roughness:.2,clearcoat:1})),mesh(new T.CylinderGeometry(.08,.08,.08,24),mat("#ffc21f",{metalness:1,roughness:.2}),0,-.55,0));const c=mesh(new T.ConeGeometry(.07,.26,20),mat("#dfe5ec",{metalness:1,roughness:.2}),0,-.7,0);c.rotation.z=Math.PI;n.add(c);n.position.set(.5,-.05,.32);n.rotation.z=-.6;g.add(n);return g},
 ()=>{const g=new T.Group(),m=mat("#ff7a1c",{roughness:.35,clearcoat:.6});g.add(mesh(rbox(2,1,.9,.05,.03),m));for(let i=0;i<13;i++)g.add(mesh(new T.BoxGeometry(.06,.82,.05),m,-.85+i*.142,0,.46));const t=txt("AI AGENT",1.5,.4,"#fff","900 104px 'Noto Sans SC'");t.position.z=.5;g.add(t);g.rotation.x=.2;const q=new T.Group();q.add(g);return q},
 ()=>{const g=new T.Group(),s=mat("#dfe5ec",{metalness:.9,roughness:.25});const b=mesh(rbox(1.9,1.2,.08,.1,.03),s,0,-.5,.45);b.rotation.x=-Math.PI/2;const k=mesh(rbox(1.6,.6,.03,.05,.01),mat("#2a2348"),0,-.455,.32);k.rotation.x=-Math.PI/2;const l=new T.Group();l.position.set(0,-.46,-.12);l.rotation.x=-.22;l.add(mesh(rbox(1.9,1.25,.07,.1,.03),s,0,.62,0));const c=new T.Mesh(new T.PlaneGeometry(1.74,1.09),new T.MeshBasicMaterial({toneMapped:false,map:tex(700,440,(x,w,h)=>{x.fillStyle="#17122f";x.fillRect(0,0,w,h);x.font="700 40px monospace";[["def clean(rows):","#ffc21f"],["  # 去重、补字段","#8fd6b4"],["  return tidy(rows)","#fff"]].forEach((a,i)=>{x.fillStyle=a[1];x.fillText(a[0],50,110+i*86)});x.fillStyle="#ff6d8a";x.fillRect(50,330,26,48)})}));c.position.set(0,.62,.042);l.add(c);g.add(b,k,l);g.rotation.x=.12;const q=new T.Group();q.add(g);return q}];
-const A=[{k:"会四种语言",d:"中文、英文、日文、韩文。",c:"#e8322f"},{k:"教育学出身",d:"UCL 教育学硕士。本科在南安普顿大学读教育心理学，一等学位毕业。",c:"#6a4be0"},{k:"陪约 30 名学生写过文书",d:"做留学文书大约三年半，把别人的经历写清楚，是我的老本行。",c:"#1b5fd9"},{k:"把 AI Agent 装进外贸团队",d:"在阿里巴巴国际站做解决方案顾问，为海外销售团队部署 AI Agent。",c:"#e0660d"},{k:"边写脚本，边用 AI",d:"用 Python 清洗过客户的旧报价资料，写的时候有 Cursor 帮忙，最后自己改。",c:"#1f9d86"}];
+
 const big=A.map((p,i)=>{const g=cap(p.c,.36),o=FO[i]();g.add(o);g.visible=false;S.sc.add(g);return{g,o}}),coin=mesh(new T.CylinderGeometry(.3,.3,.06,40),mat("#ffc61a",{metalness:1,roughness:.25}));coin.visible=false;S.sc.add(coin);
 let run=null,cur=-1;const Q=(t,a,b)=>clamp((t-a)/(b-a),0,1);
 S.fit=(w,h)=>{const m=w<600;S.m=m;S.z=m?23.5:17.2*Math.max(1,1.25/(w/h));S.cy=m?4.1:3.4;M.position.x=0};
@@ -45,8 +79,9 @@ S.upd=(dt,t)=>{S.cam.position.set(S.mx*.9,S.cy+1.3-S.my*.4,S.z);S.cam.lookAt(0,S
   const e=Q(u,3.1,3.65);g.userData.a.position.y=op*.75;g.userData.a.rotation.z=op*-.5;g.userData.b.position.y=-op*.5;b.o.scale.setScalar(.36*(e>0?lerp(.45,1,op):.4));b.o.position.y=.03+Math.sin(t*1.5)*.02*e;b.o.rotation.y=Math.sin(t*.9)*.5*e;
   if(u>3.3&&cur!==run.i){cur=run.i;reveal(cur)}if(u>3.7)tw.disabled=false}
  phys(Math.min(dt,.033),shake)};
-const got=new Set();const reveal=i=>{const p=A[i];got.add(i);co.innerHTML=A.map((a,j)=>`<li class="${got.has(j)?"on":""}" style="--c:${a.c}"></li>`).join("");inf.style.setProperty("--c",p.c);inf.innerHTML=`<h2>${p.k}</h2><p>${p.d}</p>`+(got.size===5?"<p><b>五枚集齐，现在你比较了解我了。</b></p>":"");inf.classList.remove("off");tw.textContent=got.size===5?"再扭一次":"再扭一个"};
+
 const play=i=>{big.forEach(b=>b.g.visible=false);cur=-1;inf.classList.add("off");run={i,t:RM?3:0};tw.disabled=true};const next=()=>{if(!run||run.t>3.7)play(run?(run.i+1)%5:0)};tw.onclick=next;
-co.innerHTML=A.map(()=>"<li></li>").join("");c.onclick=e=>{kn.userData.i=9;if(S.pick(e,[kn])!==null)next()};
-fonts("400 40px 'ZCOOL KuaiLe'","900 40px 'Noto Sans SC'","700 40px 'Noto Sans SC'").then(()=>{for(let i=0;i<150;i++)phys(1/40,0);S.run()});
+c.onclick=e=>{kn.userData.i=9;if(S.pick(e,[kn])!==null)next()};
+fonts("400 40px 'ZCOOL KuaiLe'","900 40px 'Noto Sans SC'","700 40px 'Noto Sans SC'").then(()=>{for(let i=0;i<150;i++)phys(1/40,0);S.run()}).catch(simple);
+}catch(error){simple()}
 </script></body></html>
