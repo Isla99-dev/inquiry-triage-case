@@ -174,3 +174,28 @@ a,button,#still{touch-action:manipulation}
 @supports not (translate:0 0){
   body:not(.portrait) #bill{transform:translateY(-50%)}
 }
+
+/* 中英切换，固定在右上角；扭蛋机入口让到它左边 */
+#lang{
+  position:fixed;right:32px;top:40px;z-index:1;display:flex;align-items:center;gap:2px;padding:4px;
+  border-radius:30px;background:#071528b3;border:1.5px solid #ffffff59;color:#fff;
+  font-size:15px;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;transition:background .2s,translate .2s;
+}
+#lang b,#lang span{padding:11px 13px;border-radius:24px}
+#lang b{background:#fff3dc;color:#3b1216}
+#lang:hover{background:#071528;translate:0 -2px}
+body:not(.portrait) #egg{right:182px}
+@media(max-width:1100px){#lang{top:27px;right:24px}body:not(.portrait) #egg{right:168px}}
+@media(max-width:900px),(max-height:590px){#lang{top:15px;right:14px;font-size:13px}#lang b,#lang span{padding:10px}body:not(.portrait) #egg{right:128px}}
+@media(max-height:470px) and (orientation:landscape){#lang{top:9px}#lang b,#lang span{padding:8px 9px}}
+.portrait #lang{top:14px;right:14px;font-size:14px}
+.portrait #lang b{display:none}
+.portrait #lang span{padding:12px 11px}
+.portrait #egg{right:76px}
+@media(max-height:760px){.portrait #lang{top:9px;right:10px}.portrait #lang span{padding:10px}.portrait #egg{right:68px}}
+/* 英文比中文长，标签字号收一点 */
+:lang(en) #tg button{font-size:clamp(13px,min(1.12vw,1.9vh),17px)}
+:lang(en) #bill h2{font-size:clamp(22px,2.2vw,32px)}
+:lang(en) .was b{font-size:clamp(32px,3vw,44px)}
+.portrait header{text-shadow:0 0 4px #04101f,0 1px 14px #04101f}
+@media(max-height:470px) and (orientation:landscape){.in #lang{opacity:0;visibility:hidden}}

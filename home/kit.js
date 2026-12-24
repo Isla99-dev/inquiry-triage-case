@@ -1,6 +1,11 @@
 /* 三个 demo 共用的内容和立体物件 */
 const B="https://isla99-dev.github.io/inquiry-triage-case/";
-const P=[
+/* 页面语言：index.html 是英文，zh.html 是中文，me.html 看 ?lang=zh */
+const EN=document.documentElement.lang==="en";
+const P=EN?[
+ {k:["TRI","AGE"],s:"Triage",n:"Inquiry Triage Assistant",q:"~200 inquiries a day. Which one first?",d:"AI sorts and drafts. Anything it isn’t sure about goes to a sales rep.",a:"11 h",b:"2.5 h",l:"Average first reply for inquiries that need a rep",u:B,c:"#6a4be0",c2:"#17122f"},
+ {k:["QUO","TES"],s:"Quotes",n:"Quote History Assistant",q:"What did we quote for this last time?",d:"About 2,000 old files, and even a new rep can find the original.",a:"30 min",b:"2 min",l:"For a new rep to look up one past quote",u:B+"quote-history/",c:"#1b5fd9",c2:"#0d3a96"},
+ {k:["REP","ORT"],s:"Report",n:"Monday Briefing",q:"When does the boss see last week’s numbers?",d:"Every Monday at 7 a.m., three lines land on the boss’s phone.",a:"3 h",b:"20 min",l:"To build and check the weekly report",u:B+"weekly-briefing/",c:"#e8503b",c2:"#a82a17"}]:[
  {k:"询盘",n:"询盘分级助手",q:"每天约 200 封询盘，先回哪一封？",d:"AI 先分级、起草，拿不准的交给销售。",a:"11 小时",b:"2.5 小时",l:"需人工回复的询盘 · 平均首响",u:B+"zh.html",c:"#6a4be0",c2:"#17122f"},
  {k:"报价",n:"报价历史助手",q:"这个型号，上次报多少钱？",d:"约 2,000 份旧资料，新人也能查到原件。",a:"30 分钟",b:"2 分钟",l:"新人查一次历史报价",u:B+"quote-history/zh.html",c:"#1b5fd9",c2:"#0d3a96"},
  {k:"简报",n:"周一经营简报",q:"上周的生意，老板几点能看到？",d:"每周一早 7 点，三行结论送到老板手机。",a:"3 小时",b:"20 分钟",l:"运营每周制表与核对",u:B+"weekly-briefing/zh.html",c:"#e8503b",c2:"#a82a17"}];
@@ -35,7 +40,7 @@ function stage(cv,{fov=32,exp=1,alpha=true,ortho=0}={}){
   return S}
 
 /* 1 询盘：四张分级卡，L3 抬起来等人处理 */
-function mkCards(){const g=new T.Group(),C=[["L1","#8e9bb8","谢谢，请发目录"],["L2","#59b7c9","最小起订量多少？"],["L3","#7c5cff","5,000 件怎么报价？"],["L4","#ff9d4d","样品有质量问题"]];
+function mkCards(){const g=new T.Group(),C=[["L1","#8e9bb8",EN?"Catalogue, please":"谢谢，请发目录"],["L2","#59b7c9",EN?"What's your MOQ?":"最小起订量多少？"],["L3","#7c5cff",EN?"Price for 5,000?":"5,000 件怎么报价？"],["L4","#ff9d4d",EN?"Faulty samples":"样品有质量问题"]];
   C.forEach(([l,c,t],i)=>{const o=new T.Group(),body=mesh(rbox(1.9,1.16,.12,.16,.045),mat(c,{roughness:.18,clearcoat:1,clearcoatRoughness:.08,metalness:.1}));o.add(body);
     const f=mesh(new T.PlaneGeometry(1.74,1),new T.MeshBasicMaterial({transparent:true,toneMapped:false,map:tex(870,500,(x,w,h)=>{x.fillStyle="#fff";x.font="900 118px 'Noto Sans SC','Arial'";x.fillText(l,46,140);x.font="700 74px 'Noto Sans SC','PingFang SC',sans-serif";x.fillText(t,46,278);x.fillStyle="#ffffff88";x.beginPath();x.roundRect(46,340,560,22,11);x.roundRect(46,390,380,22,11);x.fill();x.fillStyle="#fff";x.beginPath();x.arc(790,96,26,0,7);x.fill()})}),0,0,.064);f.castShadow=f.receiveShadow=false;o.add(f);
     o.position.set((i-1.5)*.16,(i===2?.42:0)+(1.5-i)*-.02,(i-1.5)*-.34+(i===2?.05:0));if(i<2)o.position.z=(1-i)*.36+.42-(0);o.position.z=[-.62,-.3,.42,.06][i];o.position.x=[-.34,.24,-.04,.36][i];o.position.y=[.34,.2,.02,.1][i];o.rotation.z=[.1,-.07,-.03,-.13][i];g.add(o);if(i===2)g.userData.hero=o});
@@ -60,4 +65,7 @@ const blob=(w,h,a=.4)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBa
 /* 结果数字、链接 */
 const facts=p=>`<div class="num"><s>${p.a}</s><i>→</i><b>${p.b}</b></div><small class="nl">${p.l}</small>`;
 const open=i=>{const a=document.createElement("a");a.href=P[i].u;a.target="_blank";a.rel="noopener";document.body.append(a);a.click();a.remove()};
-const fonts=(...f)=>Promise.race([Promise.all(f.map(x=>document.fonts.load(x,"询盘报价简报老板上次多少钱件怎么样品有质量问题谢谢请发目录最小起订量IslaL1234567890你好扭蛋机的外贸人三个早上一本关于怎么帮忙立体书第章先回哪封询这型号老板几点看到生意翻开下页→读完整案例约份旧资料新"))),new Promise(r=>setTimeout(r,2500))]).then(()=>REDO.splice(0).forEach(f=>f())).catch(()=>{});
+/* 先等字体样式表到位再画贴图；慢网 2.5 秒先用备用字体开场，字体到了再补画 */
+const sheet=()=>new Promise(r=>{const l=document.querySelector('link[rel=stylesheet][href*="fonts.googleapis"]');if(!l||l.media!=="print")r();else l.addEventListener("load",()=>setTimeout(r))});
+const redo=()=>REDO.forEach(f=>f());
+const fonts=(...f)=>{let late=false;const got=sheet().then(()=>Promise.all(f.map(x=>document.fonts.load(x,EN?"Isla TRIAGE QUOTES REPORT 0123?":"询盘报价简报老板上次多少钱件怎么样品有质量问题谢谢请发目录最小起订量IslaL1234567890你好扭蛋机的外贸人三个早上一本关于怎么帮忙立体书第章先回哪封询这型号老板几点看到生意翻开下页→读完整案例约份旧资料新"))));got.then(()=>{if(late)redo()}).catch(()=>{});return Promise.race([got,new Promise(r=>setTimeout(()=>{late=true;r()},2500))]).then(redo).catch(()=>{})};
