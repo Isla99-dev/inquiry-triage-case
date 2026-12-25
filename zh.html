@@ -608,7 +608,7 @@ html{scroll-padding-top:0}
 #resources .docs-row{align-items:stretch}
 .top .w{justify-content:space-between}.anc{margin:auto}
 .top .tag{margin-left:0}header.top .lang{font-size:13px}
-.sec{padding-block:68px}#results .nums{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sec{padding-block:68px}#results .nums{grid-template-columns:repeat(3,minmax(0,1fr))}@media(min-width:761px){#results .nums.q4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 a:focus-visible{outline:2px solid #5ee7ff;outline-offset:4px}
 @media(max-width:960px){#top .intro{gap:26px;grid-template-columns:1fr 1fr}.rail{grid-template-columns:1fr 1fr}.rail li:nth-child(3):before{display:none}.top .anc{margin:0;gap:0}.top .w{gap:12px}#results .nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){#top .intro,.rail,#map .keep,#results .nums{grid-template-columns:minmax(0,1fr)}.w{padding:0 19px}#top h1{font-size:clamp(34px,10vw,50px)}:lang(zh) #top h1{font-size:clamp(26px,7.6vw,39px)}.rail li+li:before,.rail li:nth-child(3):before{display:block;content:'↓';left:auto;right:0;top:-28px}.rail{gap:30px}.top .anc{display:none}.docs-row{flex-direction:column}.sec,#map{padding-block:42px}.glass .datum{font-size:40px}.glass .stamp{letter-spacing:.03em}.mini-nav{gap:14px}.byline{font-size:11px}.pathway{padding:0 14px}#top .intro{padding:30px 0 24px}#top .intro p{font-size:15px}#top .cta a{font-size:13px;padding:10px 12px}.top .w{gap:4px}.brand{font-size:14px}.hero2 .intro .claim{font-size:13.5px}.rail p{margin-block:6px}}
@@ -743,6 +743,8 @@ html[lang^="zh"] #top .intro h1{max-width:none}
 <section id="results" class="sec"><div class="w">
 <div class="rvl"><div class="eb">06 · 结果</div><h2 class="h">上线后发生了什么变化</h2><p class="lede">业务数字依据项目记录和回忆估算。下方测试仅检验演示规则对虚构消息的处理。</p></div>
  <div class="nums rvl"><div class="nm"><div class="lb">L3/L4 平均首响</div><div class="big2"><s>11 h</s> → <b>2.5 h</b></div><div class="def">按渠道时间戳计算收到询盘到首次回复的平均间隔，上线前后各一个月，剔除过滤消息和模板回复。</div></div><div class="nm"><div class="lb">48 小时未回复</div><div class="big2"><s>3–5</s> → <b>0–1</b></div><div class="def">仅统计阿里国际站每天超过 48 小时未回复的询盘数，上线后连续观察 4 周。</div></div><div class="nm"><div class="lb">每周抽检</div><div class="big2"><b>50</b></div><div class="def">每周抽查 50 份已发出的 L3 和 L4 报价，核对型号、价格与交期。50 是样本数，另行复核客诉。</div></div></div>
+ <div class="rvl" style="margin-top:36px"><h3 style="font-size:20px;margin:0 0 6px">上线效果：报价质量与使用情况</h3><p class="hint" style="margin:0 0 16px">出错率和客诉是两个指标：前者看发出的报价里有多少出错，后者看客户每月投诉几起。</p></div>
+ <div class="nums q4 rvl"><div class="nm"><div class="lb">报价出错率</div><div class="big2"><s>约 12%</s> → <b>约 5%</b></div><div class="def">每周抽检 50 条已发出的 L3/L4 报价，核对价格、型号、交期，再结合客户争议归因。上线前按同口径回溯。这是估算的管理指标，不是全部报价的精确错误率。</div></div><div class="nm"><div class="lb">报价相关客诉</div><div class="big2"><s>约 10 起</s> → <b>约 6 起</b></div><div class="def">每月起数。上线前 3 个月平均，对比上线后第 2–3 个月平均，第 1 个月磨合期不算。</div></div><div class="nm"><div class="lb">报价草稿采纳率</div><div class="big2"><b>79%</b></div><div class="def">稳定期数值。采纳指销售只做小改就发出：价格变动 &lt; 5%，文本改动 &lt; 20%。</div></div><div class="nm"><div class="lb">清单采纳率</div><div class="big2"><b>68%</b></div><div class="def">稳定期连续 4 周埋点实测：通过清单处理的条数 ÷ 总回复条数。目标是 70% 以上，还差一点。</div></div></div>
 <div class="pathway" style="padding-block:20px;margin-top:24px"><h3>运行回归检查</h3>
  <p>用默认规则重新处理 10 条虚构询盘，同时对比等级和处理动作，不影响你在规则设置中做的调整。</p>
  <button type="button" class="btn" id="rerun">运行 10 项检查</button>
