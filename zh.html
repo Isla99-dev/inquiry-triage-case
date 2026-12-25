@@ -47,7 +47,7 @@ button:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-v
 .L4{background:var(--warn-soft);color:var(--warn)}
 .rt{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .rt.draft{border-color:var(--good);color:var(--good)}
-.rt.human{border-color:var(--warn);color:var(--warn)}
+.rt.human,.rt.ref{border-color:var(--warn);color:var(--warn)}
 .rt.auto{border-color:var(--blue);color:var(--blue)}
 .rt.sent{background:var(--good-soft);border-color:var(--good);color:var(--good)}
 .urg{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--bad-soft);color:var(--bad)}
@@ -103,7 +103,7 @@ table.t tr.diff td{background:var(--warn-soft)}
 .hint{font-size:12.5px;color:var(--muted);margin:8px 0 0}
 .act{border-top:5px solid;border-radius:14px;padding:16px 18px;margin-bottom:12px;border-left:1px solid;border-right:1px solid;border-bottom:1px solid}
 .act.draft{background:var(--good-soft);border-color:var(--good)}
-.act.human{background:var(--warn-soft);border-color:var(--warn)}
+.act.human,.act.ref{background:var(--warn-soft);border-color:var(--warn)}
 .act.auto{background:var(--blue-soft);border-color:var(--blue)}
 .act.filter{background:var(--info-soft);border-color:var(--info)}
 .act h3{font-size:16px;margin-bottom:6px}
@@ -458,7 +458,7 @@ footer.f{padding:34px 0 64px;border-top:1px solid rgba(255,255,255,.06);font-siz
 .stp .s.on{background:#fcfdff;border-color:#fcfdff;color:#000}
 @keyframes lit{from{background:transparent;border-color:var(--line);color:var(--muted)}to{background:#fcfdff;border-color:#fcfdff;color:#000}}
 .act{border-top-width:2px;border-radius:12px}
-.act.draft{background:var(--good-soft)}.act.human{background:var(--warn-soft)}.act.auto{background:var(--blue-soft)}.act.filter{background:var(--info-soft)}
+.act.draft{background:var(--good-soft)}.act.human,.act.ref{background:var(--warn-soft)}.act.auto{background:var(--blue-soft)}.act.filter{background:var(--info-soft)}
 .inbox{border-radius:12px;background:var(--card)}
 .row[aria-current="true"]{background:var(--accent-soft);box-shadow:inset 2px 0 0 #fcfdff}
 .row:hover{background:var(--info-soft)}
@@ -645,7 +645,7 @@ html[lang^="zh"] #top .intro h1{max-width:none}
   <p class="claim"><strong>个人贡献 &nbsp;·&nbsp; </strong>我为 6 名外贸销售设计并验证分级规则。整个项目上线后，L3/L4 平均首响从 11 小时缩至 2.5 小时。</p>
   <div class="cta"><a class="p" href="#product" data-act="startOEM">重走修正过程 ↓</a><a href="#product" data-act="startList">打开销售清单</a></div></div>
   <aside class="glass"><div class="stamp">新客户来信</div><blockquote>“Do you supply OEM parts for connectors? Just starting my business, can you send catalog first?”</blockquote><div class="judge"><b>01</b><div>旧规则 · L3<small>看到 OEM 就升级询价，交给销售处理。</small></div></div><div class="judge"><b>02</b><div>新规则 · L2<small>客户想先看目录，发模板就能解决，不涉及报价。</small></div></div></aside></div><div class="footline"><span>匿名团队项目 · 演示数据为虚构 · 不会对外发送消息</span><div class="mini-nav"><a id="walkthrough" hidden>观看讲解</a><a href="#scope">项目分工</a><a href="#resources">项目文档 ↓</a></div></div></div></section>
-<section id="map" class="sec"><div class="w"><h2 class="h">一条询盘，谁在哪一步接手？</h2><ol class="rail"><li style="--tone:#83dff6"><b>01 / 汇聚</b><h3>五个来源，一张清单</h3><p>国际站、Gmail、WhatsApp、展会名片和表格汇入早上 8 点的钉钉清单。</p><small>数据同事 · 字段映射</small></li><li style="--tone:#caabff"><b>02 / 分级</b><h3>识别采购意图</h3><p>L1 过滤，L2 用模板回复。需要报价的 L3 和 L4 继续判断是否可以起草。</p><small>我与销售负责人 · 规则设计</small></li><li style="--tone:#ffcd8c"><b>03 / 核对</b><h3>起草或交给销售</h3><p>查询库存与成交记录。低于 0.75 不起草，达到阈值则生成报价草稿。</p><small>我编写提示词并验证，客户 IT 管理数据权限。</small></li><li style="--tone:#8ef9cf"><b>04 / 复核</b><h3>销售决定最终报价</h3><p>销售核对条款后发送报价，处理记录同步回小满 CRM。</p><small>销售 · 审核与反馈</small></li></ol><details class="pathway"><summary>展开一笔 12,000 件订单的处理过程和两次落地调整</summary><div class="hpan" style="--hd:.46s">
+<section id="map" class="sec"><div class="w"><h2 class="h">一条询盘，谁在哪一步接手？</h2><ol class="rail"><li style="--tone:#83dff6"><b>01 / 汇聚</b><h3>五个来源，一张清单</h3><p>国际站、Gmail、WhatsApp、展会名片和表格接到一处。新询盘几分钟内完成分级，早上 8 点汇总成钉钉清单。</p><small>数据同事 · 字段映射</small></li><li style="--tone:#caabff"><b>02 / 分级</b><h3>识别采购意图</h3><p>L1 过滤，L2 用模板回复。需要报价的 L3 和 L4 继续判断是否可以起草。</p><small>我与销售负责人 · 规则设计</small></li><li style="--tone:#ffcd8c"><b>03 / 核对</b><h3>起草或交给销售</h3><p>查询库存与成交记录。低于 0.75 不起草。L3 达标后生成报价草稿，L4 只出参考草稿并转人工。</p><small>我编写提示词并验证，客户 IT 管理数据权限。</small></li><li style="--tone:#8ef9cf"><b>04 / 复核</b><h3>由人决定最终报价</h3><p>L3 由销售核对后发送。L4 由资深销售或老板定价。处理记录同步回小满 CRM。</p><small>销售 · 审核与反馈</small></li></ol><details class="pathway"><summary>展开一笔 12,000 件订单的处理过程和两次落地调整</summary><div class="hpan" style="--hd:.46s">
   <div class="pn"><div class="ph"><i></i><i></i><i></i><span>route.json · 示意</span></div><div class="pb code" aria-label="一条询盘的分级输出">
    <div class="cl" style="--i:0">{</div>
    <div class="cl" style="--i:1">  <span class="k">"text"</span>: "<span class="o">our logo</span>, <span class="y">12000 pcs</span>…",</div>
@@ -655,7 +655,7 @@ html[lang^="zh"] #top .intro h1{max-width:none}
    <div class="cl" style="--i:5">  <span class="k">"send"</span>: "human_only"<span class="cur"></span></div>
    <div class="cl" style="--i:6">}</div></div></div>
   <div class="pn deep"><div class="ph">route →</div><div class="pb" style="display:flex;flex-direction:column;justify-content:center">
-   <div class="rs rbig"><span id="hf-cf2">0.69</span> &lt; <span id="hf-th2">0.75</span><br>转人工，销售把关</div>
+   <div class="rs rbig"><span id="hf-cf2">0.69</span> &lt; <span id="hf-th2">0.75</span><br>转人工，资深销售或老板把关</div>
    <div class="rs rsub">高风险询盘：要贴牌、数量 12000 pcs、还在比价。AI 不替人拍板，也不生成对外草稿。</div></div></div>
   <div class="pn"><div class="ph">agent · 处理这条询盘</div><div class="pb">
    <div class="ag" style="--d:0s"><div class="r"><span>读询盘</span><em>贴牌 + 大单 + 比价</em></div><div class="agt"><i style="left:0;width:16%;background:#dfa88f;--d:0s"></i></div></div>
@@ -685,11 +685,11 @@ html[lang^="zh"] #top .intro h1{max-width:none}
   <div class="dcard no"><h3>原需求</h3><div class="flow"><span class="fb">询盘</span><span class="ar">→</span><span class="fb">AI</span><span class="ar">→</span><span class="fb">自动发出报价</span></div></div>
   <div class="dcard yes"><h3>重新定义后的方案</h3>
    <div class="flow"><span class="fb">询盘</span><span class="ar">→</span><span class="fb ac">AI 分级</span><span class="ar">→</span><span class="fb">L1 · 过滤不回复</span><span class="fb">L2 · 自动回复模板</span></div>
-   <div class="flow"><span class="fb ac">L3/L4</span><span class="ar">→</span><span class="fb">查实时库存与成交价</span><span class="ar">→</span><span class="fb wn">置信度 &lt; 0.75 转人工</span></div>
-   <div class="flow"><span class="fb">置信度 ≥ 0.75</span><span class="ar">→</span><span class="fb ac">AI 起草</span><span class="ar">→</span><span class="fb ok">销售确认并发送</span></div></div>
+   <div class="flow"><span class="fb ac">L3/L4</span><span class="ar">→</span><span class="fb">查实时库存与成交价</span><span class="ar">→</span><span class="fb wn">L4 或置信度 &lt; 0.75：转人工</span></div>
+   <div class="flow"><span class="fb">L3 且置信度 ≥ 0.75</span><span class="ar">→</span><span class="fb ac">AI 起草</span><span class="ar">→</span><span class="fb ok">销售确认并发送</span></div></div>
  </div>
  <div class="rvl"><p class="quote2">索取目录可以用模板回复。<span>报出价格之前，销售需要确认库存、型号和交期。</span></p>
- <div class="gchips"><span>置信度低于 0.75 强制转人工</span><span>禁用 “original OEM” 等敏感词</span><span>所有报价必须查实时库存</span></div>
+ <div class="gchips"><span>L4 和置信度低于 0.75 的强制转人工</span><span>禁用 “original OEM” 等敏感词</span><span>所有报价必须查实时库存</span></div>
 <p class="small">演示默认以 0.75 为起草阈值。得分综合历史价格稳定性、产品资料完整度与订单信息，只用于决定是否起草，不能当作价格正确的概率。</p></div>
 </div></section>
 
@@ -700,14 +700,14 @@ html[lang^="zh"] #top .intro h1{max-width:none}
   <tr><td><span class="badge L1">L1</span></td><td>垃圾 / 无效：广告、钓鱼、纯 spam</td><td>命中黑名单词（crypto、investment、lottery 等），或全篇没有商品词</td><td>直接过滤，不进入后续流程</td></tr>
   <tr><td><span class="badge L2">L2</span></td><td>简单咨询：要目录、问公司、要样品</td><td>有商品大类词，但缺型号和数量；OEM 只是资格词、只要目录的也算</td><td>AI 用模板直接回</td></tr>
   <tr><td><span class="badge L3">L3</span></td><td>明确报价：有型号、数量、目的地</td><td>命中型号、数量、目的地字段；复购客户的型号可由客户记忆补全</td><td>低于 0.75 转人工，不起草。其余生成草稿，由销售审核后发送。</td></tr>
-  <tr><td><span class="badge L4">L4</span></td><td>复杂 / 高风险：大单、贴牌定制、多 SKU、比价</td><td>命中升级关键词任一，或数量超阈值</td><td>低于 0.75 转人工，不起草。其余生成草稿，由销售审核后发送。</td></tr></table></div></div>
+  <tr><td><span class="badge L4">L4</span></td><td>复杂 / 高风险：大单、贴牌定制、多 SKU、比价</td><td>命中升级关键词任一，或数量超阈值</td><td>一律转人工。达到 0.75 时，AI 出一份拆单草稿供参考，由资深销售或老板定价；低于 0.75 不起草。</td></tr></table></div></div>
  <div class="sig rvl">
   <div class="a"><h4>硬升级信号</h4><div class="sb">结合采购意图判断</div><code>OEM</code><code>part number</code><code>SKU</code><code>pcs</code><code>MOQ</code><code>FOB</code><code>CIF</code></div>
   <div class="b"><h4>强升级信号</h4><div class="sb">命中任一，直接 L4</div><code>our logo</code><code>OEM service</code><code>10000+ 大单</code><code>竞品名</code><code>better price</code></div>
   <div class="c"><h4>软信号</h4><div class="sb">影响优先级或得分</div><code>we are a … company</code><code>repeat order</code><code>urgent / ASAP</code></div>
   <div class="d"><h4>降级信号</h4><div class="sb">客套话、只要资料</div><code>thanks</code><code>regards</code><code>take care</code><code>how r u</code><code>catalog</code><code>brochure</code></div>
  </div>
- <p class="hint rvl" style="max-width:80ch;margin:0 0 22px">上线后补的三条规则，都来自 误判案例：① OEM 单独出现只算资格词，要和型号、数量、报价这类意图词一起出现才升 L3；只有 OEM 加 catalog，降回 L2。② 客户说“和上次一样”这类话，先查客户记忆字段，认出复购客户，直接拉上次成交的型号和价格。③ 多个 SKU 加贴牌一起出现，升 L4，按 SKU 拆单报价。</p>
+ <p class="hint rvl" style="max-width:80ch;margin:0 0 22px">上线后补的三条规则，都来自 误判案例：① OEM 单独出现只算资格词，要和型号、数量、报价这类意图词一起出现才升 L3；只有 OEM 加 catalog，降回 L2。② 客户说“和上次一样”这类话，先查客户记忆字段，认出复购客户，直接拉上次成交的型号和价格。③ 多个 SKU 加贴牌一起出现，升 L4。AI 按 SKU 出拆单草稿供参考，由资深销售或老板定价。</p>
  <div class="rvl"><h3 style="font-size:16px;margin:0 0 12px">几条典型的询盘：判错的，和判对的</h3>
  <div class="bc">
   <div class="card"><div class="res"><span class="badge L2">AI 判成 L2</span><span style="color:var(--muted)">→</span><span class="badge L3">应该是 L3</span></div><p class="msg">bro send me best price for 3000 pcs xxx for xx, FOB xx. best price please. Inshallah</p><p style="margin:0;font-size:14px">客户给了数量、贸易术语，还连续两次要最低价，是在砍价。团队后来发现 Inshallah 不是拒绝，而是一种礼貌表达，所以改成判 L3。</p></div>
@@ -802,7 +802,9 @@ var KW={
 };
 var DEST=["port klang","jebel ali","dubai","malaysia","vietnam","hamburg","los angeles","manila"];
 var LV={1:"垃圾 / 无效",2:"简单咨询",3:"明确报价",4:"复杂 / 高风险"};
-var RT={filter:"已过滤",auto:"自动回复",draft:"待销售确认",human:"转人工"};
+var RT={filter:"已过滤",auto:"自动回复",draft:"待销售确认",human:"转人工",ref:"转人工 · 附参考稿"};
+/* L4 达到阈值也只出参考草稿，仍算转人工 */
+function grp(r){return r==="ref"?"human":r}
 var S={anim:true,tab:"list",cur:4,filter:"all",cfg:Object.assign({},DEF),cases:CASES0.slice(),status:{},flag:{},edits:{},story:0,sid:0,nid:11};
 
 function ini(n){var w=String(n).replace(/[^A-Za-z\u4e00-\u9fa5 ]/g,"").trim().split(/\s+/);return ((w[0]||"?")[0]+(w[1]?w[1][0]:"")).toUpperCase()}
@@ -876,7 +878,7 @@ function score(a,cfg){
 function run(c,cfg){
   var a=analyze(c.text,cfg,c.mem?CUSTOMERS[c.mem]:null),sc=null,route;
   if(a.level===1)route="filter";else if(a.level===2)route="auto";
-  else{sc=score(a,cfg);route=sc.total>=cfg.th?"draft":"human"}
+  else{sc=score(a,cfg);route=sc.total>=cfg.th?(a.level===4?"ref":"draft"):"human"}
   return {a:a,sc:sc,route:route};
 }
 function highlight(text,spans){
@@ -925,7 +927,7 @@ function timeline(){
    ["“交期直接抄系统标准值，旺季不准。”","加旺季规则：交期自动加 7 天兜底，草稿里注明“旺季估算，以 PI 确认为准”。","设计规则逻辑、写入 prompt、回测准确率",""],
    ["“客户发 send me best price，被判成 L2 直接模板回复了，其实是想砍价。”","加关键词规则：best price、discount、提到竞品的，升到 L3。","抓 误判案例、加关键词规则、跑测试集确认准确率回升","销售：标注询盘等级"],
    ["“客户发 ‘Hi, same as last time, 2000 pcs. Send PI.’，AI 只看字段，判成 L2 回了模板。人工看是 L3，因为认识这个客户，还要拉上次的成交价。”","要认出复购客户，Agent 必须有客户记忆字段。补上之后，识别到“和上次一样”就取上次成交的型号和价格，直接判 L3 起草。","对比 AI 和人工的判断，找出差在哪；定义要补哪些客户记忆字段；加规则，跑测试集回归",""],
-   ["“客户要三个 SKU 还要在包装上贴牌，被判成普通 L3，只报了一个 SKU。”","多 SKU 加贴牌，升到 L4，按 SKU 拆单报价，由销售把关后发。","抓 误判案例、改分级规则、调整草稿格式、回归验证",""],
+   ["“客户要三个 SKU 还要在包装上贴牌，被判成普通 L3，只报了一个 SKU。”","多 SKU 加贴牌，升到 L4。AI 按 SKU 出拆单草稿供参考，由资深销售或老板定价。","抓 误判案例、改分级规则、调整草稿格式、回归验证",""],
    ["“客户问 ‘Do you supply OEM parts…? Just starting my business, can you send catalog first?’，因为有 OEM 被判成 L3，其实只是要目录。”","OEM 是资格词，不是意图词。要和型号、数量、报价这类意图词一起出现才升级；只有 OEM 加 catalog，降回 L2，发目录模板。","抓 误判案例、区分资格词和意图词、改规则，跑测试集确认没有把真正的 OEM 询价也降下来",""]
   ];
   document.getElementById("tl").innerHTML='<div class="tl">'+it.map(function(r){return '<div class="tli"><div class="q">'+r[0]+'</div><p class="ac2"><span class="arw">→</span> '+r[1]+'</p><div class="who"><span class="tg me">我：'+r[2]+'</span>'+(r[3]?'<span class="tg ot">'+r[3]+'</span>':'')+'</div></div>'}).join("")+'</div><p class="hint">后三条都能在产品里“误判复盘”那一页逐条看；第 4 条相关的砍价询盘，见同一页的 Inshallah 例子。</p>';
@@ -940,9 +942,9 @@ function reveal(){
 function statusOf(c,r){return S.status[c.id]==="sent"?"sent":r.route}
 function renderWB(){
   var rows=S.cases.map(function(c){return {c:c,r:run(c,S.cfg)}});
-  var cnt={all:rows.length,draft:0,human:0,auto:0,filter:0};rows.forEach(function(x){cnt[x.r.route]++});
+  var cnt={all:rows.length,draft:0,human:0,auto:0,filter:0};rows.forEach(function(x){cnt[grp(x.r.route)]++});
   var fl=[["all","全部"],["draft","待销售确认"],["human","转人工"],["auto","自动回复"],["filter","已过滤"]];
-  var vis=rows.filter(function(x){return S.filter==="all"||x.r.route===S.filter});
+  var vis=rows.filter(function(x){return S.filter==="all"||grp(x.r.route)===S.filter});
   var h='<div class="wb"><div><div class="chips">'+fl.map(function(f){return '<button class="chipb" data-act="filter" data-v="'+f[0]+'" aria-pressed="'+(S.filter===f[0])+'">'+f[1]+' '+cnt[f[0]]+'</button>'}).join("")+'</div><div class="inbox">'+
   vis.map(function(x){var st=statusOf(x.c,x.r);
     return '<button class="row'+(S.flag[x.c.id]?' flagged':'')+'" data-act="pick" data-v="'+x.c.id+'" aria-current="'+(x.c.id===S.cur)+'"><span class="av L'+x.r.a.level+'">'+esc(ini(x.c.sender))+'</span><span><span class="n1"><span>'+esc(x.c.sender)+'</span><span class="t">'+esc(x.c.time)+'</span></span><span class="co">'+esc(x.c.co==="—"?x.c.cc:(x.c.cc==="—"?x.c.co:x.c.co+" · "+x.c.cc))+'</span><span class="pv">'+esc(x.c.text)+'</span><span class="meta"><span class="badge L'+x.r.a.level+'">L'+x.r.a.level+'</span><span class="rt '+(st==="sent"?"sent":x.r.route)+'">'+(st==="sent"?"已发送":RT[x.r.route])+'</span>'+(x.r.a.urgent?'<span class="urg">加急</span>':'')+(S.flag[x.c.id]?'<span class="urg">已标记判错</span>':'')+'<span class="ch2">'+esc(x.c.ch)+'</span></span></span></button>'}).join("")+(vis.length?'':'<p class="hint" style="padding:12px">这个分类下暂时没有询盘。</p>')+
@@ -967,9 +969,11 @@ function renderDetail(anim){
   if(r.route==="draft"){
     var d=S.edits[c.id]!=null?S.edits[c.id]:makeDraft(a,sc);
     h+='<div class="act draft rv" style="--d:'+D+'s"><h3>AI 已起草报价，等你确认</h3><div class="ck"><span class="y">置信度 ≥ '+fmt(cfg.th)+'</span><span class="y">已查实时库存</span><span class="y">敏感词检查通过</span></div><textarea class="draft" data-in="draft" aria-label="报价草稿，可编辑"'+(sent?' readonly':'')+'>'+esc(d)+'</textarea><button class="btn'+(sent?' sent':'')+'" data-act="send">'+(sent?'已确认并发出（示意）':'确认并发送')+'</button><p class="hint">草稿可以直接改。真实流程里最后点“发送”的一定是销售，AI 不会自己把报价发出去。</p></div>';
+  } else if(r.route==="ref"){
+    h+='<div class="act ref rv" style="--d:'+D+'s"><h3>L4：已转人工，由资深销售或老板定价</h3><div class="ck"><span class="y">置信度 ≥ '+fmt(cfg.th)+'</span><span class="y">已查实时库存</span><span class="y">敏感词检查通过</span></div><textarea class="draft" aria-label="参考草稿，只读" readonly>'+esc(makeDraft(a,sc))+'</textarea><p class="hint">AI 整理了一份参考草稿，多个型号时按型号拆单。它只供内部参考，最终价格由资深销售或老板决定。</p><div class="acts"><button class="btn'+(S.status[c.id]==="done"?' sent':'')+' sm" data-act="done">'+(S.status[c.id]==="done"?'已标记为人工处理':'资深销售已定价并处理')+'</button></div></div>';
   } else if(r.route==="human"){
     var worst=[["历史匹配度",sc.hist*sc.nw.h],["SKU 完整度",sc.full*sc.nw.s],["参数齐全度",sc.par*sc.nw.p]].sort(function(x,y){return x[1]-y[1]})[0][0];
-    h+='<div class="act human rv" style="--d:'+D+'s"><h3>置信度不够，转给你处理</h3><div class="ck"><span class="n">置信度 '+fmt(sc.total)+' &lt; '+fmt(cfg.th)+'</span><span class="y">已查实时库存</span></div><p style="margin:6px 0 0">拖低分数的主要是“'+worst+'”。'+(sc.miss.length?'建议先向客户确认'+sc.miss.join("、")+'，再报价。':'')+(a.level===4?'这是高风险询盘，本来也需要你亲自把关。':'')+'AI 没有生成对外草稿，避免把不确定的价格发出去。</p><div class="acts"><button class="btn'+(S.status[c.id]==="done"?' sent':'')+' sm" data-act="done">'+(S.status[c.id]==="done"?'已标记为人工处理':'我已人工处理')+'</button></div></div>';
+    h+='<div class="act human rv" style="--d:'+D+'s"><h3>置信度不够，转人工处理</h3><div class="ck"><span class="n">置信度 '+fmt(sc.total)+' &lt; '+fmt(cfg.th)+'</span><span class="y">已查实时库存</span></div><p style="margin:6px 0 0">拖低分数的主要是“'+worst+'”。'+(sc.miss.length?'建议先向客户确认'+sc.miss.join("、")+'，再报价。':'')+(a.level===4?'这是 L4，本来就要由资深销售或老板定价。':'')+'AI 没有生成对外草稿，避免把不确定的价格发出去。</p><div class="acts"><button class="btn'+(S.status[c.id]==="done"?' sent':'')+' sm" data-act="done">'+(S.status[c.id]==="done"?'已标记为人工处理':'我已人工处理')+'</button></div></div>';
   } else if(r.route==="auto"){
     h+='<div class="act auto rv" style="--d:'+D+'s"><h3>AI 已用模板回复，不占用你的时间</h3><textarea class="draft" style="min-height:150px" readonly>'+esc(AUTO)+'</textarea><p class="hint" style="margin:0">客户补充型号和数量后会重新进入分级。</p></div>';
   } else {
@@ -992,7 +996,7 @@ function renderRules(){
   '<div class="ctl"><label class="ck2" style="justify-content:flex-start"><input type="checkbox" id="polite" data-chg="polite"'+(c.hedge==="polite"?' checked':'')+'><span>中东客户常见的 Inshallah 当作礼貌用语，不当作犹豫信号</span></label></div>'+
   '<div class="ctl"><label class="ck2" style="justify-content:flex-start"><input type="checkbox" id="mem" data-chg="mem"'+(c.mem?' checked':'')+'><span>Agent 带客户记忆字段：认出“和上次一样”的复购客户，拉上次成交价</span></label></div>'+
   '<div class="ctl"><label class="ck2" style="justify-content:flex-start"><input type="checkbox" id="oemGuard" data-chg="oemGuard"'+(c.oemGuard?' checked':'')+'><span>OEM 只是资格词：只有 OEM 加 catalog、没有型号数量时，降回 L2</span></label></div>'+
-  '<div class="ctl"><label class="ck2" style="justify-content:flex-start"><input type="checkbox" id="multi" data-chg="multi"'+(c.multi?' checked':'')+'><span>多 SKU 加贴牌升 L4，按 SKU 拆单报价</span></label></div>'+
+  '<div class="ctl"><label class="ck2" style="justify-content:flex-start"><input type="checkbox" id="multi" data-chg="multi"'+(c.multi?' checked':'')+'><span>多 SKU 加贴牌升 L4，AI 只出拆单参考稿</span></label></div>'+
   '<button class="btn ghost sm" data-act="reset">恢复默认</button></div><div id="rout"></div></div>';
   renderRulesOut();
 }
@@ -1003,7 +1007,7 @@ function renderRulesOut(){
   var changed=rows.filter(function(x){return x.b.a.level!==x.n.a.level||x.b.route!==x.n.route}).length;
   var tb=rows.map(function(x){var ch=x.b.a.level!==x.n.a.level||x.b.route!==x.n.route;
     return '<tr'+(ch?' class="diff"':'')+'><td>'+x.c.id+'</td><td>'+esc(x.c.tag)+'</td><td><span class="badge L'+x.b.a.level+'">L'+x.b.a.level+'</span> '+RT[x.b.route]+'</td><td><span class="badge L'+x.n.a.level+'">L'+x.n.a.level+'</span> '+RT[x.n.route]+'</td><td>'+(ch?'变了':'不变')+'</td></tr>'}).join("");
-  var cnt={filter:0,auto:0,draft:0,human:0};rows.forEach(function(x){cnt[x.n.route]++});var tot=rows.length;
+  var cnt={filter:0,auto:0,draft:0,human:0};rows.forEach(function(x){cnt[grp(x.n.route)]++});var tot=rows.length;
   var bars=["filter","auto","draft","human"].map(function(k){return '<div>'+RT[k]+'</div><div class="track"><div class="fill" style="width:'+Math.round(cnt[k]/tot*100)+'%"></div></div><div class="num">'+cnt[k]+'</div>'}).join("");
   var fl=Object.keys(S.flag).map(function(id){var x=rows.filter(function(r){return String(r.c.id)===id})[0];if(!x)return "";var ok=x.n.a.level===S.flag[id];
     return '<tr><td>'+id+'</td><td>'+esc(x.c.tag)+'</td><td>L'+S.flag[id]+'</td><td>L'+x.n.a.level+'</td><td style="color:var(--'+(ok?'good':'bad')+')">'+(ok?'已改对':'仍判错')+'</td></tr>'}).join("");
@@ -1030,9 +1034,9 @@ var STORIES=[
  {id:9,nm:"多 SKU + 贴牌",old:{multi:false},
   sys:"系统的处理：当成普通 L3，只对第一个 SKU 报了价，另外两个型号和贴牌都没有处理。",
   prob:"客户一次要三个 SKU，还要在包装上印自己的 logo。AI 当成普通询价，只报了一个 SKU，另外两个丢了，贴牌也没提。这种单子需要拆单报价。",
-  diag:["三个型号、三个数量、一个目的地，字段很齐，所以被当成明确报价（L3）。","但多个 SKU 还要贴牌（our logo on packing），不能一口价报完，需要拆单报价。","所以这张单实际是 L4，应该由销售把关。"],
-  b:"多 SKU 和贴牌不升级，只取第一个 SKU 报价。",a:"多 SKU 加贴牌一起出现，升 L4，按 SKU 拆单报价，销售把关后发。",
-  res:"草稿按 SKU 分行列价，贴牌单独注明，不再漏项。",quote:"字段齐，不等于简单。多 SKU 加贴牌，是 L4。"},
+  diag:["三个型号、三个数量、一个目的地，字段很齐，所以被当成明确报价（L3）。","但多个 SKU 还要贴牌（our logo on packing），不能一口价报完，需要拆单报价。","所以这张单实际是 L4，应该由资深销售或老板定价。"],
+  b:"多 SKU 和贴牌不升级，只取第一个 SKU 报价。",a:"多 SKU 加贴牌一起出现，升 L4。AI 按 SKU 出拆单草稿供参考，由资深销售或老板定价。",
+  res:"参考草稿按 SKU 分行列价，贴牌单独注明，不再漏项。",quote:"字段齐，不等于简单。多 SKU 加贴牌，是 L4。"},
  {id:10,nm:"OEM 是资格词",old:{oemGuard:false},
   sys:"系统的处理：因为出现 OEM，判成 L3，但没有型号也没有数量，置信度很低，转给了销售。",
   prob:"这位客户刚起步，只想先要一份目录。AI 看到 OEM 就升到 L3，一个还没到报价阶段的客户占用了销售的时间。",
@@ -1056,7 +1060,7 @@ function renderStory(){
     h+='<div class="card"><h2>修改</h2><div class="cols"><div class="col before"><h4>修改前</h4><p style="margin:0">'+st.b+'</p></div><div class="col after"><h4>修改后</h4><p style="margin:0">'+st.a+'</p></div></div></div>'+
     '<div class="card"><h2>回归验证：别的询盘有没有被连带影响</h2><div class="tw"><table class="t stag"><tr><th>#</th><th>询盘类型</th><th>修改前</th><th>修改后</th><th></th></tr>'+tb+'</table></div><p class="hint">示意：用这 '+CASES0.length+' 条询盘重跑，只有第 '+chg.join("、")+' 条变化。真实项目里我用测试集做同样的回归。</p></div><div class="acts"><button class="btn ghost" data-act="sprev">上一步</button><button class="btn" data-act="snext">继续：看修正后的结果</button></div>';
   } else {
-    var tail=rn.sc?'<div class="anim" style="--rd:.9s"><div class="sc">'+ring(rn.sc.total,DEF.th)+'<p style="margin:0;flex:1;min-width:220px">置信度 '+fmt(rn.sc.total)+'，'+(rn.route==="draft"?'高于阈值 '+fmt(DEF.th)+'，生成报价草稿，等销售确认后发出。':'低于阈值 '+fmt(DEF.th)+'，转人工。')+(st.res?st.res:'')+'</p></div></div>':'<p style="margin:0">AI 用目录模板直接回复，销售不用介入。客户补充型号和数量后，会重新进入分级。</p>';
+    var tail=rn.sc?'<div class="anim" style="--rd:.9s"><div class="sc">'+ring(rn.sc.total,DEF.th)+'<p style="margin:0;flex:1;min-width:220px">置信度 '+fmt(rn.sc.total)+'，'+(rn.route==="draft"||rn.route==="ref"?'高于阈值 '+fmt(DEF.th)+''+(rn.route==="ref"?'。但 L4 一律转人工，草稿只供参考。':'，生成报价草稿，等销售确认后发出。'):'低于阈值 '+fmt(DEF.th)+'，转人工。')+(st.res?st.res:'')+'</p></div></div>':'<p style="margin:0">AI 用目录模板直接回复，销售不用介入。客户补充型号和数量后，会重新进入分级。</p>';
     h+='<div class="card"><h2>修正后：这条询盘现在是 L'+rn.a.level+'</h2><div class="hd"><span class="badge L'+ro.a.level+'" style="text-decoration:line-through;opacity:.65">L'+ro.a.level+'</span><span class="arrowx">→</span><span class="big badge L'+rn.a.level+' stamp" style="--sd:.5s">L'+rn.a.level+'</span><b>'+LV[rn.a.level]+'</b></div>'+tail+'</div><div class="quote">'+st.quote+'</div>'+
     '<div class="acts"><button class="btn ghost" data-act="sprev">上一步</button><button class="btn" data-act="gowb5">到工作台看这条</button><button class="btn ghost" data-act="tab" data-v="rules">自己调调规则试试</button><button class="btn ghost" data-act="sagain">重新看一遍</button></div>';
   }
@@ -1070,20 +1074,20 @@ var LEXTRA=[
  {id:"s2",src:"xls",sender:"Tom Becker",co:"Becker Kabel GmbH",cc:"Germany",time:"手工登记",text:"To follow up: asked price for LX-D38-6P, quantity not confirmed yet."}
 ];
 var LT={
- ctx:"你现在是销售：早上 8 点，钉钉里收到这张清单。以前要开 5 个窗口逐个扫，现在从一张清单进去处理。常规咨询可自动发送模板。每份报价都由你审核并发送。",
+ ctx:"你现在是销售：早上 8 点，钉钉里收到这张清单。以前要开 5 个窗口逐个扫，现在从一张清单进去处理。常规咨询可自动发送模板。L3 报价由你审核并发送，L4 交给资深销售或老板定价。",
  title:"今日待回应清单",push:"每天早 8 点推送到钉钉",health:"连接器健康检查",allok:"全部正常",bad:"1 个掉线",on:"正常",off:"授权到期",
  sim:"模拟 WhatsApp 授权到期",fix:"重新授权，恢复连接",
  dingT:"钉钉提醒 @管理员",dingB:"WhatsApp Business 授权已到期，新消息没有拉进清单，请尽快重新授权。",
  why:"为什么要有它：WhatsApp 授权曾经到期，断了两天没人发现。之后我加了每天一次的检查，掉线就提醒管理员；重新授权由平台方和客户 IT 配合完成。",
  missing:"WhatsApp 掉线，清单里少了 % 条消息。没有检查的话，销售不会知道。",
- tick:"处理完打勾：",urgent:"加急",hasDraft:"AI 已起草，待你确认",noDraft:"需人工判断",synced:"已同步小满 CRM",
+ tick:"处理完打勾：",urgent:"加急",hasDraft:"AI 已起草，待你确认",hasRef:"转资深销售，附参考稿",noDraft:"需人工判断",synced:"已同步小满 CRM",
  open:"去%处理",auto:"AI 已处理 % 条 L1/L2，不用你动（点开看）",
  rule:"L4 和置信度不够的，由人判断。处理完打勾，记录会同步回小满 CRM。",
  crm:"小满 CRM · 跟进动态",crm0:"还没有记录。在清单里打一个勾，这里就会多一条。",handled:"已处理",sent:"报价已由销售发出",manual:"已人工回复",
  octx:"清单只做导航。一开始我们想让销售直接在新界面里回复，他们不愿意放弃用惯的邮箱；后来改成点进来仍是原界面，他们才接受。",
  back:"回到清单",see:"看 AI 的分级依据",mock:"原界面（示意，不是真实截图）",reply:"回复",replyMail:"从 Gmail 回复",
- drafted:"AI 起草好的报价，可以直接改。",blank:"AI 没有起草报价，由你来写。",ph:"在这里写回复",
- send:"确认并发送",sendm:"发送我写的回复",demo:"（示意）",next:"回到清单打个勾，这条就会同步到小满 CRM。"
+ drafted:"AI 起草好的报价，可以直接改。",refd:"这是 L4。下面是 AI 的参考草稿，由资深销售或老板定价后再发。",blank:"AI 没有起草报价，由你来写。",ph:"在这里写回复",
+ send:"确认并发送",sendr:"定价后发送",sendm:"发送我写的回复",demo:"（示意）",next:"回到清单打个勾，这条就会同步到小满 CRM。"
 };
 /* ---------- 今日待回应清单 / daily list ---------- */
 var CHID={1:"ali",2:"wa",3:"ali",4:"gm",5:"wa",6:"gm",7:"ali",8:"wa",9:"gm",10:"ali"};
@@ -1103,7 +1107,7 @@ function lHealth(){
 }
 function lRow(x){
   var c=x.c,a=x.r.a,d=L.done[c.id],st=lState(x);
-  return '<div class="lrow'+(d?' ok':'')+'"><button class="ltick" role="checkbox" aria-checked="'+(!!d)+'" aria-label="'+LT.tick+esc(c.sender)+'" data-act="ltick" data-v="'+c.id+'">'+(d?'✓':'')+'</button><div class="lm"><div class="l1"><span class="badge L'+a.level+'">L'+a.level+'</span><b>'+esc(c.sender)+'</b><span class="sub">'+esc(lWho(c))+'</span></div><p>'+esc(c.text)+'</p><div class="l2"><span class="ch2">'+LCH[x.ch]+'</span><span class="sub">'+esc(c.time)+'</span>'+(a.urgent?'<span class="urg">'+LT.urgent+'</span>':'')+(st||d?'':'<span class="rt '+x.r.route+'">'+(x.r.route==="draft"?LT.hasDraft:LT.noDraft)+'</span>')+(st?'<span class="rt sent">'+st+'</span>':'')+(d?'<span class="rt sent">'+LT.synced+'</span>':'')+'</div></div><button class="btn sm'+(st||d?' ghost':'')+'" data-act="lopen" data-v="'+c.id+'">'+LT.open.replace("%",LSH[x.ch])+'</button></div>';
+  return '<div class="lrow'+(d?' ok':'')+'"><button class="ltick" role="checkbox" aria-checked="'+(!!d)+'" aria-label="'+LT.tick+esc(c.sender)+'" data-act="ltick" data-v="'+c.id+'">'+(d?'✓':'')+'</button><div class="lm"><div class="l1"><span class="badge L'+a.level+'">L'+a.level+'</span><b>'+esc(c.sender)+'</b><span class="sub">'+esc(lWho(c))+'</span></div><p>'+esc(c.text)+'</p><div class="l2"><span class="ch2">'+LCH[x.ch]+'</span><span class="sub">'+esc(c.time)+'</span>'+(a.urgent?'<span class="urg">'+LT.urgent+'</span>':'')+(st||d?'':'<span class="rt '+x.r.route+'">'+(x.r.route==="draft"?LT.hasDraft:(x.r.route==="ref"?LT.hasRef:LT.noDraft))+'</span>')+(st?'<span class="rt sent">'+st+'</span>':'')+(d?'<span class="rt sent">'+LT.synced+'</span>':'')+'</div></div><button class="btn sm'+(st||d?' ghost':'')+'" data-act="lopen" data-v="'+c.id+'">'+LT.open.replace("%",LSH[x.ch])+'</button></div>';
 }
 function renderList(){
   if(L.open!==null){renderOrigin();return}
@@ -1118,12 +1122,12 @@ function renderList(){
    '<div class="card lcrm"><h2>'+LT.crm+'</h2>'+(log.length?'<ul>'+log.map(function(x){return '<li><b>'+esc(x.c.sender)+'</b><span>'+(lState(x)||LT.handled)+' · L'+x.r.a.level+' · '+LCH[x.ch]+'</span></li>'}).join("")+'</ul>':'<p class="hint" style="margin:0">'+LT.crm0+'</p>')+'</div></div>';
 }
 function renderOrigin(){
-  var x=lById(L.open),c=x.c,r=x.r,st=lState(x),file=x.ch==="card"||x.ch==="xls",dr=r.route==="draft";
+  var x=lById(L.open),c=x.c,r=x.r,st=lState(x),file=x.ch==="card"||x.ch==="xls",ref=r.route==="ref",dr=r.route==="draft"||ref;
   var d=S.edits[c.id]!=null?S.edits[c.id]:(dr?makeDraft(r.a,r.sc):"");
   document.getElementById("view").innerHTML=ctx(LT.octx)+'<div class="acts" style="margin:0 0 12px"><button class="btn ghost sm" data-act="lback">← '+LT.back+'</button>'+(file?'':'<button class="btn ghost sm" data-act="lwb" data-v="'+c.id+'">'+LT.see+'</button>')+'</div>'+
    '<div class="lorig"><div class="lob"><b>'+LCH[x.ch]+'</b><span>'+LT.mock+'</span></div><div class="lobd"><div class="dh"><span class="av L'+r.a.level+'">'+esc(ini(c.sender))+'</span><div><b>'+esc(c.sender)+'</b><span class="sub">'+esc(lWho(c))+' · '+esc(c.time)+'</span></div></div><p class="msg">'+esc(c.text)+'</p>'+
-   '<h3>'+(file?LT.replyMail:LT.reply)+'</h3><p class="hint" style="margin:4px 0 0">'+(dr?LT.drafted:LT.blank)+'</p><textarea class="draft" id="lreply" aria-label="'+LT.reply+'" placeholder="'+LT.ph+'"'+(st?' readonly':'')+(dr?'':' style="min-height:110px"')+'>'+esc(d)+'</textarea>'+
-   '<button class="btn'+(st?' sent':'')+'" data-act="lsend"'+(st?' disabled':'')+'>'+(st?st+LT.demo:(dr?LT.send:LT.sendm))+'</button>'+(st?'<p class="hint">'+LT.next+'</p>':'')+'</div></div>';
+   '<h3>'+(file?LT.replyMail:LT.reply)+'</h3><p class="hint" style="margin:4px 0 0">'+(ref?LT.refd:(dr?LT.drafted:LT.blank))+'</p><textarea class="draft" id="lreply" aria-label="'+LT.reply+'" placeholder="'+LT.ph+'"'+(st?' readonly':'')+(dr?'':' style="min-height:110px"')+'>'+esc(d)+'</textarea>'+
+   '<button class="btn'+(st?' sent':'')+'" data-act="lsend"'+(st?' disabled':'')+'>'+(st?st+LT.demo:(ref?LT.sendr:(dr?LT.send:LT.sendm)))+'</button>'+(st?'<p class="hint">'+LT.next+'</p>':'')+'</div></div>';
 }
 document.addEventListener("click",function(e){
   var t=e.target.closest?e.target.closest("[data-act]"):null;if(!t)return;
@@ -1260,7 +1264,7 @@ squares();timeline();heroFill();reveal();
     link.href = walkthroughURL;
     link.hidden = false;
   }
-  const reports = ["<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>产品需求说明 · Inquiry Triage</title><style>\n  body{margin:0 auto;background:#080b18;color:#e9edff;max-width:760px;padding:5vw;font:16px/1.6 system-ui,sans-serif}h1{font:normal 38px Georgia,serif;margin:20px 0}h2{font-size:18px;margin:22px 0 4px;color:#8be5e9}p{margin:0 0 8px}li{margin-bottom:4px}header,footer{border-top:1px solid #808da8;padding-top:14px;font:13px/1.5 monospace;color:#b1c4df}footer{margin-top:24px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:5px;border-bottom:1px solid #8495ad60}@page{size:A4;margin:17mm}@media print{body{padding:0;background:white;font:10pt/1.4 system-ui;color:#122041}header,footer,h2{color:#184e61}h2{font-size:12pt;margin:12px 0 4px}h1{font-size:22pt;margin:10px 0}table{font-size:9pt}td,th{padding:3px}}</style>\n  <header>INQUIRY TRIAGE &nbsp; / &nbsp; 01 &nbsp; · &nbsp; 作品集复原版</header><h1>产品需求说明</h1><h2>谁在用？</h2><p>6 名外贸销售每天查看 5 个渠道。负责人希望尽快回复所有买家，销售则需要在承诺价格前核实库存和成交记录。</p><h2>我设计的流程</h2><p>钉钉清单汇总询盘，按等级和紧急度排序，点击后回到原渠道。模板只处理普通咨询。销售审核并发出每份报价。</p><h2>验收条件</h2><ul><li>垃圾询盘过滤不回复。仅索取目录时发送不含价格的模板。</li><li>L3/L4 得分低于 0.75 不起草，达到阈值后生成待审核草稿。任何报价都不自动发送。</li><li>WhatsApp 授权过期时告警，其他渠道保持可用。</li><li>销售标记完成后，CRM 跟进记录中应出现对应的询盘。</li></ul><h2>责任分工</h2><p>我梳理流程，与销售负责人制定分级规则，编写提示词并排查误判。客户 IT 管理权限，数据同事映射字段，销售标注样本，客户成功团队支持上线。</p><h2>如何判断有效</h2><p>观察 L3/L4 的首响时间、国际站 48 小时未回复数量和每周抽检错误。首响变化不能直接证明销售增长。</p>\n  <footer>阿里巴巴团队项目 · 匿名案例与虚构样本 · 本文档为作品集重制。</footer></html>", "<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>评测报告 · Inquiry Triage</title><style>\n  body{margin:0 auto;background:#080b18;color:#e9edff;max-width:760px;padding:5vw;font:16px/1.6 system-ui,sans-serif}h1{font:normal 38px Georgia,serif;margin:20px 0}h2{font-size:18px;margin:22px 0 4px;color:#8be5e9}p{margin:0 0 8px}li{margin-bottom:4px}header,footer{border-top:1px solid #808da8;padding-top:14px;font:13px/1.5 monospace;color:#b1c4df}footer{margin-top:24px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:5px;border-bottom:1px solid #8495ad60}@page{size:A4;margin:17mm}@media print{body{padding:0;background:white;font:10pt/1.4 system-ui;color:#122041}header,footer,h2{color:#184e61}h2{font-size:12pt;margin:12px 0 4px}h1{font-size:22pt;margin:10px 0}table{font-size:9pt}td,th{padding:3px}}</style>\n  <header>INQUIRY TRIAGE &nbsp; / &nbsp; 02 &nbsp; · &nbsp; 作品集复原版</header><h1>评测报告</h1><h2>检查方法</h2><p>两种语言各用默认规则运行 10 条内置询盘。两版的等级与处理动作都符合下表。固定样例仅验证实现是否一致，不能估算新询盘的模型准确率。</p><table><thead><tr><th>询盘</th><th>等级</th><th>预期动作</th></tr></thead><tbody><tr><td>01 · 垃圾邮件</td><td>L1</td><td>过滤</td></tr><tr><td>02 · 只有问候</td><td>L1</td><td>过滤</td></tr><tr><td>03 · 索取目录</td><td>L2</td><td>模板回复</td></tr><tr><td>04 · 常规询价</td><td>L3</td><td>审核草稿</td></tr><tr><td>05 · 议价</td><td>L3</td><td>审核草稿</td></tr><tr><td>06 · 缺数量</td><td>L3</td><td>直接转人工</td></tr><tr><td>07 · 大额定制</td><td>L4</td><td>直接转人工</td></tr><tr><td>08 · 复购</td><td>L3</td><td>审核草稿</td></tr><tr><td>09 · 多型号</td><td>L4</td><td>审核草稿</td></tr><tr><td>10 · OEM 目录</td><td>L2</td><td>模板回复</td></tr></tbody></table><h2>边界检查</h2><p>控制 L3/L4 得分为 0.74 时不生成草稿，恰好为 0.75 时生成待审核草稿。两种路径均不自动发出报价。</p><h2>后续测试</h2><p>另取未参与调参的已标注询盘，覆盖只要目录和真实 OEM 询价两类，分别统计漏掉的报价请求与不必要的转人工。</p><h2>业务统计边界</h2><p>11 小时至 2.5 小时为项目上线前后的 L3/L4 观察值，这里没有原始日志。客诉与每周 50 份抽检记录应分开统计，以免重复计算。</p>\n  <footer>阿里巴巴团队项目 · 匿名案例与虚构样本 · 本文档为作品集重制。</footer></html>"];
+  const reports = ["<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>产品需求说明 · Inquiry Triage</title><style>\n  body{margin:0 auto;background:#080b18;color:#e9edff;max-width:760px;padding:5vw;font:16px/1.6 system-ui,sans-serif}h1{font:normal 38px Georgia,serif;margin:20px 0}h2{font-size:18px;margin:22px 0 4px;color:#8be5e9}p{margin:0 0 8px}li{margin-bottom:4px}header,footer{border-top:1px solid #808da8;padding-top:14px;font:13px/1.5 monospace;color:#b1c4df}footer{margin-top:24px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:5px;border-bottom:1px solid #8495ad60}@page{size:A4;margin:17mm}@media print{body{padding:0;background:white;font:10pt/1.4 system-ui;color:#122041}header,footer,h2{color:#184e61}h2{font-size:12pt;margin:12px 0 4px}h1{font-size:22pt;margin:10px 0}table{font-size:9pt}td,th{padding:3px}}</style>\n  <header>INQUIRY TRIAGE &nbsp; / &nbsp; 01 &nbsp; · &nbsp; 作品集复原版</header><h1>产品需求说明</h1><h2>谁在用？</h2><p>6 名外贸销售每天查看 5 个渠道。负责人希望尽快回复所有买家，销售则需要在承诺价格前核实库存和成交记录。</p><h2>我设计的流程</h2><p>钉钉清单汇总询盘，按等级和紧急度排序，点击后回到原渠道。模板只处理普通咨询。L3 报价由销售审核并发出，L4 由资深销售或老板定价。</p><h2>验收条件</h2><ul><li>垃圾询盘过滤不回复。仅索取目录时发送不含价格的模板。</li><li>L3/L4 得分低于 0.75 不起草，达到阈值后，L3 生成待审核草稿，L4 转人工并附参考草稿。任何报价都不自动发送。</li><li>WhatsApp 授权过期时告警，其他渠道保持可用。</li><li>销售标记完成后，CRM 跟进记录中应出现对应的询盘。</li></ul><h2>责任分工</h2><p>我梳理流程，与销售负责人制定分级规则，编写提示词并排查误判。客户 IT 管理权限，数据同事映射字段，销售标注样本，客户成功团队支持上线。</p><h2>如何判断有效</h2><p>观察 L3/L4 的首响时间、国际站 48 小时未回复数量和每周抽检错误。首响变化不能直接证明销售增长。</p>\n  <footer>阿里巴巴团队项目 · 匿名案例与虚构样本 · 本文档为作品集重制。</footer></html>", "<!doctype html><html lang=\"zh-CN\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>评测报告 · Inquiry Triage</title><style>\n  body{margin:0 auto;background:#080b18;color:#e9edff;max-width:760px;padding:5vw;font:16px/1.6 system-ui,sans-serif}h1{font:normal 38px Georgia,serif;margin:20px 0}h2{font-size:18px;margin:22px 0 4px;color:#8be5e9}p{margin:0 0 8px}li{margin-bottom:4px}header,footer{border-top:1px solid #808da8;padding-top:14px;font:13px/1.5 monospace;color:#b1c4df}footer{margin-top:24px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:5px;border-bottom:1px solid #8495ad60}@page{size:A4;margin:17mm}@media print{body{padding:0;background:white;font:10pt/1.4 system-ui;color:#122041}header,footer,h2{color:#184e61}h2{font-size:12pt;margin:12px 0 4px}h1{font-size:22pt;margin:10px 0}table{font-size:9pt}td,th{padding:3px}}</style>\n  <header>INQUIRY TRIAGE &nbsp; / &nbsp; 02 &nbsp; · &nbsp; 作品集复原版</header><h1>评测报告</h1><h2>检查方法</h2><p>两种语言各用默认规则运行 10 条内置询盘。两版的等级与处理动作都符合下表。固定样例仅验证实现是否一致，不能估算新询盘的模型准确率。</p><table><thead><tr><th>询盘</th><th>等级</th><th>预期动作</th></tr></thead><tbody><tr><td>01 · 垃圾邮件</td><td>L1</td><td>过滤</td></tr><tr><td>02 · 只有问候</td><td>L1</td><td>过滤</td></tr><tr><td>03 · 索取目录</td><td>L2</td><td>模板回复</td></tr><tr><td>04 · 常规询价</td><td>L3</td><td>审核草稿</td></tr><tr><td>05 · 议价</td><td>L3</td><td>审核草稿</td></tr><tr><td>06 · 缺数量</td><td>L3</td><td>直接转人工</td></tr><tr><td>07 · 大额定制</td><td>L4</td><td>直接转人工</td></tr><tr><td>08 · 复购</td><td>L3</td><td>审核草稿</td></tr><tr><td>09 · 多型号</td><td>L4</td><td>转人工，附参考稿</td></tr><tr><td>10 · OEM 目录</td><td>L2</td><td>模板回复</td></tr></tbody></table><h2>边界检查</h2><p>控制 L3/L4 得分为 0.74 时不生成草稿，恰好为 0.75 时，L3 生成待审核草稿，L4 生成参考草稿并转人工。两种路径均不自动发出报价。</p><h2>后续测试</h2><p>另取未参与调参的已标注询盘，覆盖只要目录和真实 OEM 询价两类，分别统计漏掉的报价请求与不必要的转人工。</p><h2>业务统计边界</h2><p>11 小时至 2.5 小时为项目上线前后的 L3/L4 观察值，这里没有原始日志。客诉与每周 50 份抽检记录应分开统计，以免重复计算。</p>\n  <footer>阿里巴巴团队项目 · 匿名案例与虚构样本 · 本文档为作品集重制。</footer></html>"];
   document.querySelectorAll("[data-doc]").forEach(button => {
     button.addEventListener("click", () => {
       const idx = Number(button.dataset.doc);
@@ -1273,8 +1277,8 @@ squares();timeline();heroFill();reveal();
       setTimeout(()=>URL.revokeObjectURL(a.href),60000);
     });
   });
-  const expected = [[1, "filter"], [1, "filter"], [2, "auto"], [3, "draft"], [3, "draft"], [3, "human"], [4, "human"], [3, "draft"], [4, "draft"], [2, "auto"]];
-  const action = {"filter": "过滤", "auto": "模板回复", "draft": "审核草稿", "human": "直接转人工"};
+  const expected = [[1, "filter"], [1, "filter"], [2, "auto"], [3, "draft"], [3, "draft"], [3, "human"], [4, "human"], [3, "draft"], [4, "ref"], [2, "auto"]];
+  const action = {"filter": "过滤", "auto": "模板回复", "draft": "审核草稿", "ref": "转人工，附参考稿", "human": "直接转人工"};
   const names = ["垃圾邮件", "只有问候", "索取目录", "常规询价", "议价", "缺数量", "大额定制", "复购", "多型号", "OEM 目录"];
   document.getElementById("rerun").addEventListener("click", function(){
     let passed = 0;
